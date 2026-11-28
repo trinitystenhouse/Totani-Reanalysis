@@ -46,7 +46,7 @@ PEAK_BINS = (3, 4, 5, 6, 7)                  # spectrum peak range (SCOPE R4)
 ALL_BINS = tuple(range(13))
 MIN_N_TAU = 50.0
 PIECE_PREFIX = "nfw_rho2split_"
-SCOPE = HERE / "the scope note"
+SCOPE = HERE / "SCOPE.md"
 OUT_PREFIX = "S3D_"
 
 PIECES = {

@@ -200,7 +200,7 @@ def test_asimov_gate_pull_over_one_sigma_fails(tmp_path):
 
 def test_confirmed_F(tmp_path):
     assert s3d.confirmed_F(s3d.SCOPE) is None            # the scope note carries no confirmation yet
-    p = tmp_path / "the scope note"
+    p = tmp_path / "SCOPE.md"
     p.write_text("text\n\nconfirmed:\n  F: 0.4\n  by: someone\n")
     assert s3d.confirmed_F(p) == 0.4
     p.write_text("text mentioning confirmed: F is open\nF: 0.5\n")
@@ -341,7 +341,7 @@ def test_report_end_to_end_and_summary(cache):
     tmp, runs, logs = cache
     out = tmp / "out"
     out.mkdir()
-    scope = tmp / "the scope note"
+    scope = tmp / "SCOPE.md"
     scope.write_text("no confirmation here\n")
     args = ["report", "--combo", "s1", "--runs", str(runs), "--logs", str(logs), "--out-dir", str(out), "--scope", str(scope)]
     assert s3d.main(args) == 0
