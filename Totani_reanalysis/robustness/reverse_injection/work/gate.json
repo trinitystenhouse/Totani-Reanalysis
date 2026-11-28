@@ -1,0 +1,57 @@
+{
+ "date": "2026-11-26",
+ "script_md5": "5b1018d65e070696fd487ee00a720fa2",
+ "V0": {
+  "rule": "|halo coefficient| <= 0.01 in each of k04-k06",
+  "rows": [
+   {
+    "k": 4,
+    "halo": 1.5299383104799661e-07,
+    "pass": true
+   },
+   {
+    "k": 5,
+    "halo": -1.8586405318148227e-07,
+    "pass": true
+   },
+   {
+    "k": 6,
+    "halo": 1.2856574216722672e-06,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "V1": {
+  "rule": "recovered within 10% of the injected coefficient in each of k04-k06",
+  "rows": [
+   {
+    "k": 4,
+    "injected": 0.3461101803202287,
+    "recovered": 0.34611011445072876,
+    "rel_diff": 1.903136738267023e-07,
+    "pass": true
+   },
+   {
+    "k": 5,
+    "injected": 0.38853525358613883,
+    "recovered": 0.38853474193786314,
+    "rel_diff": 1.3168644826158348e-06,
+    "pass": true
+   },
+   {
+    "k": 6,
+    "injected": 0.29715161340052915,
+    "recovered": 0.29715156724585906,
+    "rel_diff": 1.5532363953087132e-07,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "converged": {
+  "V0": true,
+  "V1": true
+ },
+ "pass": true
+}

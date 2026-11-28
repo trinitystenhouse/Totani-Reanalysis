@@ -1,0 +1,231 @@
+{
+ "what": "fraction of the folded piece template's predicted counts at k05 inside the ROI that lies inside each outline; same pixels and quantity as a5b_shape.bubble_overlaps",
+ "k": 5,
+ "inputs": {
+  "fb_flat_mask.fits": "9be7d9a7ecccf27a8d92c03526f18f40",
+  "mu_nfw_rho2split_b00_20_l00_20_psf_counts.fits": "788ef0c160b0188b08032b7947749cb8",
+  "mu_nfw_rho2split_b00_20_l20_40_psf_counts.fits": "03be05f027035143e8887ec465eb96d9",
+  "mu_nfw_rho2split_b00_20_l40_180_psf_counts.fits": "9666a809a1446294487d4367ce2e67d2",
+  "mu_nfw_rho2split_b20_90_l00_20_psf_counts.fits": "91c2c3063bbf5a61911c50f386a90057",
+  "mu_nfw_rho2split_b20_90_l20_40_psf_counts.fits": "0ecaeb2963a63bbd44e9220ab6736742",
+  "mu_nfw_rho2split_b20_90_l40_180_psf_counts.fits": "4e35ae329845afe169dea00d1c825c7f",
+  "mu_nfw_rho2split_bin_psf_counts.fits": "93b9c515212d8e81a5ebe8bac545b4da",
+  "mu_nfw_rho2split_bN_l00_20_psf_counts.fits": "e79ca7c7384a60067782f4ccec4aef8a",
+  "mu_nfw_rho2split_bN_l20_180_psf_counts.fits": "2f91431a90211b31c13817a8c88aa889",
+  "mu_nfw_rho2split_bS_l00_20_psf_counts.fits": "3d53dd4c2c5b25eeb7c2ffaa1589236b",
+  "mu_nfw_rho2split_bS_l20_180_psf_counts.fits": "b44c0476a149371c7e31d1f9fe4e7c9e"
+ },
+ "pieces": {
+  "A5:b00_20_l00_20": {
+   "stored_fb_flat_mask_halo_frac": 0.7992439146788962,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.7253704801422644,
+    "halo_frac": 0.7992439146788962
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.7986366330764672,
+    "halo_frac": 0.8576288653010462
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.8403675163011263,
+    "halo_frac": 0.8838588711742402
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.7253704801422644,
+    "halo_frac": 0.7992439146788962
+   }
+  },
+  "A5:b00_20_l20_40": {
+   "stored_fb_flat_mask_halo_frac": 8.646940509673719e-06,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.0,
+    "halo_frac": 8.646940509673719e-06
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.006726106679180353,
+    "halo_frac": 0.00949605633732637
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.0017988424839668388,
+    "halo_frac": 0.002551820067136113
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.0,
+    "halo_frac": 8.646940509673737e-06
+   }
+  },
+  "A5:b00_20_l40_180": {
+   "stored_fb_flat_mask_halo_frac": 1.4132791229676444e-16,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.0,
+    "halo_frac": 1.4132791229676444e-16
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.0,
+    "halo_frac": 1.4575164596252242e-16
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.0,
+    "halo_frac": 1.5395393499074688e-16
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.0,
+    "halo_frac": 1.4132901623017048e-16
+   }
+  },
+  "A5:b20_90_l00_20": {
+   "stored_fb_flat_mask_halo_frac": 0.8101357735455813,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.6323305035014279,
+    "halo_frac": 0.8101357735455813
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.6317534525253315,
+    "halo_frac": 0.8202990935333703
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.6814776417198075,
+    "halo_frac": 0.8565071308888054
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.6323305035014279,
+    "halo_frac": 0.8101364238615668
+   }
+  },
+  "A5:b20_90_l20_40": {
+   "stored_fb_flat_mask_halo_frac": 0.020043703227588517,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.012816879385493423,
+    "halo_frac": 0.020043703227588517
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.049738091980532806,
+    "halo_frac": 0.08863418748553183
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.04503254304868753,
+    "halo_frac": 0.07803618632332632
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.012895060883841838,
+    "halo_frac": 0.020142321212236726
+   }
+  },
+  "A5:b20_90_l40_180": {
+   "stored_fb_flat_mask_halo_frac": 5.211977408021325e-17,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.0,
+    "halo_frac": 5.211977408021325e-17
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.0,
+    "halo_frac": 5.4784270188061896e-17
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.0,
+    "halo_frac": 5.626476519343423e-17
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.0,
+    "halo_frac": 5.2125721016594124e-17
+   }
+  },
+  "NS:bin": {
+   "stored_fb_flat_mask_halo_frac": 0.5168249632549701,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.24541571125833128,
+    "halo_frac": 0.5168249632549701
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.27250362665204864,
+    "halo_frac": 0.5569152559869025
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.2849378622473878,
+    "halo_frac": 0.5721666064439652
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.24541571125833128,
+    "halo_frac": 0.5168249632549701
+   }
+  },
+  "NS:bN_l00_20": {
+   "stored_fb_flat_mask_halo_frac": 0.8240264425500248,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.6391823161189358,
+    "halo_frac": 0.8240264425500248
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.5806435837245696,
+    "halo_frac": 0.795240689094481
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.6193857589984351,
+    "halo_frac": 0.8336299219026002
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.6391823161189358,
+    "halo_frac": 0.8240277908511273
+   }
+  },
+  "NS:bN_l20_180": {
+   "stored_fb_flat_mask_halo_frac": 0.008651505126690495,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.004521335669685826,
+    "halo_frac": 0.008651505126690495
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.008381253239221106,
+    "halo_frac": 0.017873895821072232
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.015084281448209481,
+    "halo_frac": 0.030680501846801357
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.0046003109652261905,
+    "halo_frac": 0.008776046160291796
+   }
+  },
+  "NS:bS_l00_20": {
+   "stored_fb_flat_mask_halo_frac": 0.7971937725387732,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.6254792269775448,
+    "halo_frac": 0.7971937725387732
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.6828593224317346,
+    "halo_frac": 0.84364612550758
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.7435646663015414,
+    "halo_frac": 0.8778219329268035
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.6254792269775448,
+    "halo_frac": 0.7971937725387732
+   }
+  },
+  "NS:bS_l20_180": {
+   "stored_fb_flat_mask_halo_frac": 0.016057665308222203,
+   "fb_flat_mask (stored file)": {
+    "pix_frac": 0.008428589063078633,
+    "halo_frac": 0.016057665308222203
+   },
+   "Su et al. 2010": {
+    "pix_frac": 0.04187631156647328,
+    "halo_frac": 0.09065312705862814
+   },
+   "outline E (CHZ Flat Bubbles)": {
+    "pix_frac": 0.030415998024935192,
+    "halo_frac": 0.06541104004165071
+   },
+   "hand outline (our vertices)": {
+    "pix_frac": 0.008428589063078633,
+    "halo_frac": 0.016057665308222203
+   }
+  }
+ },
+ "script": "a5b_outline_overlap.py",
+ "script_md5": "534b97a2c4a22dd011f1bc13e11bff82"
+}

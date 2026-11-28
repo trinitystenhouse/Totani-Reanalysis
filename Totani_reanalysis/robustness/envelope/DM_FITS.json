@@ -1,0 +1,6855 @@
+{
+ "caveat": "statistical only, template-level; published dSph limits (dm_limits/ recomputation not used)",
+ "validation": {
+  "target": "published_scan",
+  "pass": true,
+  "brief_criteria_pass": false,
+  "published_scan_pass": true,
+  "published_scan_checks": {
+   "bb": {
+    "m": 716.4824120603015,
+    "m_published": 716.482421875,
+    "sigmav": 9.867793036807522e-25,
+    "sigmav_published": 9.867793024156561e-25,
+    "R": 5.172579989655023,
+    "R_published": 5.172579765319824,
+    "chi2": 82.62749432417954,
+    "chi2_published": 82.62749481201172,
+    "pass_scan_file": true,
+    "m_pinned": 716.482421875,
+    "sigmav_pinned": 9.867792679825398e-25,
+    "R_pinned": 5.172580093406357,
+    "chi2_pinned": 82.62749481201172,
+    "K": 1.010863244,
+    "pass_pinned": true,
+    "pass": true
+   },
+   "WW": {
+    "m": 557.286432160804,
+    "m_published": 557.2864379882812,
+    "sigmav": 1.0398526516915868e-24,
+    "sigmav_published": 1.039852680827568e-24,
+    "R": 4.231406221806737,
+    "R_published": 4.231406211853027,
+    "chi2": 81.85033103506916,
+    "chi2_published": 81.85033416748047,
+    "pass_scan_file": true,
+    "m_pinned": 557.2864379882812,
+    "sigmav_pinned": 1.0398526532070876e-24,
+    "R_pinned": 4.231406407890566,
+    "chi2_pinned": 81.85033416748047,
+    "K": 1.010863244,
+    "pass_pinned": true,
+    "pass": true
+   },
+   "tautau": {
+    "m": 69.74874371859296,
+    "m_published": 69.74874114990234,
+    "sigmav": 1.2495524512299754e-25,
+    "sigmav_published": 1.2495524691226552e-25,
+    "R": 3.349800401134559,
+    "R_published": 3.3498003482818604,
+    "chi2": 160.1699823345606,
+    "chi2_published": 160.16998291015625,
+    "pass_scan_file": true,
+    "m_pinned": 69.74874114990234,
+    "sigmav_pinned": 1.2495524019062483e-25,
+    "R_pinned": 3.3498004025875208,
+    "chi2_pinned": 160.16998291015625,
+    "K": 1.010863244,
+    "pass_pinned": true,
+    "pass": true
+   }
+  },
+  "target_note": "the published pixelwise scan's own numbers, the reference decided on 29 Oct (the scope note)",
+  "tolerance": "one published scan step (9.95 GeV) on m, the same relative step on sigma v, R to 2 decimals",
+  "run": "fig6 (published pixelwise fit)",
+  "bins": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "checks": {
+   "bb": {
+    "m": 716.4824120603015,
+    "m_published": 716.0,
+    "m_ok": true,
+    "sigmav": 9.867793036807522e-25,
+    "sigmav_published": 9.8e-25,
+    "sigmav_ok": true,
+    "R": 5.172579989655023,
+    "R_published": 5.12,
+    "R_ok": false,
+    "pass": false
+   },
+   "WW": {
+    "m": 557.286432160804,
+    "m_published": 557.0,
+    "m_ok": true,
+    "sigmav": 1.0398526516915868e-24,
+    "sigmav_published": 1e-24,
+    "sigmav_ok": false,
+    "R": 4.231406221806737,
+    "R_published": 4.07,
+    "R_ok": false,
+    "pass": false
+   }
+  },
+  "informational": {
+   "WWZZ": {
+    "fit": {
+     "m_GeV": 587.1356783919598,
+     "sigmav_cm3s": 1.0952035963805779e-24,
+     "chi2_nu": 7.408186735377948,
+     "R": 4.344607612259691
+    },
+    "paper": {
+     "m": 587.0,
+     "sv": 1.057e-24,
+     "R": 4.19,
+     "mix": "published point at WW:ZZ = 2:1 (global_fig6 scan)"
+    }
+   },
+   "tautau": {
+    "fit": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.2495524512299754e-25,
+     "chi2_nu": 14.560907484960053,
+     "R": 3.349800401134559
+    },
+    "paper": {
+     "m": 70.0,
+     "chi2_nu": 14.6
+    }
+   }
+  },
+  "chi2_decomposition_bb": {
+   "le7.3": {
+    "chi2": 50.485044272234354,
+    "n": 3,
+    "fraction": 0.6109957065158245
+   },
+   "10-40": {
+    "chi2": 15.743556521986564,
+    "n": 3,
+    "fraction": 0.1905365356986201
+   },
+   "40-200": {
+    "chi2": 9.834993805323712,
+    "n": 3,
+    "fraction": 0.11902810179305738
+   },
+   "gt200": {
+    "chi2": 6.563899724634905,
+    "n": 3,
+    "fraction": 0.07943965599249803
+   }
+  }
+ },
+ "channels": {
+  "bb": "b bbar",
+  "WW": "W+W-",
+  "WWZZ": "WW:ZZ = 1.21:1 (2 c_W^4)",
+  "tautau": "tau+tau-"
+ },
+ "wwzz_ww_over_zz": 1.21,
+ "status": "validated",
+ "members": [
+  {
+   "id": "fig6/ours",
+   "foreground": "fig6",
+   "family": "fig6",
+   "set": "ours",
+   "halo_run": "r2_mask_default",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 716.4824120603015,
+     "sigmav_cm3s": 9.802123363519178e-25,
+     "chi2": 83.07513066264596,
+     "ndof": 11,
+     "chi2_nu": 7.552284605695087,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 50.56832459101658,
+       "n": 3,
+       "fraction": 0.6087059290507285
+      },
+      "10-40": {
+       "chi2": 16.029402372666148,
+       "n": 3,
+       "fraction": 0.19295067302101318
+      },
+      "40-200": {
+       "chi2": 9.95734854525579,
+       "n": 3,
+       "fraction": 0.11985955924271605
+      },
+      "gt200": {
+       "chi2": 6.520055153707447,
+       "n": 3,
+       "fraction": 0.0784838386855422
+      }
+     },
+     "R": 5.138156726346658,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 557.286432160804,
+     "sigmav_cm3s": 1.0320080923243608e-24,
+     "chi2": 82.30526935220446,
+     "ndof": 11,
+     "chi2_nu": 7.48229721383677,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 54.479343740441195,
+       "n": 3,
+       "fraction": 0.6619180542051409
+      },
+      "10-40": {
+       "chi2": 17.80116500692491,
+       "n": 3,
+       "fraction": 0.21628220339999563
+      },
+      "40-200": {
+       "chi2": 8.30087740894468,
+       "n": 3,
+       "fraction": 0.10085475054365216
+      },
+      "gt200": {
+       "chi2": 1.7238831958936778,
+       "n": 3,
+       "fraction": 0.02094499185121135
+      }
+     },
+     "R": 4.1994848555825754,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 587.1356783919598,
+     "sigmav_cm3s": 1.0870522114135643e-24,
+     "chi2": 82.01416063775214,
+     "ndof": 11,
+     "chi2_nu": 7.455832785250195,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 54.72236819744225,
+       "n": 3,
+       "fraction": 0.6672307290828123
+      },
+      "10-40": {
+       "chi2": 16.980273639112472,
+       "n": 3,
+       "fraction": 0.20704075378046655
+      },
+      "40-200": {
+       "chi2": 7.72549170368244,
+       "n": 3,
+       "fraction": 0.09419704650523851
+      },
+      "gt200": {
+       "chi2": 2.586027097514988,
+       "n": 3,
+       "fraction": 0.031531470631482726
+      }
+     },
+     "R": 4.312271552284008,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.2492582239974351e-25,
+     "chi2": 165.07321532137706,
+     "ndof": 11,
+     "chi2_nu": 15.006655938307006,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 23.49339470012292,
+       "n": 3,
+       "fraction": 0.14232105829152353
+      },
+      "10-40": {
+       "chi2": 8.496779876071658,
+       "n": 3,
+       "fraction": 0.05147279562907575
+      },
+      "40-200": {
+       "chi2": 123.6414757134614,
+       "n": 3,
+       "fraction": 0.7490099194635955
+      },
+      "gt200": {
+       "chi2": 9.441565031721117,
+       "n": 3,
+       "fraction": 0.05719622661580537
+      }
+     },
+     "R": 3.3490116367248555,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "fig6/cholis_public",
+   "foreground": "fig6",
+   "family": "fig6",
+   "set": "cholis_public",
+   "halo_run": "r2_cholis_ii_data",
+   "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+   "caveats": [
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs",
+    "PRELIMINARY: public maps, one spectral shape, 0.25 deg"
+   ],
+   "preliminary": true,
+   "bins_in_fit": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_present": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": false,
+   "in_ranges": false,
+   "chi2_nu_comparable": false,
+   "inadmissible": true,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 616.9849246231155,
+     "sigmav_cm3s": 4.3101874238377e-25,
+     "chi2": 4.932165445201344,
+     "ndof": 4,
+     "chi2_nu": 1.233041361300336,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.07877340460181337,
+       "n": 1,
+       "fraction": 0.015971362979815378
+      },
+      "10-40": {
+       "chi2": 4.27497756886607,
+       "n": 3,
+       "fraction": 0.8667546975791998
+      },
+      "40-200": {
+       "chi2": 0.5784144717334607,
+       "n": 1,
+       "fraction": 0.11727393944098491
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.7188219963096376,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 447.83919597989944,
+     "sigmav_cm3s": 4.298842293981744e-25,
+     "chi2": 4.717913685620513,
+     "ndof": 4,
+     "chi2_nu": 1.1794784214051282,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.008708870216190087,
+       "n": 1,
+       "fraction": 0.0018459155458340423
+      },
+      "10-40": {
+       "chi2": 4.354871315038599,
+       "n": 3,
+       "fraction": 0.9230502305100639
+      },
+      "40-200": {
+       "chi2": 0.35433350036572353,
+       "n": 1,
+       "fraction": 0.07510385394410213
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.2342526807336602,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 487.63819095477385,
+     "sigmav_cm3s": 4.696247533204796e-25,
+     "chi2": 4.702627367158431,
+     "ndof": 4,
+     "chi2_nu": 1.1756568417896078,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.015609473622771845,
+       "n": 1,
+       "fraction": 0.0033193090593958523
+      },
+      "10-40": {
+       "chi2": 4.374193191831209,
+       "n": 3,
+       "fraction": 0.9301594301047758
+      },
+      "40-200": {
+       "chi2": 0.31282470170445,
+       "n": 1,
+       "fraction": 0.06652126083582818
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.034598871960918,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 79.69849246231155,
+     "sigmav_cm3s": 7.015624949660079e-26,
+     "chi2": 15.470429012061173,
+     "ndof": 4,
+     "chi2_nu": 3.867607253015293,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 3.6332261571900286,
+       "n": 1,
+       "fraction": 0.2348497352179093
+      },
+      "10-40": {
+       "chi2": 3.566493298296158,
+       "n": 3,
+       "fraction": 0.23053616001958455
+      },
+      "40-200": {
+       "chi2": 8.270709556574987,
+       "n": 1,
+       "fraction": 0.5346141047625061
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 1.618818534402741,
+     "at_grid_edge": false
+    }
+   },
+   "note": "partial spectrum: not in the ranges (the mass is set by the bins it has)"
+  },
+  {
+   "id": "fig6/cholis_44c35636",
+   "foreground": "fig6",
+   "family": "fig6",
+   "set": "cholis_44c35636",
+   "halo_run": "r2_chzb_44c35636_ii_fig6",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 696.5829145728643,
+     "sigmav_cm3s": 5.257481029070353e-25,
+     "chi2": 17.88974096533865,
+     "ndof": 10,
+     "chi2_nu": 1.788974096533865,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 6.260541445089338,
+       "n": 3,
+       "fraction": 0.34995148656535213
+      },
+      "10-40": {
+       "chi2": 6.234161133515397,
+       "n": 3,
+       "fraction": 0.3484768810009086
+      },
+      "40-200": {
+       "chi2": 3.7236758012184676,
+       "n": 3,
+       "fraction": 0.20814587580854774
+      },
+      "gt200": {
+       "chi2": 1.6713625855154441,
+       "n": 2,
+       "fraction": 0.09342575662519133
+      }
+     },
+     "R": 2.7657783559571585,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 527.4371859296482,
+     "sigmav_cm3s": 5.393942183328939e-25,
+     "chi2": 15.637297380844961,
+     "ndof": 10,
+     "chi2_nu": 1.5637297380844961,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 6.612112460575636,
+       "n": 3,
+       "fraction": 0.42284240681354557
+      },
+      "10-40": {
+       "chi2": 6.112815462273398,
+       "n": 3,
+       "fraction": 0.390912528769923
+      },
+      "40-200": {
+       "chi2": 2.418071124033457,
+       "n": 3,
+       "fraction": 0.15463484930557717
+      },
+      "gt200": {
+       "chi2": 0.49429833396247047,
+       "n": 2,
+       "fraction": 0.031610215110954236
+      }
+     },
+     "R": 2.2540078953511222,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 557.286432160804,
+     "sigmav_cm3s": 5.699214054135835e-25,
+     "chi2": 15.755827373716784,
+     "ndof": 10,
+     "chi2_nu": 1.5755827373716784,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 6.549586867035913,
+       "n": 3,
+       "fraction": 0.41569298213825706
+      },
+      "10-40": {
+       "chi2": 5.934940643424891,
+       "n": 3,
+       "fraction": 0.3766822587384597
+      },
+      "40-200": {
+       "chi2": 2.478491804276093,
+       "n": 3,
+       "fraction": 0.15730635691087919
+      },
+      "gt200": {
+       "chi2": 0.7928080589798867,
+       "n": 2,
+       "fraction": 0.05031840221240404
+      }
+     },
+     "R": 2.3191449066219545,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 5.580584962835719e-26,
+     "chi2": 38.188533541392545,
+     "ndof": 10,
+     "chi2_nu": 3.8188533541392546,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 3.584172016722002,
+       "n": 3,
+       "fraction": 0.09385466485213732
+      },
+      "10-40": {
+       "chi2": 2.9517686061076356,
+       "n": 3,
+       "fraction": 0.07729463093701187
+      },
+      "40-200": {
+       "chi2": 29.276479882530857,
+       "n": 3,
+       "fraction": 0.7666301155763964
+      },
+      "gt200": {
+       "chi2": 2.3761130360320544,
+       "n": 2,
+       "fraction": 0.062220588634454524
+      }
+     },
+     "R": 1.8007116561005594,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "giem/ours",
+   "foreground": "giem",
+   "family": "2D band edge",
+   "set": "ours",
+   "halo_run": "r2_env_giem_ours_halo",
+   "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+   "caveats": [],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": true,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 169.24623115577887,
+     "sigmav_cm3s": 1.0955475399751288e-25,
+     "chi2": 207.54424320920197,
+     "ndof": 12,
+     "chi2_nu": 17.29535360076683,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 82.3431052894434,
+       "n": 4,
+       "fraction": 0.39674964728577217
+      },
+      "10-40": {
+       "chi2": 47.288491539051456,
+       "n": 3,
+       "fraction": 0.22784776300147846
+      },
+      "40-200": {
+       "chi2": 42.56302469541496,
+       "n": 3,
+       "fraction": 0.20507928351697027
+      },
+      "gt200": {
+       "chi2": 35.34962168529214,
+       "n": 3,
+       "fraction": 0.17032330619577904
+      }
+     },
+     "R": 3.1039489008644345,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 169.24623115577887,
+     "sigmav_cm3s": 1.6576454596410123e-25,
+     "chi2": 175.67100983408474,
+     "ndof": 12,
+     "chi2_nu": 14.639250819507062,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 82.44401903312223,
+       "n": 4,
+       "fraction": 0.4693091883002653
+      },
+      "10-40": {
+       "chi2": 25.787504495521453,
+       "n": 3,
+       "fraction": 0.14679430897492346
+      },
+      "40-200": {
+       "chi2": 32.08986462014894,
+       "n": 3,
+       "fraction": 0.18267023483531356
+      },
+      "gt200": {
+       "chi2": 35.34962168529214,
+       "n": 3,
+       "fraction": 0.20122626788949782
+      }
+     },
+     "R": 2.356809188182987,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 169.24623115577887,
+     "sigmav_cm3s": 1.630884059002681e-25,
+     "chi2": 173.34135118237796,
+     "ndof": 12,
+     "chi2_nu": 14.445112598531496,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 75.17088756440563,
+       "n": 4,
+       "fraction": 0.43365813783991997
+      },
+      "10-40": {
+       "chi2": 28.629988644734706,
+       "n": 3,
+       "fraction": 0.16516537138684342
+      },
+      "40-200": {
+       "chi2": 34.19085328794548,
+       "n": 3,
+       "fraction": 0.19724579885137847
+      },
+      "gt200": {
+       "chi2": 35.34962168529214,
+       "n": 3,
+       "fraction": 0.20393069192185814
+      }
+     },
+     "R": 2.318760331265945,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 20.0,
+     "sigmav_cm3s": 1.5527246947940314e-26,
+     "chi2": 376.6763460683297,
+     "ndof": 12,
+     "chi2_nu": 31.38969550569414,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 149.35068524702157,
+       "n": 4,
+       "fraction": 0.3964960550507441
+      },
+      "10-40": {
+       "chi2": 142.6967292932781,
+       "n": 3,
+       "fraction": 0.3788311392066883
+      },
+      "40-200": {
+       "chi2": 49.27930984273779,
+       "n": 3,
+       "fraction": 0.13082666420948674
+      },
+      "gt200": {
+       "chi2": 35.34962168529214,
+       "n": 3,
+       "fraction": 0.09384614153308067
+      }
+     },
+     "R": 1.7207735217218105,
+     "at_grid_edge": true
+    }
+   }
+  },
+  {
+   "id": "giem/cholis_44c35636",
+   "foreground": "giem",
+   "family": "2D band edge",
+   "set": "cholis_44c35636",
+   "halo_run": "r2_env_giem_chzb44c35636_halo",
+   "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+   "caveats": [
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": true,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 49.849246231155774,
+     "sigmav_cm3s": 2.228436723734025e-26,
+     "chi2": 121.96245110285065,
+     "ndof": 12,
+     "chi2_nu": 10.163537591904221,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 10.85497145899756,
+       "n": 4,
+       "fraction": 0.08900256891232522
+      },
+      "10-40": {
+       "chi2": 53.97276534572329,
+       "n": 3,
+       "fraction": 0.44253591870015946
+      },
+      "40-200": {
+       "chi2": 25.672307195386193,
+       "n": 3,
+       "fraction": 0.21049353274916388
+      },
+      "gt200": {
+       "chi2": 31.46240710274359,
+       "n": 3,
+       "fraction": 0.2579679796383513
+      }
+     },
+     "R": 2.2098154105745635,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 89.64824120603015,
+     "sigmav_cm3s": 6.354519713233972e-26,
+     "chi2": 128.04891404465448,
+     "ndof": 12,
+     "chi2_nu": 10.67074283705454,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 36.59380059378588,
+       "n": 4,
+       "fraction": 0.28577985894534436
+      },
+      "10-40": {
+       "chi2": 34.66865074992889,
+       "n": 3,
+       "fraction": 0.27074537108404445
+      },
+      "40-200": {
+       "chi2": 25.32405559819614,
+       "n": 3,
+       "fraction": 0.1977686088721134
+      },
+      "gt200": {
+       "chi2": 31.46240710274359,
+       "n": 3,
+       "fraction": 0.24570616109849794
+      }
+     },
+     "R": NaN,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 99.59798994974874,
+     "sigmav_cm3s": 7.088600931613428e-26,
+     "chi2": 126.34619464524923,
+     "ndof": 12,
+     "chi2_nu": 10.528849553770769,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 38.0982059119495,
+       "n": 4,
+       "fraction": 0.301538214260591
+      },
+      "10-40": {
+       "chi2": 31.82372683039334,
+       "n": 3,
+       "fraction": 0.25187720864682134
+      },
+      "40-200": {
+       "chi2": 24.9618548001628,
+       "n": 3,
+       "fraction": 0.19756712792379613
+      },
+      "gt200": {
+       "chi2": 31.46240710274359,
+       "n": 3,
+       "fraction": 0.24901744916879154
+      }
+     },
+     "R": 1.7383049999775442,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 20.0,
+     "sigmav_cm3s": 1.3191801046124582e-26,
+     "chi2": 248.74359581098443,
+     "ndof": 12,
+     "chi2_nu": 20.7286329842487,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 135.66841923930656,
+       "n": 4,
+       "fraction": 0.5454147223247445
+      },
+      "10-40": {
+       "chi2": 55.94046227354811,
+       "n": 3,
+       "fraction": 0.22489207045176032
+      },
+      "40-200": {
+       "chi2": 25.672307195386193,
+       "n": 3,
+       "fraction": 0.10320791219442729
+      },
+      "gt200": {
+       "chi2": 31.46240710274359,
+       "n": 3,
+       "fraction": 0.1264852950290679
+      }
+     },
+     "R": 1.4619527866145277,
+     "at_grid_edge": true
+    }
+   }
+  },
+  {
+   "id": "so_z6/ours",
+   "foreground": "so_z6",
+   "family": "2D band edge",
+   "set": "ours",
+   "halo_run": "r2_env_so_z6_ours_halo",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 388.1407035175879,
+     "sigmav_cm3s": 6.104548037417509e-25,
+     "chi2": 93.43924131727633,
+     "ndof": 12,
+     "chi2_nu": 7.786603443106361,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 41.17898857960407,
+       "n": 4,
+       "fraction": 0.44070337043704505
+      },
+      "10-40": {
+       "chi2": 7.814233609704046,
+       "n": 3,
+       "fraction": 0.08362903529118491
+      },
+      "40-200": {
+       "chi2": 34.125371763086996,
+       "n": 3,
+       "fraction": 0.36521456383847406
+      },
+      "gt200": {
+       "chi2": 10.320647364881216,
+       "n": 3,
+       "fraction": 0.11045303043329605
+      }
+     },
+     "R": 6.964013126545737,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 298.5929648241206,
+     "sigmav_cm3s": 6.474417203863011e-25,
+     "chi2": 62.725347799097314,
+     "ndof": 12,
+     "chi2_nu": 5.227112316591443,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 34.865138214049374,
+       "n": 4,
+       "fraction": 0.5558381011408456
+      },
+      "10-40": {
+       "chi2": 4.136360283911687,
+       "n": 3,
+       "fraction": 0.06594399918132002
+      },
+      "40-200": {
+       "chi2": 13.281122533154841,
+       "n": 3,
+       "fraction": 0.21173453793660704
+      },
+      "gt200": {
+       "chi2": 10.442726767981396,
+       "n": 3,
+       "fraction": 0.16648336174122702
+      }
+     },
+     "R": 5.569160227611513,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 318.49246231155774,
+     "sigmav_cm3s": 6.907770391817896e-25,
+     "chi2": 63.384397291889265,
+     "ndof": 12,
+     "chi2_nu": 5.282033107657439,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 34.21188281725486,
+       "n": 4,
+       "fraction": 0.5397524355987313
+      },
+      "10-40": {
+       "chi2": 3.4795451770378465,
+       "n": 3,
+       "fraction": 0.054895925901358895
+      },
+      "40-200": {
+       "chi2": 15.367169241209801,
+       "n": 3,
+       "fraction": 0.24244403824561098
+      },
+      "gt200": {
+       "chi2": 10.325800056386742,
+       "n": 3,
+       "fraction": 0.16290760025429857
+      }
+     },
+     "R": 5.306777883215653,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 39.89949748743719,
+     "sigmav_cm3s": 7.932928691721815e-26,
+     "chi2": 486.30822198840235,
+     "ndof": 12,
+     "chi2_nu": 40.525685165700196,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 146.24849574466688,
+       "n": 4,
+       "fraction": 0.30073210596088723
+      },
+      "10-40": {
+       "chi2": 168.37335860428635,
+       "n": 3,
+       "fraction": 0.34622766178175324
+      },
+      "40-200": {
+       "chi2": 160.71812523226157,
+       "n": 3,
+       "fraction": 0.3304861360869495
+      },
+      "gt200": {
+       "chi2": 10.968242407187637,
+       "n": 3,
+       "fraction": 0.022554096170410237
+      }
+     },
+     "R": 3.9420381759201266,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "so_z6/cholis_44c35636",
+   "foreground": "so_z6",
+   "family": "2D band edge",
+   "set": "cholis_44c35636",
+   "halo_run": "r2_env_so_z6_chzb44c35636_halo",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 149.3467336683417,
+     "sigmav_cm3s": 2.0689056016860406e-25,
+     "chi2": 143.96222820669493,
+     "ndof": 12,
+     "chi2_nu": 11.99685235055791,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 43.705753776744686,
+       "n": 4,
+       "fraction": 0.30359181238841204
+      },
+      "10-40": {
+       "chi2": 40.81875534379384,
+       "n": 3,
+       "fraction": 0.28353795194936815
+      },
+      "40-200": {
+       "chi2": 55.093014692817846,
+       "n": 3,
+       "fraction": 0.38269076117464373
+      },
+      "gt200": {
+       "chi2": 4.344704393338553,
+       "n": 3,
+       "fraction": 0.030179474487576064
+      }
+     },
+     "R": 6.766666863090636,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 139.3969849246231,
+     "sigmav_cm3s": 2.825748733217751e-25,
+     "chi2": 103.07530505543347,
+     "ndof": 12,
+     "chi2_nu": 8.589608754619457,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 36.086554265502514,
+       "n": 4,
+       "fraction": 0.3500989324852865
+      },
+      "10-40": {
+       "chi2": 17.20146343880578,
+       "n": 3,
+       "fraction": 0.16688248877415307
+      },
+      "40-200": {
+       "chi2": 45.44258295778663,
+       "n": 3,
+       "fraction": 0.44086779984156044
+      },
+      "gt200": {
+       "chi2": 4.344704393338553,
+       "n": 3,
+       "fraction": 0.042150778899
+      }
+     },
+     "R": 5.106858411014471,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 149.3467336683417,
+     "sigmav_cm3s": 3.031238155562897e-25,
+     "chi2": 98.265770322096,
+     "ndof": 12,
+     "chi2_nu": 8.188814193508,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 34.103990927188434,
+       "n": 4,
+       "fraction": 0.34705870432198527
+      },
+      "10-40": {
+       "chi2": 16.06625472656016,
+       "n": 3,
+       "fraction": 0.16349797771795932
+      },
+      "40-200": {
+       "chi2": 43.75082027500886,
+       "n": 3,
+       "fraction": 0.44522950495988806
+      },
+      "gt200": {
+       "chi2": 4.344704393338553,
+       "n": 3,
+       "fraction": 0.044213813000167405
+      }
+     },
+     "R": 5.192572318722967,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 20.0,
+     "sigmav_cm3s": 3.6237793943785376e-26,
+     "chi2": 479.51269273873584,
+     "ndof": 12,
+     "chi2_nu": 39.95939106156132,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 182.15684392123933,
+       "n": 4,
+       "fraction": 0.3798790869973657
+      },
+      "10-40": {
+       "chi2": 228.66698649795993,
+       "n": 3,
+       "fraction": 0.4768736885606278
+      },
+      "40-200": {
+       "chi2": 64.34415792619805,
+       "n": 3,
+       "fraction": 0.13418655835510113
+      },
+      "gt200": {
+       "chi2": 4.344704393338553,
+       "n": 3,
+       "fraction": 0.0090606660869054
+      }
+     },
+     "R": 4.015975047807719,
+     "at_grid_edge": true
+    }
+   }
+  },
+  {
+   "id": "sl_z10/ours",
+   "foreground": "sl_z10",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z10_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 746.3316582914572,
+     "sigmav_cm3s": 1.0265302717240556e-24,
+     "chi2": 97.62294872626326,
+     "ndof": 8,
+     "chi2_nu": 12.202868590782908,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 69.09663003444777,
+       "n": 3,
+       "fraction": 0.7077908518026446
+      },
+      "10-40": {
+       "chi2": 18.798519231856933,
+       "n": 3,
+       "fraction": 0.19256250171840603
+      },
+      "40-200": {
+       "chi2": 9.727799459958536,
+       "n": 3,
+       "fraction": 0.09964664647894916
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.353148157598298,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 577.1859296482412,
+     "sigmav_cm3s": 1.0713827253524153e-24,
+     "chi2": 101.81992474288914,
+     "ndof": 8,
+     "chi2_nu": 12.727490592861143,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 72.6763990354657,
+       "n": 3,
+       "fraction": 0.7137738435673049
+      },
+      "10-40": {
+       "chi2": 21.46522398309958,
+       "n": 3,
+       "fraction": 0.21081555537683364
+      },
+      "40-200": {
+       "chi2": 7.678301724323858,
+       "n": 3,
+       "fraction": 0.07541060105586153
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.28570575472361,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 626.9346733668341,
+     "sigmav_cm3s": 1.169813479507272e-24,
+     "chi2": 100.21583885144281,
+     "ndof": 8,
+     "chi2_nu": 12.526979856430351,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 70.58757519710383,
+       "n": 3,
+       "fraction": 0.70435547919467
+      },
+      "10-40": {
+       "chi2": 21.384476251894114,
+       "n": 3,
+       "fraction": 0.21338419652001187
+      },
+      "40-200": {
+       "chi2": 8.243787402444863,
+       "n": 3,
+       "fraction": 0.08226032428531806
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.140067124781472,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 79.69849246231155,
+     "sigmav_cm3s": 1.470921813241627e-25,
+     "chi2": 154.79397869361173,
+     "ndof": 8,
+     "chi2_nu": 19.349247336701467,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 36.89624794780918,
+       "n": 3,
+       "fraction": 0.23835712641535628
+      },
+      "10-40": {
+       "chi2": 17.763535952516698,
+       "n": 3,
+       "fraction": 0.11475598794237718
+      },
+      "40-200": {
+       "chi2": 100.13419479328587,
+       "n": 3,
+       "fraction": 0.6468868856422666
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.394074670494187,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sl_z4/ours",
+   "foreground": "sl_z4",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z4_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 656.7839195979899,
+     "sigmav_cm3s": 8.867764663892022e-25,
+     "chi2": 61.78134314281163,
+     "ndof": 8,
+     "chi2_nu": 7.722667892851454,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 39.34728591378094,
+       "n": 3,
+       "fraction": 0.63687974252724
+      },
+      "10-40": {
+       "chi2": 12.591086886201984,
+       "n": 3,
+       "fraction": 0.2038007956074516
+      },
+      "40-200": {
+       "chi2": 9.842970342828709,
+       "n": 3,
+       "fraction": 0.15931946186530838
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.934691392804762,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 497.5879396984924,
+     "sigmav_cm3s": 9.076046293965654e-25,
+     "chi2": 64.60064822475398,
+     "ndof": 8,
+     "chi2_nu": 8.075081028094248,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 45.62103693096068,
+       "n": 3,
+       "fraction": 0.706200915697304
+      },
+      "10-40": {
+       "chi2": 13.400904148306182,
+       "n": 3,
+       "fraction": 0.20744225509444905
+      },
+      "40-200": {
+       "chi2": 5.578707145487116,
+       "n": 3,
+       "fraction": 0.08635682920824687
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.8957226722890206,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 547.3366834170854,
+     "sigmav_cm3s": 1.0055635966814302e-24,
+     "chi2": 63.93258032808577,
+     "ndof": 8,
+     "chi2_nu": 7.991572541010721,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 43.67882067712105,
+       "n": 3,
+       "fraction": 0.683201279425489
+      },
+      "10-40": {
+       "chi2": 13.773630942705266,
+       "n": 3,
+       "fraction": 0.2154399348817534
+      },
+      "40-200": {
+       "chi2": 6.480128708259455,
+       "n": 3,
+       "fraction": 0.1013587856927576
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.128005160278351,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.2438788180381535e-25,
+     "chi2": 152.27431446524986,
+     "ndof": 8,
+     "chi2_nu": 19.034289308156232,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 29.494434849830178,
+       "n": 3,
+       "fraction": 0.19369277710037586
+      },
+      "10-40": {
+       "chi2": 12.270305369075372,
+       "n": 3,
+       "fraction": 0.08058026996979552
+      },
+      "40-200": {
+       "chi2": 110.50957424634431,
+       "n": 3,
+       "fraction": 0.7257269529298287
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.3345905244117793,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sl_z6/ours",
+   "foreground": "sl_z6",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z6_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 706.5326633165829,
+     "sigmav_cm3s": 9.714823323413966e-25,
+     "chi2": 75.49242005218633,
+     "ndof": 8,
+     "chi2_nu": 9.436552506523292,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 49.93234106609003,
+       "n": 3,
+       "fraction": 0.6614219153601494
+      },
+      "10-40": {
+       "chi2": 15.60855611095805,
+       "n": 3,
+       "fraction": 0.20675660020129413
+      },
+      "40-200": {
+       "chi2": 9.951522875138238,
+       "n": 3,
+       "fraction": 0.13182148443855632
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.101440929360398,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 527.4371859296482,
+     "sigmav_cm3s": 9.752855357282415e-25,
+     "chi2": 79.1754373602358,
+     "ndof": 8,
+     "chi2_nu": 9.896929670029476,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 56.52860946465361,
+       "n": 3,
+       "fraction": 0.7139664945260399
+      },
+      "10-40": {
+       "chi2": 16.172193177718263,
+       "n": 3,
+       "fraction": 0.2042577056333434
+      },
+      "40-200": {
+       "chi2": 6.474634717863934,
+       "n": 3,
+       "fraction": 0.08177579984061677
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.075500298367114,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 567.2361809045226,
+     "sigmav_cm3s": 1.0521395835016361e-24,
+     "chi2": 78.1178044717674,
+     "ndof": 8,
+     "chi2_nu": 9.764725558970925,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 55.54263405011976,
+       "n": 3,
+       "fraction": 0.7110112019366015
+      },
+      "10-40": {
+       "chi2": 15.858836941523357,
+       "n": 3,
+       "fraction": 0.20301181079986585
+      },
+      "40-200": {
+       "chi2": 6.716333480124277,
+       "n": 3,
+       "fraction": 0.08597698726353262
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.244593132388947,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.2559809750322892e-25,
+     "chi2": 154.60701717213675,
+     "ndof": 8,
+     "chi2_nu": 19.325877146517094,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 24.18484959846018,
+       "n": 3,
+       "fraction": 0.1564278907957534
+      },
+      "10-40": {
+       "chi2": 9.066178083589339,
+       "n": 3,
+       "fraction": 0.05864014615517234
+      },
+      "40-200": {
+       "chi2": 121.35598949008725,
+       "n": 3,
+       "fraction": 0.7849319630490744
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.3670339887206557,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sl_z6_c5/ours",
+   "foreground": "sl_z6_c5",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z6_c5_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 726.43216080402,
+     "sigmav_cm3s": 9.583354423743281e-25,
+     "chi2": 82.05777395195216,
+     "ndof": 8,
+     "chi2_nu": 10.25722174399402,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 55.90599131333934,
+       "n": 3,
+       "fraction": 0.6813003646196197
+      },
+      "10-40": {
+       "chi2": 17.145561748320723,
+       "n": 3,
+       "fraction": 0.208945002070859
+      },
+      "40-200": {
+       "chi2": 9.006220890292086,
+       "n": 3,
+       "fraction": 0.10975463330952116
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.014695778453955,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 557.286432160804,
+     "sigmav_cm3s": 9.925007951553924e-25,
+     "chi2": 86.41055502622318,
+     "ndof": 8,
+     "chi2_nu": 10.801319378277897,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 60.414981674162355,
+       "n": 3,
+       "fraction": 0.6991620601884585
+      },
+      "10-40": {
+       "chi2": 18.73548495893788,
+       "n": 3,
+       "fraction": 0.21681940306079722
+      },
+      "40-200": {
+       "chi2": 7.26008839312296,
+       "n": 3,
+       "fraction": 0.08401853675074447
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.0387203253622665,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 597.0854271356783,
+     "sigmav_cm3s": 1.0660151522240682e-24,
+     "chi2": 85.48888216320294,
+     "ndof": 8,
+     "chi2_nu": 10.686110270400368,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 59.63419601482211,
+       "n": 3,
+       "fraction": 0.6975666835949167
+      },
+      "10-40": {
+       "chi2": 18.436085095915644,
+       "n": 3,
+       "fraction": 0.21565476854312063
+      },
+      "40-200": {
+       "chi2": 7.418601052465181,
+       "n": 3,
+       "fraction": 0.08677854786196253
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.112347405492212,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.199156696301349e-25,
+     "chi2": 143.18617006085353,
+     "ndof": 8,
+     "chi2_nu": 17.89827125760669,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 23.389640321852767,
+       "n": 3,
+       "fraction": 0.16335125321050398
+      },
+      "10-40": {
+       "chi2": 6.377648514606121,
+       "n": 3,
+       "fraction": 0.04454095330502692
+      },
+      "40-200": {
+       "chi2": 113.41888122439464,
+       "n": 3,
+       "fraction": 0.7921077934844691
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.21469945366395,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sl_z6_r20/ours",
+   "foreground": "sl_z6_r20",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z6_r20_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 706.5326633165829,
+     "sigmav_cm3s": 9.70017685550092e-25,
+     "chi2": 75.76220514635666,
+     "ndof": 8,
+     "chi2_nu": 9.470275643294583,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 50.62882187132455,
+       "n": 3,
+       "fraction": 0.6682596127385719
+      },
+      "10-40": {
+       "chi2": 15.424334629594796,
+       "n": 3,
+       "fraction": 0.20358877622157673
+      },
+      "40-200": {
+       "chi2": 9.709048645437315,
+       "n": 3,
+       "fraction": 0.12815161103985123
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.093749786825454,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 537.3869346733668,
+     "sigmav_cm3s": 9.947349521412421e-25,
+     "chi2": 79.69105314004462,
+     "ndof": 8,
+     "chi2_nu": 9.961381642505577,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 56.072980382965234,
+       "n": 3,
+       "fraction": 0.7036295565629646
+      },
+      "10-40": {
+       "chi2": 16.70309382317538,
+       "n": 3,
+       "fraction": 0.20959810624942166
+      },
+      "40-200": {
+       "chi2": 6.914978933904008,
+       "n": 3,
+       "fraction": 0.08677233718761389
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.120271942263826,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 577.1859296482412,
+     "sigmav_cm3s": 1.0714991581933894e-24,
+     "chi2": 78.64981327575795,
+     "ndof": 8,
+     "chi2_nu": 9.831226659469744,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 55.15048264024044,
+       "n": 3,
+       "fraction": 0.7012156843510187
+      },
+      "10-40": {
+       "chi2": 16.421753312232887,
+       "n": 3,
+       "fraction": 0.20879583343263355
+      },
+      "40-200": {
+       "chi2": 7.0775773232846415,
+       "n": 3,
+       "fraction": 0.08998848221634809
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.286171505089743,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.2516526073565403e-25,
+     "chi2": 152.6757979554534,
+     "ndof": 8,
+     "chi2_nu": 19.084474744431674,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 23.85028752550427,
+       "n": 3,
+       "fraction": 0.1562152472421538
+      },
+      "10-40": {
+       "chi2": 8.395346401869201,
+       "n": 3,
+       "fraction": 0.05498806303484153
+      },
+      "40-200": {
+       "chi2": 120.43016402807993,
+       "n": 3,
+       "fraction": 0.7887966897230048
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.355430499997786,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sl_z6_tinf/ours",
+   "foreground": "sl_z6_tinf",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z6_tinf_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 676.6834170854271,
+     "sigmav_cm3s": 9.298337688134993e-25,
+     "chi2": 67.7967475395691,
+     "ndof": 8,
+     "chi2_nu": 8.474593442446137,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 43.56578293944669,
+       "n": 3,
+       "fraction": 0.6425939963273286
+      },
+      "10-40": {
+       "chi2": 13.836687305416952,
+       "n": 3,
+       "fraction": 0.2040907242245104
+      },
+      "40-200": {
+       "chi2": 10.39427729470546,
+       "n": 3,
+       "fraction": 0.15331527944816103
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.909558609696241,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 507.537688442211,
+     "sigmav_cm3s": 9.397989963079547e-25,
+     "chi2": 71.03718033677055,
+     "ndof": 8,
+     "chi2_nu": 8.879647542096318,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 50.17064225408854,
+       "n": 3,
+       "fraction": 0.7062589198535378
+      },
+      "10-40": {
+       "chi2": 14.475220335066421,
+       "n": 3,
+       "fraction": 0.20376963537182655
+      },
+      "40-200": {
+       "chi2": 6.391317747615595,
+       "n": 3,
+       "fraction": 0.0899714447746358
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.997327562125911,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 557.286432160804,
+     "sigmav_cm3s": 1.0389837311002932e-24,
+     "chi2": 70.14270778355817,
+     "ndof": 8,
+     "chi2_nu": 8.76783847294477,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 48.11493141344983,
+       "n": 3,
+       "fraction": 0.6859577129802257
+      },
+      "10-40": {
+       "chi2": 14.728043098540354,
+       "n": 3,
+       "fraction": 0.20997254830804646
+      },
+      "40-200": {
+       "chi2": 7.299733271567979,
+       "n": 3,
+       "fraction": 0.10406973871172787
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.227870378540603,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.2610661875781956e-25,
+     "chi2": 150.75421677894641,
+     "ndof": 8,
+     "chi2_nu": 18.844277097368302,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 25.715431647373464,
+       "n": 3,
+       "fraction": 0.1705785230875529
+      },
+      "10-40": {
+       "chi2": 10.450485579405088,
+       "n": 3,
+       "fraction": 0.0693213483688408
+      },
+      "40-200": {
+       "chi2": 114.58829955216785,
+       "n": 3,
+       "fraction": 0.7601001285436063
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.3806664272864517,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sl_z8/ours",
+   "foreground": "sl_z8",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sl_z8_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 736.3819095477386,
+     "sigmav_cm3s": 1.0137154185422256e-24,
+     "chi2": 90.3725420285428,
+     "ndof": 8,
+     "chi2_nu": 11.29656775356785,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 62.847741227522896,
+       "n": 3,
+       "fraction": 0.6954296052408638
+      },
+      "10-40": {
+       "chi2": 17.7188614340556,
+       "n": 3,
+       "fraction": 0.19606465676775328
+      },
+      "40-200": {
+       "chi2": 9.8059393669643,
+       "n": 3,
+       "fraction": 0.10850573799138286
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.295333196187273,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 557.286432160804,
+     "sigmav_cm3s": 1.0323773855655419e-24,
+     "chi2": 94.62444959712154,
+     "ndof": 8,
+     "chi2_nu": 11.828056199640193,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 68.38594749425329,
+       "n": 3,
+       "fraction": 0.7227090649976534
+      },
+      "10-40": {
+       "chi2": 19.116922746984024,
+       "n": 3,
+       "fraction": 0.20202942081435957
+      },
+      "40-200": {
+       "chi2": 7.121579355884233,
+       "n": 3,
+       "fraction": 0.0752615141879871
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.2009875970679795,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 607.0351758793969,
+     "sigmav_cm3s": 1.1303422338150127e-24,
+     "chi2": 93.52502017309759,
+     "ndof": 8,
+     "chi2_nu": 11.690627521637198,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 66.28401048444192,
+       "n": 3,
+       "fraction": 0.7087302452516174
+      },
+      "10-40": {
+       "chi2": 19.30903180426455,
+       "n": 3,
+       "fraction": 0.20645846179479124
+      },
+      "40-200": {
+       "chi2": 7.93197788439111,
+       "n": 3,
+       "fraction": 0.08481129295359124
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.23500399541962,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 79.69849246231155,
+     "sigmav_cm3s": 1.4724253786588225e-25,
+     "chi2": 158.76636389424647,
+     "ndof": 8,
+     "chi2_nu": 19.84579548678081,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 39.69032223566513,
+       "n": 3,
+       "fraction": 0.2499920087739911
+      },
+      "10-40": {
+       "chi2": 20.034652005108832,
+       "n": 3,
+       "fraction": 0.12618952474375378
+      },
+      "40-200": {
+       "chi2": 99.0413896534725,
+       "n": 3,
+       "fraction": 0.6238184664822551
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.3975440685627953,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "ss_z10/ours",
+   "foreground": "ss_z10",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_ss_z10_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 557.286432160804,
+     "sigmav_cm3s": 8.36852327118563e-25,
+     "chi2": 117.16717406197604,
+     "ndof": 9,
+     "chi2_nu": 13.018574895775116,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 92.34700784984912,
+       "n": 4,
+       "fraction": 0.7881645058794522
+      },
+      "10-40": {
+       "chi2": 9.191504616096456,
+       "n": 3,
+       "fraction": 0.0784477793348039
+      },
+      "40-200": {
+       "chi2": 15.62866159603047,
+       "n": 3,
+       "fraction": 0.1333877147857439
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 6.380265680517288,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 427.9396984924623,
+     "sigmav_cm3s": 8.750851734499857e-25,
+     "chi2": 111.06256012287504,
+     "ndof": 9,
+     "chi2_nu": 12.340284458097226,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 93.40108967937451,
+       "n": 4,
+       "fraction": 0.8409772796164557
+      },
+      "10-40": {
+       "chi2": 9.469823716766156,
+       "n": 3,
+       "fraction": 0.08526567104422168
+      },
+      "40-200": {
+       "chi2": 8.19164672673438,
+       "n": 3,
+       "fraction": 0.07375704933932263
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.845347617744487,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 457.78894472361804,
+     "sigmav_cm3s": 9.381712518833793e-25,
+     "chi2": 109.77922980038981,
+     "ndof": 9,
+     "chi2_nu": 12.197692200043313,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 92.13233472033704,
+       "n": 4,
+       "fraction": 0.8392510576714749
+      },
+      "10-40": {
+       "chi2": 8.946692311661838,
+       "n": 3,
+       "fraction": 0.08149713136018075
+      },
+      "40-200": {
+       "chi2": 8.700202768390938,
+       "n": 3,
+       "fraction": 0.07925181096834444
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.6328506727181304,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 1.1928109372954957e-25,
+     "chi2": 267.4835791156974,
+     "ndof": 9,
+     "chi2_nu": 29.720397679521934,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 98.51138238989427,
+       "n": 4,
+       "fraction": 0.368289458050373
+      },
+      "10-40": {
+       "chi2": 35.531205920259104,
+       "n": 3,
+       "fraction": 0.1328350922988451
+      },
+      "40-200": {
+       "chi2": 133.440990805544,
+       "n": 3,
+       "fraction": 0.4988754496507818
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.848895004047737,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "ss_z4/ours",
+   "foreground": "ss_z4",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_ss_z4_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 447.83919597989944,
+     "sigmav_cm3s": 6.8897338246076175e-25,
+     "chi2": 87.52101984068577,
+     "ndof": 9,
+     "chi2_nu": 9.724557760076197,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 55.640202249231926,
+       "n": 4,
+       "fraction": 0.6357353050788669
+      },
+      "10-40": {
+       "chi2": 7.19609493209815,
+       "n": 3,
+       "fraction": 0.08222133317455828
+      },
+      "40-200": {
+       "chi2": 24.684722659355682,
+       "n": 3,
+       "fraction": 0.28204336174657474
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 6.755871104370755,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 348.34170854271355,
+     "sigmav_cm3s": 7.366545149870076e-25,
+     "chi2": 69.25363344138405,
+     "ndof": 9,
+     "chi2_nu": 7.694848160153784,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 54.4789445371814,
+       "n": 4,
+       "fraction": 0.7866582853489141
+      },
+      "10-40": {
+       "chi2": 5.992431277754081,
+       "n": 3,
+       "fraction": 0.08652876361824462
+      },
+      "40-200": {
+       "chi2": 8.782257626448565,
+       "n": 3,
+       "fraction": 0.12681295103284113
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.190702207143449,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 368.24120603015075,
+     "sigmav_cm3s": 7.77760775217375e-25,
+     "chi2": 69.50759625747128,
+     "ndof": 9,
+     "chi2_nu": 7.723066250830142,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 53.88597644332676,
+       "n": 4,
+       "fraction": 0.775253056424529
+      },
+      "10-40": {
+       "chi2": 5.037904300259521,
+       "n": 3,
+       "fraction": 0.07247990970077611
+      },
+      "40-200": {
+       "chi2": 10.583715513884988,
+       "n": 3,
+       "fraction": 0.15226703387469478
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.156994390925567,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 49.849246231155774,
+     "sigmav_cm3s": 1.0016320375530432e-25,
+     "chi2": 385.5237066677473,
+     "ndof": 9,
+     "chi2_nu": 42.83596740752748,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 134.16298008849714,
+       "n": 4,
+       "fraction": 0.34800189396425807
+      },
+      "10-40": {
+       "chi2": 84.1450805868638,
+       "n": 3,
+       "fraction": 0.2182617544175613
+      },
+      "40-200": {
+       "chi2": 167.21564599238636,
+       "n": 3,
+       "fraction": 0.4337363516181806
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.8314355027259324,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "ss_z6/ours",
+   "foreground": "ss_z6",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_ss_z6_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 487.63819095477385,
+     "sigmav_cm3s": 7.433857221653736e-25,
+     "chi2": 94.37115245098974,
+     "ndof": 9,
+     "chi2_nu": 10.485683605665526,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 65.9620076552334,
+       "n": 4,
+       "fraction": 0.6989636763150667
+      },
+      "10-40": {
+       "chi2": 7.15485006270955,
+       "n": 3,
+       "fraction": 0.07581607172197367
+      },
+      "40-200": {
+       "chi2": 21.254294733046777,
+       "n": 3,
+       "fraction": 0.22522025196295956
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 6.923495506724083,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 368.24120603015075,
+     "sigmav_cm3s": 7.649348803063327e-25,
+     "chi2": 81.47739309559482,
+     "ndof": 9,
+     "chi2_nu": 9.053043677288313,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 67.08733480943465,
+       "n": 4,
+       "fraction": 0.8233858774877987
+      },
+      "10-40": {
+       "chi2": 5.829276145364236,
+       "n": 3,
+       "fraction": 0.07154470613124468
+      },
+      "40-200": {
+       "chi2": 8.560782140795922,
+       "n": 3,
+       "fraction": 0.1050694163809565
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.071951444273545,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 408.0402010050251,
+     "sigmav_cm3s": 8.55158116361417e-25,
+     "chi2": 81.1605740661278,
+     "ndof": 9,
+     "chi2_nu": 9.017841562903088,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 65.11739579134398,
+       "n": 4,
+       "fraction": 0.8023279349686192
+      },
+      "10-40": {
+       "chi2": 6.851379657359178,
+       "n": 3,
+       "fraction": 0.0844175849689879
+      },
+      "40-200": {
+       "chi2": 9.191798617424634,
+       "n": 3,
+       "fraction": 0.11325448006239293
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.863686260170362,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 1.2269139180758673e-25,
+     "chi2": 327.0485879990128,
+     "ndof": 9,
+     "chi2_nu": 36.338731999890314,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 151.458924099478,
+       "n": 4,
+       "fraction": 0.4631083259712321
+      },
+      "10-40": {
+       "chi2": 48.97451557608177,
+       "n": 3,
+       "fraction": 0.1497469103160586
+      },
+      "40-200": {
+       "chi2": 126.61514832345303,
+       "n": 3,
+       "fraction": 0.38714476371270934
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.958936577481257,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sy_z10/ours",
+   "foreground": "sy_z10",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sy_z10_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 666.7336683417085,
+     "sigmav_cm3s": 9.53025635394305e-25,
+     "chi2": 64.52594188627407,
+     "ndof": 8,
+     "chi2_nu": 8.065742735784259,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 39.425509565898004,
+       "n": 3,
+       "fraction": 0.6110024652624959
+      },
+      "10-40": {
+       "chi2": 13.243847001020443,
+       "n": 3,
+       "fraction": 0.2052484103891503
+      },
+      "40-200": {
+       "chi2": 11.85658531935561,
+       "n": 3,
+       "fraction": 0.18374912434835355
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.145840350789272,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 507.537688442211,
+     "sigmav_cm3s": 9.804182615655837e-25,
+     "chi2": 66.70582372555458,
+     "ndof": 8,
+     "chi2_nu": 8.338227965694323,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 45.34425953784749,
+       "n": 3,
+       "fraction": 0.6797646293134132
+      },
+      "10-40": {
+       "chi2": 14.18911378030366,
+       "n": 3,
+       "fraction": 0.21271176919546683
+      },
+      "40-200": {
+       "chi2": 7.172450407403435,
+       "n": 3,
+       "fraction": 0.1075236014911201
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.170096961971512,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 547.3366834170854,
+     "sigmav_cm3s": 1.0612301062933821e-24,
+     "chi2": 65.96871725227219,
+     "ndof": 8,
+     "chi2_nu": 8.246089656534023,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 44.36946381602168,
+       "n": 3,
+       "fraction": 0.6725833950408282
+      },
+      "10-40": {
+       "chi2": 13.949250577703003,
+       "n": 3,
+       "fraction": 0.21145250595610973
+      },
+      "40-200": {
+       "chi2": 7.650002858547504,
+       "n": 3,
+       "fraction": 0.11596409900306212
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.356525404737462,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 69.74874371859296,
+     "sigmav_cm3s": 1.307308089694589e-25,
+     "chi2": 168.3981482498238,
+     "ndof": 8,
+     "chi2_nu": 21.049768531227976,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 29.625014485223154,
+       "n": 3,
+       "fraction": 0.17592244803828566
+      },
+      "10-40": {
+       "chi2": 12.829611811719747,
+       "n": 3,
+       "fraction": 0.076186181054002
+      },
+      "40-200": {
+       "chi2": 125.9435219528809,
+       "n": 3,
+       "fraction": 0.7478913709077123
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.5046317255068224,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sy_z4/ours",
+   "foreground": "sy_z4",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sy_z4_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 577.1859296482412,
+     "sigmav_cm3s": 8.257945967067191e-25,
+     "chi2": 43.46629809719777,
+     "ndof": 8,
+     "chi2_nu": 5.4332872621497215,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 22.286571559165374,
+       "n": 3,
+       "fraction": 0.5127322209342269
+      },
+      "10-40": {
+       "chi2": 8.87109923975151,
+       "n": 3,
+       "fraction": 0.20409143700055332
+      },
+      "40-200": {
+       "chi2": 12.308627298280891,
+       "n": 3,
+       "fraction": 0.28317634206521985
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.954244768545241,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 427.9396984924623,
+     "sigmav_cm3s": 8.282489374617268e-25,
+     "chi2": 40.43655864071726,
+     "ndof": 8,
+     "chi2_nu": 5.054569830089657,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 26.7895925741717,
+       "n": 3,
+       "fraction": 0.6625092113352133
+      },
+      "10-40": {
+       "chi2": 7.915440940427281,
+       "n": 3,
+       "fraction": 0.19574961882282665
+      },
+      "40-200": {
+       "chi2": 5.73152512611828,
+       "n": 3,
+       "fraction": 0.14174116984196
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.586015324894483,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 457.78894472361804,
+     "sigmav_cm3s": 8.874648935697933e-25,
+     "chi2": 40.38853230006749,
+     "ndof": 8,
+     "chi2_nu": 5.048566537508436,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 26.703571003618084,
+       "n": 3,
+       "fraction": 0.6611671552019597
+      },
+      "10-40": {
+       "chi2": 7.490920251636337,
+       "n": 3,
+       "fraction": 0.1854714649193583
+      },
+      "40-200": {
+       "chi2": 6.194041044813067,
+       "n": 3,
+       "fraction": 0.15336137987868198
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.382453971953114,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 1.1042650789555312e-25,
+     "chi2": 184.3814174351997,
+     "ndof": 8,
+     "chi2_nu": 23.04767717939996,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 36.49330904059528,
+       "n": 3,
+       "fraction": 0.19792292275560114
+      },
+      "10-40": {
+       "chi2": 23.934887148823645,
+       "n": 3,
+       "fraction": 0.129811818792615
+      },
+      "40-200": {
+       "chi2": 123.95322124578075,
+       "n": 3,
+       "fraction": 0.6722652584517838
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.563180226342458,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sy_z6/ours",
+   "foreground": "sy_z6",
+   "family": "2D IEM grid (Fig. 7 scan, k00-k09)",
+   "set": "ours",
+   "halo_run": "r2_scan10_sy_z6_rho2",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "bins k00-k09 only (Fig. 7 disk-cut scan fit, job 23981, |b| >= 10): k10-k12 were not fitted, so sums over all common bins and chi^2/nu are not comparable with the 13-bin members"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": true,
+   "in_ranges": true,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 616.9849246231155,
+     "sigmav_cm3s": 8.875465991225035e-25,
+     "chi2": 49.57897365306459,
+     "ndof": 8,
+     "chi2_nu": 6.197371706633073,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 26.574577513344934,
+       "n": 3,
+       "fraction": 0.5360049947645962
+      },
+      "10-40": {
+       "chi2": 10.528632968430276,
+       "n": 3,
+       "fraction": 0.21236084962358792
+      },
+      "40-200": {
+       "chi2": 12.475763171289383,
+       "n": 3,
+       "fraction": 0.25163415561181607
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.598552868254434,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 457.78894472361804,
+     "sigmav_cm3s": 8.889455335467938e-25,
+     "chi2": 48.54632772926863,
+     "ndof": 8,
+     "chi2_nu": 6.068290966158579,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 32.4038320044541,
+       "n": 3,
+       "fraction": 0.6674826607928532
+      },
+      "10-40": {
+       "chi2": 9.942272373720478,
+       "n": 3,
+       "fraction": 0.20479967978558902
+      },
+      "40-200": {
+       "chi2": 6.200223351094064,
+       "n": 3,
+       "fraction": 0.1277176594215579
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.389765626301645,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 497.5879396984924,
+     "sigmav_cm3s": 9.707931927437727e-25,
+     "chi2": 48.27969516521894,
+     "ndof": 8,
+     "chi2_nu": 6.034961895652367,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 31.607842919847453,
+       "n": 3,
+       "fraction": 0.6546819074081061
+      },
+      "10-40": {
+       "chi2": 9.941099361298157,
+       "n": 3,
+       "fraction": 0.20590642354469132
+      },
+      "40-200": {
+       "chi2": 6.730752884073334,
+       "n": 3,
+       "fraction": 0.13941166904720267
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.166947730963251,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 1.098046226377702e-25,
+     "chi2": 176.0374719106109,
+     "ndof": 8,
+     "chi2_nu": 22.00468398882636,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 20.571869412243156,
+       "n": 3,
+       "fraction": 0.11686074100569471
+      },
+      "10-40": {
+       "chi2": 19.98606920602232,
+       "n": 3,
+       "fraction": 0.1135330392393441
+      },
+      "40-200": {
+       "chi2": 135.47953329234542,
+       "n": 3,
+       "fraction": 0.7696062197549612
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.543113583868516,
+     "at_grid_edge": false
+    }
+   },
+   "note": "2D IEM grid member, bins k00-k09 (24 Nov 2026 rule): in the mass, sigma v and R ranges; chi^2/nu not comparable with the 13-bin members, in no chi^2/nu range"
+  },
+  {
+   "id": "sa50_r12/ours",
+   "foreground": "sa50_r12",
+   "family": "v57 SA50 R12",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa50_r12",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 318.49246231155774,
+     "sigmav_cm3s": 5.109977427867915e-25,
+     "chi2": 142.9463711618611,
+     "ndof": 12,
+     "chi2_nu": 11.912197596821757,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 61.349300383269835,
+       "n": 4,
+       "fraction": 0.4291770395052755
+      },
+      "10-40": {
+       "chi2": 10.356039726048467,
+       "n": 3,
+       "fraction": 0.07244702780402947
+      },
+      "40-200": {
+       "chi2": 60.717993948060226,
+       "n": 3,
+       "fraction": 0.42476065292562065
+      },
+      "gt200": {
+       "chi2": 10.523037104482565,
+       "n": 3,
+       "fraction": 0.07361527976507438
+      }
+     },
+     "R": 7.574239366157134,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 258.7939698492462,
+     "sigmav_cm3s": 5.8259163375710165e-25,
+     "chi2": 91.71230627723065,
+     "ndof": 12,
+     "chi2_nu": 7.642692189769221,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 49.05347704723941,
+       "n": 4,
+       "fraction": 0.5348625395915694
+      },
+      "10-40": {
+       "chi2": 5.6393594881366464,
+       "n": 3,
+       "fraction": 0.061489670438445033
+      },
+      "40-200": {
+       "chi2": 26.030163092833696,
+       "n": 3,
+       "fraction": 0.2838241033231566
+      },
+      "gt200": {
+       "chi2": 10.98930664902091,
+       "n": 3,
+       "fraction": 0.11982368664682919
+      }
+     },
+     "R": 5.6708655511247725,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 278.6934673366834,
+     "sigmav_cm3s": 6.285654154432036e-25,
+     "chi2": 91.42457935777648,
+     "ndof": 12,
+     "chi2_nu": 7.618714946481373,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 49.08117937648623,
+       "n": 4,
+       "fraction": 0.5368488400084876
+      },
+      "10-40": {
+       "chi2": 5.256315038294288,
+       "n": 3,
+       "fraction": 0.05749345608388835
+      },
+      "40-200": {
+       "chi2": 26.097778293975054,
+       "n": 3,
+       "fraction": 0.28545691407389784
+      },
+      "gt200": {
+       "chi2": 10.98930664902091,
+       "n": 3,
+       "fraction": 0.12020078983372617
+      }
+     },
+     "R": 5.787610776359129,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 39.89949748743719,
+     "sigmav_cm3s": 8.349317068736734e-26,
+     "chi2": 666.5266892757096,
+     "ndof": 12,
+     "chi2_nu": 55.5438907729758,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 312.6283592732871,
+       "n": 4,
+       "fraction": 0.46904102161761746
+      },
+      "10-40": {
+       "chi2": 169.75789930031647,
+       "n": 3,
+       "fraction": 0.254690325281327
+      },
+      "40-200": {
+       "chi2": 173.15112405308517,
+       "n": 3,
+       "fraction": 0.25978123132809916
+      },
+      "gt200": {
+       "chi2": 10.98930664902091,
+       "n": 3,
+       "fraction": 0.016487421772956447
+      }
+     },
+     "R": 4.148950268791337,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa50_r12/cholis_public",
+   "foreground": "sa50_r12",
+   "family": "v57 SA50 R12",
+   "set": "cholis_public",
+   "halo_run": "r2_cholis3d_ii_sa50_r12",
+   "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs",
+    "PRELIMINARY: public maps, one spectral shape, 0.25 deg"
+   ],
+   "preliminary": true,
+   "bins_in_fit": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_present": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": false,
+   "in_ranges": false,
+   "chi2_nu_comparable": false,
+   "inadmissible": true,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 338.39195979899495,
+     "sigmav_cm3s": 4.063174659641905e-25,
+     "chi2": 14.721606758280933,
+     "ndof": 4,
+     "chi2_nu": 3.680401689570233,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 3.9016402981309524,
+       "n": 1,
+       "fraction": 0.2650281563822014
+      },
+      "10-40": {
+       "chi2": 4.477185254659842,
+       "n": 3,
+       "fraction": 0.30412341045187996
+      },
+      "40-200": {
+       "chi2": 6.342781205490137,
+       "n": 1,
+       "fraction": 0.43084843316591853
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 5.5917586682300895,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 248.84422110552762,
+     "sigmav_cm3s": 4.229433440421043e-25,
+     "chi2": 9.827117751148597,
+     "ndof": 4,
+     "chi2_nu": 2.4567794377871492,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 2.8582849874988385,
+       "n": 1,
+       "fraction": 0.29085689821563004
+      },
+      "10-40": {
+       "chi2": 3.998269998174495,
+       "n": 3,
+       "fraction": 0.4068609025985443
+      },
+      "40-200": {
+       "chi2": 2.9705627654752633,
+       "n": 1,
+       "fraction": 0.30228219918582566
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.2167721537611085,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 248.84422110552762,
+     "sigmav_cm3s": 4.266743089857488e-25,
+     "chi2": 9.223846537046654,
+     "ndof": 4,
+     "chi2_nu": 2.3059616342616636,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 1.5536334800951481,
+       "n": 1,
+       "fraction": 0.16843661414520886
+      },
+      "10-40": {
+       "chi2": 3.396087681602255,
+       "n": 3,
+       "fraction": 0.3681856227726914
+      },
+      "40-200": {
+       "chi2": 4.274125375349251,
+       "n": 1,
+       "fraction": 0.46337776308209977
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 4.253970112548355,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 9.001906257914763e-26,
+     "chi2": 67.71252987220657,
+     "ndof": 4,
+     "chi2_nu": 16.928132468051643,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 31.401756174685755,
+       "n": 1,
+       "fraction": 0.46375104037539416
+      },
+      "10-40": {
+       "chi2": 11.905777746774453,
+       "n": 3,
+       "fraction": 0.17582828125376723
+      },
+      "40-200": {
+       "chi2": 24.40499595074637,
+       "n": 1,
+       "fraction": 0.36042067837083863
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.9046842998900986,
+     "at_grid_edge": false
+    }
+   },
+   "note": "partial spectrum: not in the ranges (the mass is set by the bins it has)"
+  },
+  {
+   "id": "sa50_r12/cholis_44c35636",
+   "foreground": "sa50_r12",
+   "family": "v57 SA50 R12",
+   "set": "cholis_44c35636",
+   "halo_run": "r2_chzb_44c35636_ii_sa50_r12",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 109.54773869346732,
+     "sigmav_cm3s": 1.6720282002856303e-25,
+     "chi2": 205.2079083214929,
+     "ndof": 12,
+     "chi2_nu": 17.100659026791075,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 66.47548649905846,
+       "n": 4,
+       "fraction": 0.3239421279754646
+      },
+      "10-40": {
+       "chi2": 73.67120346910133,
+       "n": 3,
+       "fraction": 0.3590076233986213
+      },
+      "40-200": {
+       "chi2": 60.43415726408931,
+       "n": 3,
+       "fraction": 0.29450208697322217
+      },
+      "gt200": {
+       "chi2": 4.6270610892438535,
+       "n": 3,
+       "fraction": 0.022548161652692154
+      }
+     },
+     "R": 8.011914736026268,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 109.54773869346732,
+     "sigmav_cm3s": 2.4493794423220276e-25,
+     "chi2": 157.90020032695793,
+     "ndof": 12,
+     "chi2_nu": 13.158350027246493,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 61.79678648362827,
+       "n": 4,
+       "fraction": 0.3913661056519752
+      },
+      "10-40": {
+       "chi2": 35.03118680041317,
+       "n": 3,
+       "fraction": 0.22185650637475712
+      },
+      "40-200": {
+       "chi2": 56.44516595367265,
+       "n": 3,
+       "fraction": 0.35747368171030686
+      },
+      "gt200": {
+       "chi2": 4.6270610892438535,
+       "n": 3,
+       "fraction": 0.029303706262960874
+      }
+     },
+     "R": 5.7086305124815055,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 109.54773869346732,
+     "sigmav_cm3s": 2.414362489018066e-25,
+     "chi2": 150.6493628313394,
+     "ndof": 12,
+     "chi2_nu": 12.554113569278284,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 43.72032889206078,
+       "n": 4,
+       "fraction": 0.29021250452289127
+      },
+      "10-40": {
+       "chi2": 44.40760088769059,
+       "n": 3,
+       "fraction": 0.29477456826291026
+      },
+      "40-200": {
+       "chi2": 57.89437196234419,
+       "n": 3,
+       "fraction": 0.3842988172951004
+      },
+      "gt200": {
+       "chi2": 4.6270610892438535,
+       "n": 3,
+       "fraction": 0.030714109919098124
+      }
+     },
+     "R": 5.6270184744970475,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 20.0,
+     "sigmav_cm3s": 4.2741463964493005e-26,
+     "chi2": 707.1361353802589,
+     "ndof": 12,
+     "chi2_nu": 58.92801128168824,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 426.23198064853887,
+       "n": 4,
+       "fraction": 0.6027580253968138
+      },
+      "10-40": {
+       "chi2": 212.06286206589607,
+       "n": 3,
+       "fraction": 0.2998897262573922
+      },
+      "40-200": {
+       "chi2": 64.2142315765802,
+       "n": 3,
+       "fraction": 0.09080886743547524
+      },
+      "gt200": {
+       "chi2": 4.6270610892438535,
+       "n": 3,
+       "fraction": 0.006543380910318881
+      }
+     },
+     "R": 4.736730195399041,
+     "at_grid_edge": true
+    }
+   }
+  },
+  {
+   "id": "sa50_r12/cholis_a179500e",
+   "foreground": "sa50_r12",
+   "family": "v57 SA50 R12",
+   "set": "cholis_a179500e",
+   "halo_run": "r2_chzb_a179500e_ii_sa50_r12",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs",
+    "geometry re-derived by us (re-fitted on our data at 0.125 deg); their best-fit edges were not reproduced in 2D with their method"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_present": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": false,
+   "in_ranges": false,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 547.3366834170854,
+     "sigmav_cm3s": 3.8350962636028344e-25,
+     "chi2": 2.880795854713841,
+     "ndof": 3,
+     "chi2_nu": 0.9602652849046137,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      },
+      "10-40": {
+       "chi2": 2.615232544682529,
+       "n": 3,
+       "fraction": 0.9078159913355988
+      },
+      "40-200": {
+       "chi2": 0.26556331003131217,
+       "n": 1,
+       "fraction": 0.09218400866440134
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.006340034590141,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 388.1407035175879,
+     "sigmav_cm3s": 3.7898132199928506e-25,
+     "chi2": 2.901993241295737,
+     "ndof": 3,
+     "chi2_nu": 0.9673310804319124,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      },
+      "10-40": {
+       "chi2": 2.8218765964661516,
+       "n": 3,
+       "fraction": 0.9723925460302542
+      },
+      "40-200": {
+       "chi2": 0.08011664482958561,
+       "n": 1,
+       "fraction": 0.027607453969745843
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.284081253051817,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 398.0904522613065,
+     "sigmav_cm3s": 3.910668724984935e-25,
+     "chi2": 2.8607810801947053,
+     "ndof": 3,
+     "chi2_nu": 0.9535936933982351,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      },
+      "10-40": {
+       "chi2": 2.693670798461109,
+       "n": 3,
+       "fraction": 0.9415857847737783
+      },
+      "40-200": {
+       "chi2": 0.16711028173359638,
+       "n": 1,
+       "fraction": 0.05841421522622165
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.2553147899730948,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 89.64824120603015,
+     "sigmav_cm3s": 7.655659985749538e-26,
+     "chi2": 8.282265092636187,
+     "ndof": 3,
+     "chi2_nu": 2.760755030878729,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      },
+      "10-40": {
+       "chi2": 5.797670840663329,
+       "n": 3,
+       "fraction": 0.7000102961951886
+      },
+      "40-200": {
+       "chi2": 2.4845942519728577,
+       "n": 1,
+       "fraction": 0.29998970380481127
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 1.5861960669550959,
+     "at_grid_edge": false
+    }
+   },
+   "note": "partial spectrum: not in the ranges (the mass is set by the bins it has)"
+  },
+  {
+   "id": "sa0_r12/ours",
+   "foreground": "sa0_r12",
+   "family": "v57 SA50 F98 and SA0 R12",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa0_r12",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 437.88944723618084,
+     "sigmav_cm3s": 6.417405185651727e-25,
+     "chi2": 88.65691206579412,
+     "ndof": 12,
+     "chi2_nu": 7.388076005482843,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 48.6592982165025,
+       "n": 4,
+       "fraction": 0.5488494589163159
+      },
+      "10-40": {
+       "chi2": 6.107482508616444,
+       "n": 3,
+       "fraction": 0.06888896044658036
+      },
+      "40-200": {
+       "chi2": 23.557278432657753,
+       "n": 3,
+       "fraction": 0.26571282355486747
+      },
+      "gt200": {
+       "chi2": 10.332852908017424,
+       "n": 3,
+       "fraction": 0.1165487570822363
+      }
+     },
+     "R": 6.378830547372331,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 338.39195979899495,
+     "sigmav_cm3s": 6.814120561238738e-25,
+     "chi2": 68.64451610251827,
+     "ndof": 12,
+     "chi2_nu": 5.7203763418765226,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 45.8496039847916,
+       "n": 4,
+       "fraction": 0.6679281403385052
+      },
+      "10-40": {
+       "chi2": 5.122528749442764,
+       "n": 3,
+       "fraction": 0.07462400553297571
+      },
+      "40-200": {
+       "chi2": 8.585013208646778,
+       "n": 3,
+       "fraction": 0.12506480773825182
+      },
+      "gt200": {
+       "chi2": 9.087370159637139,
+       "n": 3,
+       "fraction": 0.1323830463902675
+      }
+     },
+     "R": 4.891964854182723,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 368.24120603015075,
+     "sigmav_cm3s": 7.449277547153103e-25,
+     "chi2": 68.69103485522305,
+     "ndof": 12,
+     "chi2_nu": 5.724252904601921,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 45.499788349720156,
+       "n": 4,
+       "fraction": 0.6623832126800532
+      },
+      "10-40": {
+       "chi2": 5.470681461392796,
+       "n": 3,
+       "fraction": 0.07964185534434153
+      },
+      "40-200": {
+       "chi2": 9.41780752245981,
+       "n": 3,
+       "fraction": 0.13710388178470875
+      },
+      "gt200": {
+       "chi2": 8.302757521650307,
+       "n": 3,
+       "fraction": 0.12087105019089679
+      }
+     },
+     "R": 4.939292871433318,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 49.849246231155774,
+     "sigmav_cm3s": 9.56527666007649e-26,
+     "chi2": 362.43484310979466,
+     "ndof": 12,
+     "chi2_nu": 30.202903592482887,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 134.30710959733537,
+       "n": 4,
+       "fraction": 0.3705689785367818
+      },
+      "10-40": {
+       "chi2": 67.90459542546228,
+       "n": 3,
+       "fraction": 0.18735669794554358
+      },
+      "40-200": {
+       "chi2": 149.0935446436023,
+       "n": 3,
+       "fraction": 0.41136647725239944
+      },
+      "gt200": {
+       "chi2": 11.129593443394745,
+       "n": 3,
+       "fraction": 0.030707846265275295
+      }
+     },
+     "R": 3.658902592447478,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa0_r12/cholis_44c35636",
+   "foreground": "sa0_r12",
+   "family": "v57 SA50 F98 and SA0 R12",
+   "set": "cholis_44c35636",
+   "halo_run": "r2_env_sa0_r12_chzb44c35636_halo",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 129.4472361809045,
+     "sigmav_cm3s": 1.8317825908871124e-25,
+     "chi2": 157.93699041209555,
+     "ndof": 12,
+     "chi2_nu": 13.161415867674629,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 45.67529004295475,
+       "n": 4,
+       "fraction": 0.28919944544832055
+      },
+      "10-40": {
+       "chi2": 49.77059842301021,
+       "n": 3,
+       "fraction": 0.3151294594961368
+      },
+      "40-200": {
+       "chi2": 57.79205115202601,
+       "n": 3,
+       "fraction": 0.36591840202369735
+      },
+      "gt200": {
+       "chi2": 4.699050794104587,
+       "n": 3,
+       "fraction": 0.029752693031845388
+      }
+     },
+     "R": 7.21004505978395,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 119.49748743718592,
+     "sigmav_cm3s": 2.459990649622477e-25,
+     "chi2": 118.28288021339267,
+     "ndof": 12,
+     "chi2_nu": 9.85690668444939,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 34.631387815773245,
+       "n": 4,
+       "fraction": 0.29278444820835603
+      },
+      "10-40": {
+       "chi2": 25.613399308072918,
+       "n": 3,
+       "fraction": 0.2165435882341054
+      },
+      "40-200": {
+       "chi2": 53.339042295441914,
+       "n": 3,
+       "fraction": 0.4509447368817331
+      },
+      "gt200": {
+       "chi2": 4.699050794104587,
+       "n": 3,
+       "fraction": 0.039727226675805395
+      }
+     },
+     "R": 5.4207324188319985,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 129.4472361809045,
+     "sigmav_cm3s": 2.6793514703153514e-25,
+     "chi2": 112.81208714941172,
+     "ndof": 12,
+     "chi2_nu": 9.401007262450976,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 33.786866325624125,
+       "n": 4,
+       "fraction": 0.29949686402730746
+      },
+      "10-40": {
+       "chi2": 23.01112970010422,
+       "n": 3,
+       "fraction": 0.20397751944459275
+      },
+      "40-200": {
+       "chi2": 51.31504032957879,
+       "n": 3,
+       "fraction": 0.45487182824315275
+      },
+      "gt200": {
+       "chi2": 4.699050794104587,
+       "n": 3,
+       "fraction": 0.04165378828494701
+      }
+     },
+     "R": 5.328647866801805,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 20.0,
+     "sigmav_cm3s": 3.853804902668176e-26,
+     "chi2": 520.9160167956371,
+     "ndof": 12,
+     "chi2_nu": 43.40966806630309,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 250.66932119522642,
+       "n": 4,
+       "fraction": 0.48120870373154145
+      },
+      "10-40": {
+       "chi2": 201.72430425150225,
+       "n": 3,
+       "fraction": 0.38724918748398096
+      },
+      "40-200": {
+       "chi2": 63.82334055480378,
+       "n": 3,
+       "fraction": 0.12252136332341379
+      },
+      "gt200": {
+       "chi2": 4.699050794104587,
+       "n": 3,
+       "fraction": 0.009020745461063627
+      }
+     },
+     "R": 4.270895836607253,
+     "at_grid_edge": true
+    }
+   }
+  },
+  {
+   "id": "sa0_r12/cholis_33177cef",
+   "foreground": "sa0_r12",
+   "family": "v57 SA50 F98 and SA0 R12",
+   "set": "cholis_33177cef",
+   "halo_run": "r2_chzb_33177cef_ii_sa0_r12",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs",
+    "geometry re-derived by us (re-fitted on our data at 0.125 deg); their best-fit edges were not reproduced in 2D with their method"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_present": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": false,
+   "in_ranges": false,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 437.88944723618084,
+     "sigmav_cm3s": 3.387249516106296e-25,
+     "chi2": 7.861664624569091,
+     "ndof": 4,
+     "chi2_nu": 1.9654161561422727,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 2.2550420210713216,
+       "n": 1,
+       "fraction": 0.28684027222732406
+      },
+      "10-40": {
+       "chi2": 4.110971562122037,
+       "n": 3,
+       "fraction": 0.5229136268767463
+      },
+      "40-200": {
+       "chi2": 1.495651041375732,
+       "n": 1,
+       "fraction": 0.19024610089592964
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.366888962102632,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 308.54271356783914,
+     "sigmav_cm3s": 3.328416697117685e-25,
+     "chi2": 6.170897841342995,
+     "ndof": 4,
+     "chi2_nu": 1.5427244603357488,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 1.21774936108531,
+       "n": 1,
+       "fraction": 0.1973374689379539
+      },
+      "10-40": {
+       "chi2": 4.102457702709035,
+       "n": 3,
+       "fraction": 0.664807262765543
+      },
+      "40-200": {
+       "chi2": 0.8506907775486495,
+       "n": 1,
+       "fraction": 0.13785526829650296
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.7032290192802475,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 318.49246231155774,
+     "sigmav_cm3s": 3.445585011962564e-25,
+     "chi2": 6.099979073281094,
+     "ndof": 4,
+     "chi2_nu": 1.5249947683202736,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.9069324133333132,
+       "n": 1,
+       "fraction": 0.14867795486476756
+      },
+      "10-40": {
+       "chi2": 4.104602203072861,
+       "n": 3,
+       "fraction": 0.6728879154769054
+      },
+      "40-200": {
+       "chi2": 1.0884444568749205,
+       "n": 1,
+       "fraction": 0.17843412965832706
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.647012465538867,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 5.744849680544158e-26,
+     "chi2": 27.131293031069006,
+     "ndof": 4,
+     "chi2_nu": 6.782823257767252,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 7.767050883351422,
+       "n": 1,
+       "fraction": 0.2862764732391153
+      },
+      "10-40": {
+       "chi2": 5.0228217879489705,
+       "n": 3,
+       "fraction": 0.18513020305361633
+      },
+      "40-200": {
+       "chi2": 14.341420359768614,
+       "n": 1,
+       "fraction": 0.5285933237072684
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 1.8537156680157099,
+     "at_grid_edge": false
+    }
+   },
+   "note": "partial spectrum: not in the ranges (the mass is set by the bins it has)"
+  },
+  {
+   "id": "sa50_f98/ours",
+   "foreground": "sa50_f98",
+   "family": "v57 SA50 F98 and SA0 R12",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa50_f98",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 348.34170854271355,
+     "sigmav_cm3s": 5.605290192142578e-25,
+     "chi2": 127.21082768667138,
+     "ndof": 12,
+     "chi2_nu": 10.600902307222615,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 56.87922864483449,
+       "n": 4,
+       "fraction": 0.4471256863836447
+      },
+      "10-40": {
+       "chi2": 9.640710955494374,
+       "n": 3,
+       "fraction": 0.07578530169806047
+      },
+      "40-200": {
+       "chi2": 49.65979636827712,
+       "n": 3,
+       "fraction": 0.3903739742232671
+      },
+      "gt200": {
+       "chi2": 11.031091718065385,
+       "n": 3,
+       "fraction": 0.08671503769502772
+      }
+     },
+     "R": 7.445034464931506,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 268.7437185929648,
+     "sigmav_cm3s": 5.986646483089967e-25,
+     "chi2": 81.09243598743838,
+     "ndof": 12,
+     "chi2_nu": 6.7577029989531985,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 42.30683037558601,
+       "n": 4,
+       "fraction": 0.5217111788593889
+      },
+      "10-40": {
+       "chi2": 4.420842628067552,
+       "n": 3,
+       "fraction": 0.054516091103150026
+      },
+      "40-200": {
+       "chi2": 22.733112403655092,
+       "n": 3,
+       "fraction": 0.28033579367595474
+      },
+      "gt200": {
+       "chi2": 11.631650580129739,
+       "n": 3,
+       "fraction": 0.1434369363615065
+      }
+     },
+     "R": 5.694410475572141,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 288.643216080402,
+     "sigmav_cm3s": 6.440646389817696e-25,
+     "chi2": 81.18268930171007,
+     "ndof": 12,
+     "chi2_nu": 6.765224108475839,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 42.03577030624424,
+       "n": 4,
+       "fraction": 0.5177922863582541
+      },
+      "10-40": {
+       "chi2": 4.076358650254926,
+       "n": 3,
+       "fraction": 0.050212165737764734
+      },
+      "40-200": {
+       "chi2": 23.8860878268065,
+       "n": 3,
+       "fraction": 0.29422636811199293
+      },
+      "gt200": {
+       "chi2": 11.184472518404425,
+       "n": 3,
+       "fraction": 0.13776917979198836
+      }
+     },
+     "R": 5.747184550724512,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 39.89949748743719,
+     "sigmav_cm3s": 8.230231445793576e-26,
+     "chi2": 613.9602256821714,
+     "ndof": 12,
+     "chi2_nu": 51.163352140180955,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 255.32141230192414,
+       "n": 4,
+       "fraction": 0.4158598580522646
+      },
+      "10-40": {
+       "chi2": 172.03449051149175,
+       "n": 3,
+       "fraction": 0.2802046180114423
+      },
+      "40-200": {
+       "chi2": 174.97267228862572,
+       "n": 3,
+       "fraction": 0.28499024035997367
+      },
+      "gt200": {
+       "chi2": 11.631650580129739,
+       "n": 3,
+       "fraction": 0.01894528357631931
+      }
+     },
+     "R": 4.089774132198173,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa50_f98/cholis_44c35636",
+   "foreground": "sa50_f98",
+   "family": "v57 SA50 F98 and SA0 R12",
+   "set": "cholis_44c35636",
+   "halo_run": "r2_env_sa50_f98_chzb44c35636_halo",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 119.49748743718592,
+     "sigmav_cm3s": 1.7801905043687746e-25,
+     "chi2": 186.73923937486722,
+     "ndof": 12,
+     "chi2_nu": 15.561603281238936,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 64.75880384759628,
+       "n": 4,
+       "fraction": 0.3467873386674617
+      },
+      "10-40": {
+       "chi2": 58.60797543411178,
+       "n": 3,
+       "fraction": 0.31384927790382594
+      },
+      "40-200": {
+       "chi2": 58.69218891893797,
+       "n": 3,
+       "fraction": 0.3143002462439997
+      },
+      "gt200": {
+       "chi2": 4.680271174221153,
+       "n": 3,
+       "fraction": 0.025063137184712446
+      }
+     },
+     "R": 7.773271050390271,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 109.54773869346732,
+     "sigmav_cm3s": 2.3510495933026164e-25,
+     "chi2": 142.68259606889555,
+     "ndof": 12,
+     "chi2_nu": 11.890216339074628,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 46.58740880478682,
+       "n": 4,
+       "fraction": 0.326510801515636
+      },
+      "10-40": {
+       "chi2": 35.249530086134925,
+       "n": 3,
+       "fraction": 0.2470485613333975
+      },
+      "40-200": {
+       "chi2": 56.165386003752644,
+       "n": 3,
+       "fraction": 0.3936386605738004
+      },
+      "gt200": {
+       "chi2": 4.680271174221153,
+       "n": 3,
+       "fraction": 0.03280197657716603
+      }
+     },
+     "R": 5.47945867952623,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 119.49748743718592,
+     "sigmav_cm3s": 2.59571197481891e-25,
+     "chi2": 136.521750772939,
+     "ndof": 12,
+     "chi2_nu": 11.376812564411582,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 47.24547920467299,
+       "n": 4,
+       "fraction": 0.346065582496455
+      },
+      "10-40": {
+       "chi2": 30.24157732855599,
+       "n": 3,
+       "fraction": 0.2215147195032193
+      },
+      "40-200": {
+       "chi2": 54.354423065488845,
+       "n": 3,
+       "fraction": 0.39813745983883797
+      },
+      "gt200": {
+       "chi2": 4.680271174221153,
+       "n": 3,
+       "fraction": 0.034282238161487635
+      }
+     },
+     "R": 5.719802249659223,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 20.0,
+     "sigmav_cm3s": 4.107143497398756e-26,
+     "chi2": 628.9297615744143,
+     "ndof": 12,
+     "chi2_nu": 52.41081346453453,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 355.98493779556605,
+       "n": 4,
+       "fraction": 0.5660170014922188
+      },
+      "10-40": {
+       "chi2": 204.85292325904166,
+       "n": 3,
+       "fraction": 0.32571669489169763
+      },
+      "40-200": {
+       "chi2": 63.41162934558544,
+       "n": 3,
+       "fraction": 0.10082465995383276
+      },
+      "gt200": {
+       "chi2": 4.680271174221153,
+       "n": 3,
+       "fraction": 0.00744164366225081
+      }
+     },
+     "R": 4.551652848654661,
+     "at_grid_edge": true
+    }
+   }
+  },
+  {
+   "id": "sa50_f98/cholis_fb69381f",
+   "foreground": "sa50_f98",
+   "family": "v57 SA50 F98 and SA0 R12",
+   "set": "cholis_fb69381f",
+   "halo_run": "r2_chzb_fb69381f_ii_sa50_f98",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed",
+    "their best-fit edges not reproduced with their method: C1 on our setup +292 vs their -572; C2D in their setup (3 Nov 2026) outline E vs Su2010 +156/+212 vs their -444/-572, V3-V5 at 38-49% of theirs",
+    "geometry re-derived by us (re-fitted on our data at 0.125 deg); their best-fit edges were not reproduced in 2D with their method"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_present": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": false,
+   "grid": false,
+   "in_ranges": false,
+   "chi2_nu_comparable": false,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 408.0402010050251,
+     "sigmav_cm3s": 3.0544042077294226e-25,
+     "chi2": 7.548781622605039,
+     "ndof": 4,
+     "chi2_nu": 1.8871954056512596,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 1.9697403843662689,
+       "n": 1,
+       "fraction": 0.260934874373346
+      },
+      "10-40": {
+       "chi2": 3.8359725112930008,
+       "n": 3,
+       "fraction": 0.508157833021169
+      },
+      "40-200": {
+       "chi2": 1.7430687269457683,
+       "n": 1,
+       "fraction": 0.23090729260548484
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 3.2389925451685455,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 288.643216080402,
+     "sigmav_cm3s": 3.023584242506917e-25,
+     "chi2": 5.8782395460161325,
+     "ndof": 4,
+     "chi2_nu": 1.4695598865040331,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 1.079824597122846,
+       "n": 1,
+       "fraction": 0.1836986377757737
+      },
+      "10-40": {
+       "chi2": 3.794649904239261,
+       "n": 3,
+       "fraction": 0.6455418964358154
+      },
+      "40-200": {
+       "chi2": 1.0037650446540258,
+       "n": 1,
+       "fraction": 0.1707594657884109
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.698036127836805,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 308.54271356783914,
+     "sigmav_cm3s": 3.2422728810318933e-25,
+     "chi2": 5.731919340157134,
+     "ndof": 4,
+     "chi2_nu": 1.4329798350392835,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 0.9914996992026726,
+       "n": 1,
+       "fraction": 0.17297865520478375
+      },
+      "10-40": {
+       "chi2": 3.7810331823620222,
+       "n": 3,
+       "fraction": 0.6596452179416693
+      },
+      "40-200": {
+       "chi2": 0.9593864585924393,
+       "n": 1,
+       "fraction": 0.1673761268535469
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 2.633265885254298,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 5.579186217555288e-26,
+     "chi2": 25.217297432807676,
+     "ndof": 4,
+     "chi2_nu": 6.304324358201919,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 8.31797022714222,
+       "n": 1,
+       "fraction": 0.3298517713607387
+      },
+      "10-40": {
+       "chi2": 4.900131681326014,
+       "n": 3,
+       "fraction": 0.19431629001412928
+      },
+      "40-200": {
+       "chi2": 11.99919552433944,
+       "n": 1,
+       "fraction": 0.47583193862513196
+      },
+      "gt200": {
+       "chi2": 0.0,
+       "n": 0,
+       "fraction": 0.0
+      }
+     },
+     "R": 1.8002603168687117,
+     "at_grid_edge": false
+    }
+   },
+   "note": "partial spectrum: not in the ranges (the mass is set by the bins it has)"
+  },
+  {
+   "id": "sa0/ours",
+   "foreground": "sa0",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa0",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 437.88944723618084,
+     "sigmav_cm3s": 6.435476729307907e-25,
+     "chi2": 91.07395381219072,
+     "ndof": 12,
+     "chi2_nu": 7.589496151015894,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 47.123317724015195,
+       "n": 4,
+       "fraction": 0.51741816130209
+      },
+      "10-40": {
+       "chi2": 5.7094242713924865,
+       "n": 3,
+       "fraction": 0.0626899792136646
+      },
+      "40-200": {
+       "chi2": 25.114200095409032,
+       "n": 3,
+       "fraction": 0.2757561195509156
+      },
+      "gt200": {
+       "chi2": 13.127011721374009,
+       "n": 3,
+       "fraction": 0.14413573993332976
+      }
+     },
+     "R": 6.396793464061767,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 348.34170854271355,
+     "sigmav_cm3s": 7.07570648311479e-25,
+     "chi2": 70.24146252647112,
+     "ndof": 12,
+     "chi2_nu": 5.85345521053926,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 44.655314045648375,
+       "n": 4,
+       "fraction": 0.635740094802548
+      },
+      "10-40": {
+       "chi2": 5.990169333775664,
+       "n": 3,
+       "fraction": 0.08527967838822
+      },
+      "40-200": {
+       "chi2": 8.345009135132367,
+       "n": 3,
+       "fraction": 0.11880460393300432
+      },
+      "gt200": {
+       "chi2": 11.250970011914719,
+       "n": 3,
+       "fraction": 0.1601756228762277
+      }
+     },
+     "R": 4.985768024465433,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 368.24120603015075,
+     "sigmav_cm3s": 7.47122783365724e-25,
+     "chi2": 70.45222333958483,
+     "ndof": 12,
+     "chi2_nu": 5.87101861163207,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 44.167869734612765,
+       "n": 4,
+       "fraction": 0.6269194589036662
+      },
+      "10-40": {
+       "chi2": 5.107585140199907,
+       "n": 3,
+       "fraction": 0.07249714626578889
+      },
+      "40-200": {
+       "chi2": 10.071327283485495,
+       "n": 3,
+       "fraction": 0.14295258270191086
+      },
+      "gt200": {
+       "chi2": 11.105441181286668,
+       "n": 3,
+       "fraction": 0.1576308121286341
+      }
+     },
+     "R": 4.953847154445264,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 49.849246231155774,
+     "sigmav_cm3s": 9.545120642267464e-26,
+     "chi2": 372.5678897281134,
+     "ndof": 12,
+     "chi2_nu": 31.04732414400945,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 132.7554342950261,
+       "n": 4,
+       "fraction": 0.35632548578436596
+      },
+      "10-40": {
+       "chi2": 67.84476673981285,
+       "n": 3,
+       "fraction": 0.18210041340203395
+      },
+      "40-200": {
+       "chi2": 158.04740179551925,
+       "n": 3,
+       "fraction": 0.424211012685115
+      },
+      "gt200": {
+       "chi2": 13.920286897755192,
+       "n": 3,
+       "fraction": 0.037363088128485024
+      }
+     },
+     "R": 3.6511925273405605,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa0_f98/ours",
+   "foreground": "sa0_f98",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa0_f98",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 487.63819095477385,
+     "sigmav_cm3s": 7.027809946581197e-25,
+     "chi2": 90.7489017197922,
+     "ndof": 12,
+     "chi2_nu": 7.56240847664935,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 56.910630756755154,
+       "n": 4,
+       "fraction": 0.6271219780981991
+      },
+      "10-40": {
+       "chi2": 7.727901701767182,
+       "n": 3,
+       "fraction": 0.08515697220919356
+      },
+      "40-200": {
+       "chi2": 16.882527887291293,
+       "n": 3,
+       "fraction": 0.18603561660084794
+      },
+      "gt200": {
+       "chi2": 9.227841373978567,
+       "n": 3,
+       "fraction": 0.10168543309175926
+      }
+     },
+     "R": 6.545324874620271,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 368.24120603015075,
+     "sigmav_cm3s": 7.235365816668099e-25,
+     "chi2": 74.75677099898479,
+     "ndof": 12,
+     "chi2_nu": 6.229730916582066,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 55.181835237453434,
+       "n": 4,
+       "fraction": 0.7381516684047631
+      },
+      "10-40": {
+       "chi2": 6.065493368410987,
+       "n": 3,
+       "fraction": 0.0811363745030314
+      },
+      "40-200": {
+       "chi2": 7.0330179650678435,
+       "n": 3,
+       "fraction": 0.0940786750294947
+      },
+      "gt200": {
+       "chi2": 6.476424428052526,
+       "n": 3,
+       "fraction": 0.08663328206271077
+      }
+     },
+     "R": 4.797457280154492,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 398.0904522613065,
+     "sigmav_cm3s": 7.850940840881555e-25,
+     "chi2": 74.75234364249424,
+     "ndof": 12,
+     "chi2_nu": 6.2293619702078535,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 54.65803076623877,
+       "n": 4,
+       "fraction": 0.7311881889301391
+      },
+      "10-40": {
+       "chi2": 5.980534311986237,
+       "n": 3,
+       "fraction": 0.0800046395948247
+      },
+      "40-200": {
+       "chi2": 7.944104751436226,
+       "n": 3,
+       "fraction": 0.10627231688452729
+      },
+      "gt200": {
+       "chi2": 6.169673812833014,
+       "n": 3,
+       "fraction": 0.0825348545905089
+      }
+     },
+     "R": 4.527702098753503,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 59.79899497487437,
+     "sigmav_cm3s": 1.1524511627275588e-25,
+     "chi2": 314.16552193787123,
+     "ndof": 12,
+     "chi2_nu": 26.18046016148927,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 154.319488282578,
+       "n": 4,
+       "fraction": 0.4912044050241004
+      },
+      "10-40": {
+       "chi2": 41.0625127138683,
+       "n": 3,
+       "fraction": 0.13070343448441407
+      },
+      "40-200": {
+       "chi2": 108.42080663085277,
+       "n": 3,
+       "fraction": 0.3451072732681782
+      },
+      "gt200": {
+       "chi2": 10.362714310572164,
+       "n": 3,
+       "fraction": 0.03298488722330732
+      }
+     },
+     "R": 3.718664361586297,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa100/ours",
+   "foreground": "sa100",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa100",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 268.7437185929648,
+     "sigmav_cm3s": 4.605700065648213e-25,
+     "chi2": 232.6167012480371,
+     "ndof": 12,
+     "chi2_nu": 19.384725104003092,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 106.48863840640851,
+       "n": 4,
+       "fraction": 0.4577858676314932
+      },
+      "10-40": {
+       "chi2": 23.43144416648825,
+       "n": 3,
+       "fraction": 0.10072984459315977
+      },
+      "40-200": {
+       "chi2": 91.02993712972055,
+       "n": 3,
+       "fraction": 0.3913301867033879
+      },
+      "gt200": {
+       "chi2": 11.666681545419747,
+       "n": 3,
+       "fraction": 0.050154101071959015
+      }
+     },
+     "R": 7.795042785424344,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 218.99497487437185,
+     "sigmav_cm3s": 5.3004063761072355e-25,
+     "chi2": 153.23082773022318,
+     "ndof": 12,
+     "chi2_nu": 12.769235644185265,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 80.60542797997448,
+       "n": 4,
+       "fraction": 0.5260392388004825
+      },
+      "10-40": {
+       "chi2": 8.70454925694884,
+       "n": 3,
+       "fraction": 0.056806775672281755
+      },
+      "40-200": {
+       "chi2": 52.254168947880125,
+       "n": 3,
+       "fraction": 0.34101603262157104
+      },
+      "gt200": {
+       "chi2": 11.666681545419747,
+       "n": 3,
+       "fraction": 0.07613795290566466
+      }
+     },
+     "R": 6.2205951186632324,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 228.94472361809042,
+     "sigmav_cm3s": 5.516823781720793e-25,
+     "chi2": 149.89956026311066,
+     "ndof": 12,
+     "chi2_nu": 12.491630021925888,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 75.30436420638833,
+       "n": 4,
+       "fraction": 0.5023654777519735
+      },
+      "10-40": {
+       "chi2": 7.687547590521226,
+       "n": 3,
+       "fraction": 0.05128465738677076
+      },
+      "40-200": {
+       "chi2": 55.24096692078133,
+       "n": 3,
+       "fraction": 0.3685198730658037
+      },
+      "gt200": {
+       "chi2": 11.666681545419747,
+       "n": 3,
+       "fraction": 0.07782999179545189
+      }
+     },
+     "R": 6.1062570237375855,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 29.949748743718594,
+     "sigmav_cm3s": 6.386397493297051e-26,
+     "chi2": 979.0309752128613,
+     "ndof": 12,
+     "chi2_nu": 81.58591460107178,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 402.43077179192477,
+       "n": 4,
+       "fraction": 0.4110500913461171
+      },
+      "10-40": {
+       "chi2": 373.0929456978174,
+       "n": 3,
+       "fraction": 0.38108390351663735
+      },
+      "40-200": {
+       "chi2": 191.84057617769946,
+       "n": 3,
+       "fraction": 0.1959494449457939
+      },
+      "gt200": {
+       "chi2": 11.666681545419747,
+       "n": 3,
+       "fraction": 0.011916560191451729
+      }
+     },
+     "R": 4.237250248326641,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa100_f98/ours",
+   "foreground": "sa100_f98",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa100_f98",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 278.6934673366834,
+     "sigmav_cm3s": 4.802772435584093e-25,
+     "chi2": 218.5455414139721,
+     "ndof": 12,
+     "chi2_nu": 18.212128451164343,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 98.83967176996867,
+       "n": 4,
+       "fraction": 0.4522612135232041
+      },
+      "10-40": {
+       "chi2": 21.18579551761488,
+       "n": 3,
+       "fraction": 0.09693995759668436
+      },
+      "40-200": {
+       "chi2": 87.11777949429326,
+       "n": 3,
+       "fraction": 0.3986252884897501
+      },
+      "gt200": {
+       "chi2": 11.40229463209531,
+       "n": 3,
+       "fraction": 0.05217354039036157
+      }
+     },
+     "R": 7.945788240372884,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 228.94472361809042,
+     "sigmav_cm3s": 5.574115234500724e-25,
+     "chi2": 142.05903882635482,
+     "ndof": 12,
+     "chi2_nu": 11.838253235529569,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 76.22949750240268,
+       "n": 4,
+       "fraction": 0.5366043451524506
+      },
+      "10-40": {
+       "chi2": 8.970959069241761,
+       "n": 3,
+       "fraction": 0.0631495126488035
+      },
+      "40-200": {
+       "chi2": 45.45628762261508,
+       "n": 3,
+       "fraction": 0.3199816639487358
+      },
+      "gt200": {
+       "chi2": 11.40229463209531,
+       "n": 3,
+       "fraction": 0.0802644782500102
+      }
+     },
+     "R": 6.169669659300955,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 238.89447236180902,
+     "sigmav_cm3s": 5.789360000038721e-25,
+     "chi2": 139.22944335740203,
+     "ndof": 12,
+     "chi2_nu": 11.602453613116836,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 70.96782519790312,
+       "n": 4,
+       "fraction": 0.5097185156140335
+      },
+      "10-40": {
+       "chi2": 7.131210490966203,
+       "n": 3,
+       "fraction": 0.05121912663731897
+      },
+      "40-200": {
+       "chi2": 49.72811303643739,
+       "n": 3,
+       "fraction": 0.3571666440465851
+      },
+      "gt200": {
+       "chi2": 11.40229463209531,
+       "n": 3,
+       "fraction": 0.0818957137020624
+      }
+     },
+     "R": 6.019709572453457,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 29.949748743718594,
+     "sigmav_cm3s": 6.377705777426479e-26,
+     "chi2": 952.4397022784011,
+     "ndof": 12,
+     "chi2_nu": 79.36997518986676,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 370.1288844761177,
+       "n": 4,
+       "fraction": 0.3886113562787284
+      },
+      "10-40": {
+       "chi2": 376.77934851196136,
+       "n": 3,
+       "fraction": 0.39559391278066186
+      },
+      "40-200": {
+       "chi2": 194.12917465822676,
+       "n": 3,
+       "fraction": 0.20382306007806697
+      },
+      "gt200": {
+       "chi2": 11.40229463209531,
+       "n": 3,
+       "fraction": 0.01197167086254284
+      }
+     },
+     "R": 4.231483464271997,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa100_r12/ours",
+   "foreground": "sa100_r12",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa100_r12",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 268.7437185929648,
+     "sigmav_cm3s": 4.61837552859513e-25,
+     "chi2": 234.80356799018557,
+     "ndof": 12,
+     "chi2_nu": 19.566963999182132,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 109.85858458636906,
+       "n": 4,
+       "fraction": 0.46787442595830137
+      },
+      "10-40": {
+       "chi2": 23.82442938653962,
+       "n": 3,
+       "fraction": 0.10146536353968627
+      },
+      "40-200": {
+       "chi2": 89.7851746626722,
+       "n": 3,
+       "fraction": 0.3823842006797149
+      },
+      "gt200": {
+       "chi2": 11.335379354604658,
+       "n": 3,
+       "fraction": 0.048276009822297336
+      }
+     },
+     "R": 7.816495718656628,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 218.99497487437185,
+     "sigmav_cm3s": 5.314100684373416e-25,
+     "chi2": 155.10838799731778,
+     "ndof": 12,
+     "chi2_nu": 12.92569899977648,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 83.29321066467641,
+       "n": 4,
+       "fraction": 0.5370000406819827
+      },
+      "10-40": {
+       "chi2": 8.97112129827885,
+       "n": 3,
+       "fraction": 0.05783775728772311
+      },
+      "40-200": {
+       "chi2": 51.50867667975784,
+       "n": 3,
+       "fraction": 0.3320818257788132
+      },
+      "gt200": {
+       "chi2": 11.335379354604658,
+       "n": 3,
+       "fraction": 0.07308037625148084
+      }
+     },
+     "R": 6.236666857528024,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 228.94472361809042,
+     "sigmav_cm3s": 5.532666065322308e-25,
+     "chi2": 151.37220823241452,
+     "ndof": 12,
+     "chi2_nu": 12.614350686034543,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 77.76392569170103,
+       "n": 4,
+       "fraction": 0.5137265723989671
+      },
+      "10-40": {
+       "chi2": 7.8314978366782135,
+       "n": 3,
+       "fraction": 0.05173669544843961
+      },
+      "40-200": {
+       "chi2": 54.441405349430596,
+       "n": 3,
+       "fraction": 0.3596525807818177
+      },
+      "gt200": {
+       "chi2": 11.335379354604658,
+       "n": 3,
+       "fraction": 0.07488415137077536
+      }
+     },
+     "R": 6.123791942259784,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 29.949748743718594,
+     "sigmav_cm3s": 6.41334573794619e-26,
+     "chi2": 999.0119712142447,
+     "ndof": 12,
+     "chi2_nu": 83.25099760118705,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 410.4155553486682,
+       "n": 4,
+       "fraction": 0.4108214587757446
+      },
+      "10-40": {
+       "chi2": 388.4562230824165,
+       "n": 3,
+       "fraction": 0.38884040859917735
+      },
+      "40-200": {
+       "chi2": 188.8048134285555,
+       "n": 3,
+       "fraction": 0.18899154251282246
+      },
+      "gt200": {
+       "chi2": 11.335379354604658,
+       "n": 3,
+       "fraction": 0.011346590112255734
+      }
+     },
+     "R": 4.255129883355838,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa50/ours",
+   "foreground": "sa50",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa50",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 328.44221105527635,
+     "sigmav_cm3s": 5.3174009305607015e-25,
+     "chi2": 140.31756493041235,
+     "ndof": 12,
+     "chi2_nu": 11.693130410867695,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 62.748368266130434,
+       "n": 4,
+       "fraction": 0.447188263972862
+      },
+      "10-40": {
+       "chi2": 10.821938883561682,
+       "n": 3,
+       "fraction": 0.0771246200639856
+      },
+      "40-200": {
+       "chi2": 56.01187313372241,
+       "n": 3,
+       "fraction": 0.399179341242847
+      },
+      "gt200": {
+       "chi2": 10.735384646997773,
+       "n": 3,
+       "fraction": 0.07650777472030511
+      }
+     },
+     "R": 7.590261006762822,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 258.7939698492462,
+     "sigmav_cm3s": 5.842227516585106e-25,
+     "chi2": 89.21794155540883,
+     "ndof": 12,
+     "chi2_nu": 7.434828462950736,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 46.96409420699153,
+       "n": 4,
+       "fraction": 0.5263974194901646
+      },
+      "10-40": {
+       "chi2": 5.222790244520769,
+       "n": 3,
+       "fraction": 0.05853968555503103
+      },
+      "40-200": {
+       "chi2": 25.776337605443032,
+       "n": 3,
+       "fraction": 0.2889142828904501
+      },
+      "gt200": {
+       "chi2": 11.254719498453476,
+       "n": 3,
+       "fraction": 0.126148612064354
+      }
+     },
+     "R": 5.686742624843238,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 278.6934673366834,
+     "sigmav_cm3s": 6.303110370859107e-25,
+     "chi2": 88.90925159156781,
+     "ndof": 12,
+     "chi2_nu": 7.409104299297318,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 46.99264369954097,
+       "n": 4,
+       "fraction": 0.5285461620508992
+      },
+      "10-40": {
+       "chi2": 4.858379621101285,
+       "n": 3,
+       "fraction": 0.05464425280981733
+      },
+      "40-200": {
+       "chi2": 25.80350877247206,
+       "n": 3,
+       "fraction": 0.29022298929034374
+      },
+      "gt200": {
+       "chi2": 11.254719498453476,
+       "n": 3,
+       "fraction": 0.1265865958489395
+      }
+     },
+     "R": 5.803683850668593,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 39.89949748743719,
+     "sigmav_cm3s": 8.329347411493327e-26,
+     "chi2": 659.6167013294488,
+     "ndof": 12,
+     "chi2_nu": 54.968058444120736,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 309.05138485819646,
+       "n": 4,
+       "fraction": 0.4685317764624629
+      },
+      "10-40": {
+       "chi2": 166.37369787916546,
+       "n": 3,
+       "fraction": 0.2522278431456351
+      },
+      "40-200": {
+       "chi2": 172.9368990936334,
+       "n": 3,
+       "fraction": 0.2621778659410554
+      },
+      "gt200": {
+       "chi2": 11.254719498453476,
+       "n": 3,
+       "fraction": 0.017062514450846583
+      }
+     },
+     "R": 4.139026928462349,
+     "at_grid_edge": false
+    }
+   }
+  },
+  {
+   "id": "sa50std/ours",
+   "foreground": "sa50std",
+   "family": "v57 other",
+   "set": "ours",
+   "halo_run": "r2_g3d_own_sa50std",
+   "admissibility": "admissible (decided 30 Oct 2026)",
+   "caveats": [
+    "GALPROP v57 validation (D2) not passed"
+   ],
+   "preliminary": false,
+   "bins_in_fit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bins_dropped_unconverged": [],
+   "complete": true,
+   "grid": false,
+   "in_ranges": true,
+   "chi2_nu_comparable": true,
+   "inadmissible": false,
+   "n_tau_unknown_bins": [],
+   "fits": {
+    "bb": {
+     "m_GeV": 368.24120603015075,
+     "sigmav_cm3s": 5.96299500273179e-25,
+     "chi2": 112.26920774685121,
+     "ndof": 12,
+     "chi2_nu": 9.355767312237601,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 45.17207513332235,
+       "n": 4,
+       "fraction": 0.4023549826340454
+      },
+      "10-40": {
+       "chi2": 7.925688047222886,
+       "n": 3,
+       "fraction": 0.07059538591466703
+      },
+      "40-200": {
+       "chi2": 48.1592843329004,
+       "n": 3,
+       "fraction": 0.4289625383434766
+      },
+      "gt200": {
+       "chi2": 11.012160233405563,
+       "n": 3,
+       "fraction": 0.09808709310781093
+      }
+     },
+     "R": 7.3462052265096585,
+     "at_grid_edge": false
+    },
+    "WW": {
+     "m_GeV": 288.643216080402,
+     "sigmav_cm3s": 6.486003620334236e-25,
+     "chi2": 69.95564900201698,
+     "ndof": 12,
+     "chi2_nu": 5.829637416834749,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 35.178226471970675,
+       "n": 4,
+       "fraction": 0.5028647003325837
+      },
+      "10-40": {
+       "chi2": 4.590849314056197,
+       "n": 3,
+       "fraction": 0.06562514077917898
+      },
+      "40-200": {
+       "chi2": 19.028742312427248,
+       "n": 3,
+       "fraction": 0.27201151849622046
+      },
+      "gt200": {
+       "chi2": 11.15783090356286,
+       "n": 3,
+       "fraction": 0.15949864039201686
+      }
+     },
+     "R": 5.787658186243522,
+     "at_grid_edge": false
+    },
+    "WWZZ": {
+     "m_GeV": 308.54271356783914,
+     "sigmav_cm3s": 6.9395500630832e-25,
+     "chi2": 71.15176744428197,
+     "ndof": 12,
+     "chi2_nu": 5.929313953690165,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 34.843043155576616,
+       "n": 4,
+       "fraction": 0.489700318166541
+      },
+      "10-40": {
+       "chi2": 3.9343176098219104,
+       "n": 3,
+       "fraction": 0.05529472775082957
+      },
+      "40-200": {
+       "chi2": 21.317965332933408,
+       "n": 3,
+       "fraction": 0.29961259008256164
+      },
+      "gt200": {
+       "chi2": 11.056441345950047,
+       "n": 3,
+       "fraction": 0.15539236400006792
+      }
+     },
+     "R": 5.636071086748096,
+     "at_grid_edge": false
+    },
+    "tautau": {
+     "m_GeV": 39.89949748743719,
+     "sigmav_cm3s": 8.181770825743442e-26,
+     "chi2": 561.1330950466679,
+     "ndof": 12,
+     "chi2_nu": 46.76109125388899,
+     "chi2_by_range": {
+      "le7.3": {
+       "chi2": 197.24500483864148,
+       "n": 4,
+       "fraction": 0.35151197920742344
+      },
+      "10-40": {
+       "chi2": 168.59080713681703,
+       "n": 3,
+       "fraction": 0.3004470929001181
+      },
+      "40-200": {
+       "chi2": 183.65134705864213,
+       "n": 3,
+       "fraction": 0.3272866075442732
+      },
+      "gt200": {
+       "chi2": 11.64593601256722,
+       "n": 3,
+       "fraction": 0.020754320348185237
+      }
+     },
+     "R": 4.065693036591486,
+     "at_grid_edge": false
+    }
+   }
+  }
+ ],
+ "pending": [],
+ "ranges": {
+  "bb": {
+   "n_members": 30,
+   "m": {
+    "min": 109.54773869346732,
+    "min_member": "sa50_r12/cholis_44c35636",
+    "max": 746.3316582914572,
+    "max_member": "sl_z10/ours"
+   },
+   "sigmav": {
+    "min": 1.6720282002856303e-25,
+    "min_member": "sa50_r12/cholis_44c35636",
+    "max": 1.0265302717240556e-24,
+    "max_member": "sl_z10/ours"
+   },
+   "R": {
+    "min": 2.7657783559571585,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 8.011914736026268,
+    "max_member": "sa50_r12/cholis_44c35636"
+   },
+   "chi2_nu": {
+    "min": 1.788974096533865,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 19.566963999182132,
+    "max_member": "sa100_r12/ours",
+    "n_members": 17,
+    "excluded_not_comparable": [
+     "sl_z10/ours",
+     "sl_z4/ours",
+     "sl_z6/ours",
+     "sl_z6_c5/ours",
+     "sl_z6_r20/ours",
+     "sl_z6_tinf/ours",
+     "sl_z8/ours",
+     "ss_z10/ours",
+     "ss_z4/ours",
+     "ss_z6/ours",
+     "sy_z10/ours",
+     "sy_z4/ours",
+     "sy_z6/ours"
+    ],
+    "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+   },
+   "R_total_band_paper_style": {
+    "R0": 5.172579989655023,
+    "foreground_range": [
+     2.7657783559571585,
+     8.011914736026268
+    ],
+    "J_legs_ln_sigma": 0.3920420877760237,
+    "total_quadrature": [
+     2.4711917167547,
+     9.307958774006757
+    ],
+    "total_quadrature_with_dwarf_leg_retired": [
+     2.2006273601326662,
+     10.711531195246538
+    ],
+    "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+    "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+   }
+  },
+  "WW": {
+   "n_members": 30,
+   "m": {
+    "min": 109.54773869346732,
+    "min_member": "sa50_f98/cholis_44c35636",
+    "max": 577.1859296482412,
+    "max_member": "sl_z10/ours"
+   },
+   "sigmav": {
+    "min": 2.3510495933026164e-25,
+    "min_member": "sa50_f98/cholis_44c35636",
+    "max": 1.0713827253524153e-24,
+    "max_member": "sl_z10/ours"
+   },
+   "R": {
+    "min": 2.2540078953511222,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 6.236666857528024,
+    "max_member": "sa100_r12/ours"
+   },
+   "chi2_nu": {
+    "min": 1.5637297380844961,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 13.158350027246493,
+    "max_member": "sa50_r12/cholis_44c35636",
+    "n_members": 17,
+    "excluded_not_comparable": [
+     "sl_z10/ours",
+     "sl_z4/ours",
+     "sl_z6/ours",
+     "sl_z6_c5/ours",
+     "sl_z6_r20/ours",
+     "sl_z6_tinf/ours",
+     "sl_z8/ours",
+     "ss_z10/ours",
+     "ss_z4/ours",
+     "ss_z6/ours",
+     "sy_z10/ours",
+     "sy_z4/ours",
+     "sy_z6/ours"
+    ],
+    "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+   },
+   "R_total_band_paper_style": {
+    "R0": 4.231406221806737,
+    "foreground_range": [
+     2.2540078953511222,
+     6.236666857528024
+    ],
+    "J_legs_ln_sigma": 0.3920420877760237,
+    "total_quadrature": [
+     2.015084591837588,
+     7.345240745912348
+    ],
+    "total_quadrature_with_dwarf_leg_retired": [
+     1.7952353121056057,
+     8.514481720136315
+    ],
+    "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+    "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+   }
+  },
+  "WWZZ": {
+   "n_members": 30,
+   "m": {
+    "min": 109.54773869346732,
+    "min_member": "sa50_r12/cholis_44c35636",
+    "max": 626.9346733668341,
+    "max_member": "sl_z10/ours"
+   },
+   "sigmav": {
+    "min": 2.414362489018066e-25,
+    "min_member": "sa50_r12/cholis_44c35636",
+    "max": 1.169813479507272e-24,
+    "max_member": "sl_z10/ours"
+   },
+   "R": {
+    "min": 2.3191449066219545,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 6.123791942259784,
+    "max_member": "sa100_r12/ours"
+   },
+   "chi2_nu": {
+    "min": 1.5755827373716784,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 12.614350686034543,
+    "max_member": "sa100_r12/ours",
+    "n_members": 17,
+    "excluded_not_comparable": [
+     "sl_z10/ours",
+     "sl_z4/ours",
+     "sl_z6/ours",
+     "sl_z6_c5/ours",
+     "sl_z6_r20/ours",
+     "sl_z6_tinf/ours",
+     "sl_z8/ours",
+     "ss_z10/ours",
+     "ss_z4/ours",
+     "ss_z6/ours",
+     "sy_z10/ours",
+     "sy_z4/ours",
+     "sy_z6/ours"
+    ],
+    "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+   },
+   "R_total_band_paper_style": {
+    "R0": 4.344607612259691,
+    "foreground_range": [
+     2.3191449066219545,
+     6.123791942259784
+    ],
+    "J_legs_ln_sigma": 0.3920420877760237,
+    "total_quadrature": [
+     2.072661819215265,
+     7.315579988306467
+    ],
+    "total_quadrature_with_dwarf_leg_retired": [
+     1.8460892305248238,
+     8.53703406870996
+    ],
+    "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+    "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+   }
+  },
+  "tautau": {
+   "n_members": 30,
+   "m": {
+    "min": 20.0,
+    "min_member": "sa0_r12/cholis_44c35636",
+    "max": 79.69849246231155,
+    "max_member": "sl_z8/ours"
+   },
+   "sigmav": {
+    "min": 3.6237793943785376e-26,
+    "min_member": "so_z6/cholis_44c35636",
+    "max": 1.4724253786588225e-25,
+    "max_member": "sl_z8/ours"
+   },
+   "R": {
+    "min": 1.8007116561005594,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 4.736730195399041,
+    "max_member": "sa50_r12/cholis_44c35636"
+   },
+   "chi2_nu": {
+    "min": 3.8188533541392546,
+    "min_member": "fig6/cholis_44c35636",
+    "max": 83.25099760118705,
+    "max_member": "sa100_r12/ours",
+    "n_members": 17,
+    "excluded_not_comparable": [
+     "sl_z10/ours",
+     "sl_z4/ours",
+     "sl_z6/ours",
+     "sl_z6_c5/ours",
+     "sl_z6_r20/ours",
+     "sl_z6_tinf/ours",
+     "sl_z8/ours",
+     "ss_z10/ours",
+     "ss_z4/ours",
+     "ss_z6/ours",
+     "sy_z10/ours",
+     "sy_z4/ours",
+     "sy_z6/ours"
+    ],
+    "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+   },
+   "R_total_band_paper_style": {
+    "R0": 3.349800401134559,
+    "foreground_range": [
+     1.8007116561005594,
+     4.736730195399041
+    ],
+    "J_legs_ln_sigma": 0.3920420877760237,
+    "total_quadrature": [
+     1.6075996541008915,
+     5.652428523683424
+    ],
+    "total_quadrature_with_dwarf_leg_retired": [
+     1.4307071733658052,
+     6.593015217051705
+    ],
+    "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+    "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+   }
+  }
+ },
+ "published_fig6_through_this_code": {
+  "bb": {
+   "m_GeV": 716.4824120603015,
+   "sigmav_cm3s": 9.867793036807522e-25,
+   "chi2_nu": 7.51159039310723,
+   "R": 5.172579989655023
+  },
+  "WW": {
+   "m_GeV": 557.286432160804,
+   "sigmav_cm3s": 1.0398526516915868e-24,
+   "chi2_nu": 7.440939185006287,
+   "R": 4.231406221806737
+  },
+  "WWZZ": {
+   "m_GeV": 587.1356783919598,
+   "sigmav_cm3s": 1.0952035963805779e-24,
+   "chi2_nu": 7.408186735377948,
+   "R": 4.344607612259691
+  },
+  "tautau": {
+   "m_GeV": 69.74874371859296,
+   "sigmav_cm3s": 1.2495524512299754e-25,
+   "chi2_nu": 14.560907484960053,
+   "R": 3.349800401134559
+  }
+ },
+ "sun_position": {
+  "J_pole_R0_8": 893000000000000.0,
+  "J_pole_R0_85": 775500000000000.0,
+  "J_ratio": 0.868421052631579,
+  "assumption": "Via Lactea II profile held fixed: re-normalising to a local density at 8.5 kpc would give a different number",
+  "bins_taken_from_R085": [
+   4,
+   5,
+   6
+  ],
+  "status": "computed",
+  "k04_k06_mean_ratio_R085_over_R08": 0.947093997191485,
+  "other_bins": "scaled by the k04-k06 mean ratio (stated as such)",
+  "shift": {
+   "bb": {
+    "m_GeV": [
+     716.4824120603015,
+     716.4824120603015
+    ],
+    "m_relative_shift": 0.0,
+    "sigmav": [
+     9.802123363519178e-25,
+     1.069946181682419e-24
+    ],
+    "sigmav_relative_shift": 0.09154531319659376,
+    "R": [
+     5.138156726346658,
+     5.608530893113248
+    ],
+    "R_relative_shift": 0.09154531319659398
+   },
+   "WW": {
+    "m_GeV": [
+     557.286432160804,
+     557.286432160804
+    ],
+    "m_relative_shift": 0.0,
+    "sigmav": [
+     1.0320080923243608e-24,
+     1.126426646912906e-24
+    ],
+    "sigmav_relative_shift": 0.09149013005885376,
+    "R": [
+     4.1994848555825754,
+     4.5836962712000116
+    ],
+    "R_relative_shift": 0.09149013005885376
+   },
+   "WWZZ": {
+    "m_GeV": [
+     587.1356783919598,
+     587.1356783919598
+    ],
+    "m_relative_shift": 0.0,
+    "sigmav": [
+     1.0870522114135643e-24,
+     1.1864678771121888e-24
+    ],
+    "sigmav_relative_shift": 0.09145436130372042,
+    "R": [
+     4.312271552284008,
+     4.706647592866345
+    ],
+    "R_relative_shift": 0.09145436130372042
+   },
+   "tautau": {
+    "m_GeV": [
+     69.74874371859296,
+     69.74874371859296
+    ],
+    "m_relative_shift": 0.0,
+    "sigmav": [
+     1.2492582239974351e-25,
+     1.3624664257603777e-25
+    ],
+    "sigmav_relative_shift": 0.09062033740365827,
+    "R": [
+     3.3490116367248555,
+     3.6525002012136403
+    ],
+    "R_relative_shift": 0.09062033740365849
+   }
+  }
+ }
+}

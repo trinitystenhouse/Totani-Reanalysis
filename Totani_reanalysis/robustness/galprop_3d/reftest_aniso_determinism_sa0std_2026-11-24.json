@@ -1,0 +1,42 @@
+{
+  "new_dir": "cluster/cluster_pull_2026-11-23_reftest/maps/3Dgas_0_arms_std_final_nf_aniso",
+  "ref_dir": "cluster/cluster_pull_2026-11-23_reftest/maps/3Dgas_0_arms_std_final_nf",
+  "tolerance_relative": 1e-06,
+  "components": {
+    "pi0": {
+      "pass": true,
+      "max_relative_difference": 0.0,
+      "worst_pixel_plane": [
+        0,
+        0
+      ],
+      "identical_bytes": true,
+      "new_md5": "7735385da77f7d5c060c59c1e7ec1b90",
+      "ref_md5": "7735385da77f7d5c060c59c1e7ec1b90"
+    },
+    "bremss": {
+      "pass": true,
+      "max_relative_difference": 0.0,
+      "worst_pixel_plane": [
+        0,
+        0
+      ],
+      "identical_bytes": true,
+      "new_md5": "88c3a304d852d2518051ab858dbf28a1",
+      "ref_md5": "88c3a304d852d2518051ab858dbf28a1"
+    },
+    "ics_isotropic": {
+      "pass": true,
+      "max_relative_difference": 0.0,
+      "worst_pixel_plane": [
+        0,
+        0
+      ],
+      "identical_bytes": true,
+      "new_md5": "724474636ef2e3a90fb103d3f50cdd92",
+      "ref_md5": "724474636ef2e3a90fb103d3f50cdd92"
+    }
+  },
+  "pass": true,
+  "script_md5": "2999d57b47b1fb203d49218a6fd8d449"
+}

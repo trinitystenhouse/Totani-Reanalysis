@@ -1,0 +1,563 @@
+{
+ "note": "Decision 29 Oct 2026 (the scope note): the 3D GALPROP v57 members enter the headline only if D2 passes. D2 failed on 1 Nov (galprop_3d/the scope note), so they are an additional check. envelope.py and dm_fits.py quote one range over every gated admissible member, 2D and 3D together. This script splits those ranges by family, from ENVELOPE.json and DM_FITS.json (no refit), and labels which members carry a re-derived Cholis geometry (Stage G re-fit on our data): their best-fit edges were not reproduced in 2D with their method (C2D V1, V2 opposite sign, 3 Nov), so every such number carries that caveat. From 24 Nov 2026 the headline also holds the 2D IEM grid members (Fig. 7 disk-cut scan fits, bins k00-k09, envelope.py family GRID_FAMILY): in the halo range, and in the DM mass, sigma v and R ranges but in no chi^2/nu range (dm_fits.py). Output RANGES_2D_3D.json and .md.",
+ "caveat_rederived": "geometry re-derived by us; their best-fit edges were not reproduced in 2D with their method (C2D: outline E vs Su2010 of opposite sign to theirs)",
+ "headline_2d": {
+  "halo_k05": {
+   "min": 0.23594123125076294,
+   "min_member": "fig6/cholis_44c35636",
+   "max": 0.40915289521217346,
+   "max_member": "ss_z10/ours",
+   "n_members": 17,
+   "members": [
+    "fig6/cholis_44c35636",
+    "fig6/ours",
+    "sl_z10/ours",
+    "sl_z4/ours",
+    "sl_z6/ours",
+    "sl_z6_c5/ours",
+    "sl_z6_r20/ours",
+    "sl_z6_tinf/ours",
+    "sl_z8/ours",
+    "so_z6/cholis_44c35636",
+    "so_z6/ours",
+    "ss_z10/ours",
+    "ss_z4/ours",
+    "ss_z6/ours",
+    "sy_z10/ours",
+    "sy_z4/ours",
+    "sy_z6/ours"
+   ],
+   "rederived_members": [],
+   "grid_members_k00_k09": [
+    "sl_z10/ours",
+    "sl_z4/ours",
+    "sl_z6/ours",
+    "sl_z6_c5/ours",
+    "sl_z6_r20/ours",
+    "sl_z6_tinf/ours",
+    "sl_z8/ours",
+    "ss_z10/ours",
+    "ss_z4/ours",
+    "ss_z6/ours",
+    "sy_z10/ours",
+    "sy_z4/ours",
+    "sy_z6/ours"
+   ]
+  },
+  "dm": {
+   "bb": {
+    "n_members": 17,
+    "m": {
+     "min": 149.3467336683417,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 746.3316582914572,
+     "max_member": "sl_z10/ours"
+    },
+    "sigmav": {
+     "min": 2.0689056016860406e-25,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 1.0265302717240556e-24,
+     "max_member": "sl_z10/ours"
+    },
+    "R": {
+     "min": 2.7657783559571585,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 6.964013126545737,
+     "max_member": "so_z6/ours"
+    },
+    "chi2_nu": {
+     "min": 1.788974096533865,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 11.99685235055791,
+     "max_member": "so_z6/cholis_44c35636",
+     "n_members": 4,
+     "excluded_not_comparable": [
+      "sl_z10/ours",
+      "sl_z4/ours",
+      "sl_z6/ours",
+      "sl_z6_c5/ours",
+      "sl_z6_r20/ours",
+      "sl_z6_tinf/ours",
+      "sl_z8/ours",
+      "ss_z10/ours",
+      "ss_z4/ours",
+      "ss_z6/ours",
+      "sy_z10/ours",
+      "sy_z4/ours",
+      "sy_z6/ours"
+     ],
+     "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+    },
+    "R_total_band_paper_style": {
+     "R0": 5.172579989655023,
+     "foreground_range": [
+      2.7657783559571585,
+      6.964013126545737
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      2.4711917167547,
+      8.460795182736373
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      2.2006273601326662,
+      9.941720342234232
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   },
+   "WW": {
+    "n_members": 17,
+    "m": {
+     "min": 139.3969849246231,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 577.1859296482412,
+     "max_member": "sl_z10/ours"
+    },
+    "sigmav": {
+     "min": 2.825748733217751e-25,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 1.0713827253524153e-24,
+     "max_member": "sl_z10/ours"
+    },
+    "R": {
+     "min": 2.2540078953511222,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 5.569160227611513,
+     "max_member": "so_z6/ours"
+    },
+    "chi2_nu": {
+     "min": 1.5637297380844961,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 8.589608754619457,
+     "max_member": "so_z6/cholis_44c35636",
+     "n_members": 4,
+     "excluded_not_comparable": [
+      "sl_z10/ours",
+      "sl_z4/ours",
+      "sl_z6/ours",
+      "sl_z6_c5/ours",
+      "sl_z6_r20/ours",
+      "sl_z6_tinf/ours",
+      "sl_z8/ours",
+      "ss_z10/ours",
+      "ss_z4/ours",
+      "ss_z6/ours",
+      "sy_z10/ours",
+      "sy_z4/ours",
+      "sy_z6/ours"
+     ],
+     "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.231406221806737,
+     "foreground_range": [
+      2.2540078953511222,
+      5.569160227611513
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      2.015084591837588,
+      6.829446340854615
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      1.7952353121056057,
+      8.051829556464497
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   },
+   "WWZZ": {
+    "n_members": 17,
+    "m": {
+     "min": 149.3467336683417,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 626.9346733668341,
+     "max_member": "sl_z10/ours"
+    },
+    "sigmav": {
+     "min": 3.031238155562897e-25,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 1.169813479507272e-24,
+     "max_member": "sl_z10/ours"
+    },
+    "R": {
+     "min": 2.3191449066219545,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 5.306777883215653,
+     "max_member": "so_z6/ours"
+    },
+    "chi2_nu": {
+     "min": 1.5755827373716784,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 8.188814193508,
+     "max_member": "so_z6/cholis_44c35636",
+     "n_members": 4,
+     "excluded_not_comparable": [
+      "sl_z10/ours",
+      "sl_z4/ours",
+      "sl_z6/ours",
+      "sl_z6_c5/ours",
+      "sl_z6_r20/ours",
+      "sl_z6_tinf/ours",
+      "sl_z8/ours",
+      "ss_z10/ours",
+      "ss_z4/ours",
+      "ss_z6/ours",
+      "sy_z10/ours",
+      "sy_z4/ours",
+      "sy_z6/ours"
+     ],
+     "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.344607612259691,
+     "foreground_range": [
+      2.3191449066219545,
+      5.306777883215653
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      2.072661819215265,
+      6.746798600405363
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      1.8460892305248238,
+      8.03765041691634
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   },
+   "tautau": {
+    "n_members": 17,
+    "m": {
+     "min": 20.0,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 79.69849246231155,
+     "max_member": "sl_z8/ours"
+    },
+    "sigmav": {
+     "min": 3.6237793943785376e-26,
+     "min_member": "so_z6/cholis_44c35636",
+     "max": 1.4724253786588225e-25,
+     "max_member": "sl_z8/ours"
+    },
+    "R": {
+     "min": 1.8007116561005594,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 4.015975047807719,
+     "max_member": "so_z6/cholis_44c35636"
+    },
+    "chi2_nu": {
+     "min": 3.8188533541392546,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 40.525685165700196,
+     "max_member": "so_z6/ours",
+     "n_members": 4,
+     "excluded_not_comparable": [
+      "sl_z10/ours",
+      "sl_z4/ours",
+      "sl_z6/ours",
+      "sl_z6_c5/ours",
+      "sl_z6_r20/ours",
+      "sl_z6_tinf/ours",
+      "sl_z8/ours",
+      "ss_z10/ours",
+      "ss_z4/ours",
+      "ss_z6/ours",
+      "sy_z10/ours",
+      "sy_z4/ours",
+      "sy_z6/ours"
+     ],
+     "note": "k00-k09 grid members excluded: their chi^2/nu is not comparable with the 13-bin members"
+    },
+    "R_total_band_paper_style": {
+     "R0": 3.349800401134559,
+     "foreground_range": [
+      1.8007116561005594,
+      4.015975047807719
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      1.6075996541008915,
+      5.159644907990146
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      1.4307071733658052,
+      6.161294341695807
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   }
+  },
+  "dm_members": [
+   "fig6/cholis_44c35636",
+   "fig6/ours",
+   "sl_z10/ours",
+   "sl_z4/ours",
+   "sl_z6/ours",
+   "sl_z6_c5/ours",
+   "sl_z6_r20/ours",
+   "sl_z6_tinf/ours",
+   "sl_z8/ours",
+   "so_z6/cholis_44c35636",
+   "so_z6/ours",
+   "ss_z10/ours",
+   "ss_z4/ours",
+   "ss_z6/ours",
+   "sy_z10/ours",
+   "sy_z4/ours",
+   "sy_z6/ours"
+  ],
+  "dm_members_chi2_nu_not_comparable": [
+   "sl_z10/ours",
+   "sl_z4/ours",
+   "sl_z6/ours",
+   "sl_z6_c5/ours",
+   "sl_z6_r20/ours",
+   "sl_z6_tinf/ours",
+   "sl_z8/ours",
+   "ss_z10/ours",
+   "ss_z4/ours",
+   "ss_z6/ours",
+   "sy_z10/ours",
+   "sy_z4/ours",
+   "sy_z6/ours"
+  ]
+ },
+ "additional_check_3d": {
+  "halo_k05": {
+   "min": 0.21802376210689545,
+   "min_member": "sa50_r12/cholis_a179500e",
+   "max": 0.4184575825929642,
+   "max_member": "sa100_f98/ours",
+   "n_members": 16,
+   "members": [
+    "sa0/ours",
+    "sa0_f98/ours",
+    "sa0_r12/cholis_33177cef",
+    "sa0_r12/cholis_44c35636",
+    "sa0_r12/ours",
+    "sa100/ours",
+    "sa100_f98/ours",
+    "sa100_r12/ours",
+    "sa50/ours",
+    "sa50_f98/cholis_44c35636",
+    "sa50_f98/cholis_fb69381f",
+    "sa50_f98/ours",
+    "sa50_r12/cholis_44c35636",
+    "sa50_r12/cholis_a179500e",
+    "sa50_r12/ours",
+    "sa50std/ours"
+   ],
+   "rederived_members": [
+    "sa0_r12/cholis_33177cef",
+    "sa50_f98/cholis_fb69381f",
+    "sa50_r12/cholis_a179500e"
+   ],
+   "grid_members_k00_k09": []
+  },
+  "dm": {
+   "bb": {
+    "n_members": 13,
+    "m": {
+     "min": 109.54773869346732,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 487.63819095477385,
+     "max_member": "sa0_f98/ours"
+    },
+    "sigmav": {
+     "min": 1.6720282002856303e-25,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 7.027809946581197e-25,
+     "max_member": "sa0_f98/ours"
+    },
+    "R": {
+     "min": 6.378830547372331,
+     "min_member": "sa0_r12/ours",
+     "max": 8.011914736026268,
+     "max_member": "sa50_r12/cholis_44c35636"
+    },
+    "chi2_nu": {
+     "min": 7.388076005482843,
+     "min_member": "sa0_r12/ours",
+     "max": 19.566963999182132,
+     "max_member": "sa100_r12/ours"
+    },
+    "R_total_band_paper_style": {
+     "R0": 5.172579989655023,
+     "foreground_range": [
+      6.378830547372331,
+      8.011914736026268
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      3.3161695471845367,
+      9.307958774006757
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      2.7870792249291725,
+      10.711531195246538
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   },
+   "WW": {
+    "n_members": 13,
+    "m": {
+     "min": 109.54773869346732,
+     "min_member": "sa50_f98/cholis_44c35636",
+     "max": 368.24120603015075,
+     "max_member": "sa0_f98/ours"
+    },
+    "sigmav": {
+     "min": 2.3510495933026164e-25,
+     "min_member": "sa50_f98/cholis_44c35636",
+     "max": 7.235365816668099e-25,
+     "max_member": "sa0_f98/ours"
+    },
+    "R": {
+     "min": 4.797457280154492,
+     "min_member": "sa0_f98/ours",
+     "max": 6.236666857528024,
+     "max_member": "sa100_r12/ours"
+    },
+    "chi2_nu": {
+     "min": 5.7203763418765226,
+     "min_member": "sa0_r12/ours",
+     "max": 13.158350027246493,
+     "max_member": "sa50_r12/cholis_44c35636"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.231406221806737,
+     "foreground_range": [
+      4.797457280154492,
+      6.236666857528024
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      2.803528818019967,
+      7.345240745912348
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      2.333510427546243,
+      8.514481720136315
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   },
+   "WWZZ": {
+    "n_members": 13,
+    "m": {
+     "min": 109.54773869346732,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 398.0904522613065,
+     "max_member": "sa0_f98/ours"
+    },
+    "sigmav": {
+     "min": 2.414362489018066e-25,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 7.850940840881555e-25,
+     "max_member": "sa0_f98/ours"
+    },
+    "R": {
+     "min": 4.527702098753503,
+     "min_member": "sa0_f98/ours",
+     "max": 6.123791942259784,
+     "max_member": "sa100_r12/ours"
+    },
+    "chi2_nu": {
+     "min": 5.724252904601921,
+     "min_member": "sa0_r12/ours",
+     "max": 12.614350686034543,
+     "max_member": "sa100_r12/ours"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.344607612259691,
+     "foreground_range": [
+      4.527702098753503,
+      6.123791942259784
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      2.929190657389316,
+      7.315579988306467
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      2.4246949514770133,
+      8.53703406870996
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   },
+   "tautau": {
+    "n_members": 13,
+    "m": {
+     "min": 20.0,
+     "min_member": "sa0_r12/cholis_44c35636",
+     "max": 59.79899497487437,
+     "max_member": "sa0_f98/ours"
+    },
+    "sigmav": {
+     "min": 3.853804902668176e-26,
+     "min_member": "sa0_r12/cholis_44c35636",
+     "max": 1.1524511627275588e-25,
+     "max_member": "sa0_f98/ours"
+    },
+    "R": {
+     "min": 3.6511925273405605,
+     "min_member": "sa0/ours",
+     "max": 4.736730195399041,
+     "max_member": "sa50_r12/cholis_44c35636"
+    },
+    "chi2_nu": {
+     "min": 26.18046016148927,
+     "min_member": "sa0_f98/ours",
+     "max": 83.25099760118705,
+     "max_member": "sa100_r12/ours"
+    },
+    "R_total_band_paper_style": {
+     "R0": 3.349800401134559,
+     "foreground_range": [
+      3.6511925273405605,
+      4.736730195399041
+     ],
+     "J_legs_ln_sigma": 0.3920420877760237,
+     "total_quadrature": [
+      2.2423042339185777,
+      5.652428523683424
+     ],
+     "total_quadrature_with_dwarf_leg_retired": [
+      1.8603955473771003,
+      6.593015217051705
+     ],
+     "J_legs_ln_sigma_with_dwarf_leg_retired": 0.5817670892844171,
+     "note": "quadrature only between the foreground envelope and the halo J leg (0.48); the dwarf J leg (0.537) is retired because the dSph limits already include it"
+    }
+   }
+  },
+  "dm_members": [
+   "sa0/ours",
+   "sa0_f98/ours",
+   "sa0_r12/cholis_44c35636",
+   "sa0_r12/ours",
+   "sa100/ours",
+   "sa100_f98/ours",
+   "sa100_r12/ours",
+   "sa50/ours",
+   "sa50_f98/cholis_44c35636",
+   "sa50_f98/ours",
+   "sa50_r12/cholis_44c35636",
+   "sa50_r12/ours",
+   "sa50std/ours"
+  ],
+  "dm_members_chi2_nu_not_comparable": []
+ }
+}

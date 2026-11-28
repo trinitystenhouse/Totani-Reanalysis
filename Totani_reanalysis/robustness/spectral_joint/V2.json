@@ -1,0 +1,218 @@
+{
+ "schema": "spj_v2/1",
+ "run": "fig6",
+ "run_dir": "Totani_reanalysis/mcmc/fit_results/pixelwise_mcmc/pixelwise_mcmc_results_fig6",
+ "commit": "d0d2750",
+ "bins_used": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "n_bins": 12,
+ "ndof": 11,
+ "methods": {
+  "1": "kde",
+  "2": "gauss",
+  "3": "kde",
+  "4": "gauss",
+  "5": "gauss",
+  "6": "gauss",
+  "7": "gauss",
+  "8": "gauss",
+  "9": "gauss",
+  "10": "gauss",
+  "11": "gauss",
+  "12": "gauss"
+ },
+ "acceptance": {
+  "per_bin": {
+   "1": {
+    "x_star": [
+     1.0858261899161978e-05
+    ],
+    "lnl_gauss": -8.864802331372644,
+    "lnl_kde": -7.960864188638647,
+    "diff": -0.9039381427339972,
+    "accepted_gauss": false,
+    "kde_branch": "kde"
+   },
+   "2": {
+    "x_star": [
+     1.6771940265407536e-05
+    ],
+    "lnl_gauss": -8.070672137854116,
+    "lnl_kde": -7.940759319902641,
+    "diff": -0.12991281795147458,
+    "accepted_gauss": true,
+    "kde_branch": "continuation"
+   },
+   "3": {
+    "x_star": [
+     2.4345035325378407e-05
+    ],
+    "lnl_gauss": -8.405000198952909,
+    "lnl_kde": -7.566379759134616,
+    "diff": -0.8386204398182926,
+    "accepted_gauss": false,
+    "kde_branch": "kde"
+   },
+   "4": {
+    "x_star": [
+     3.114386479575296e-05
+    ],
+    "lnl_gauss": -2.8351682783822985,
+    "lnl_kde": -2.758785947119789,
+    "diff": -0.0763823312625096,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "5": {
+    "x_star": [
+     3.656538651825394e-05
+    ],
+    "lnl_gauss": -1.1122468574626267,
+    "lnl_kde": -1.1081377243011385,
+    "diff": -0.004109133161488199,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "6": {
+    "x_star": [
+     3.671180466124629e-05
+    ],
+    "lnl_gauss": -3.4028297658596878,
+    "lnl_kde": -3.439804646630213,
+    "diff": 0.03697488077052524,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "7": {
+    "x_star": [
+     2.950254136784954e-05
+    ],
+    "lnl_gauss": -1.0739633434327307,
+    "lnl_kde": -1.0513171740978204,
+    "diff": -0.02264616933491026,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "8": {
+    "x_star": [
+     1.7096121054823294e-05
+    ],
+    "lnl_gauss": -0.002033768948540599,
+    "lnl_kde": -0.0015350771052268205,
+    "diff": -0.0004986918433137785,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "9": {
+    "x_star": [
+     6.840127059549492e-06
+    ],
+    "lnl_gauss": -3.907726503414628,
+    "lnl_kde": -3.983650117337475,
+    "diff": 0.07592361392284719,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "10": {
+    "x_star": [
+     1.7420453131253462e-06
+    ],
+    "lnl_gauss": -2.7698649721291577,
+    "lnl_kde": -2.771126402372731,
+    "diff": 0.0012614302435731695,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "11": {
+    "x_star": [
+     4.1816662375230626e-07
+    ],
+    "lnl_gauss": -0.34014691355396603,
+    "lnl_kde": -0.29585157375973437,
+    "diff": -0.04429533979423167,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   },
+   "12": {
+    "x_star": [
+     0.0
+    ],
+    "lnl_gauss": -0.16090181054086503,
+    "lnl_kde": -0.14238104112508584,
+    "diff": -0.01852076941577918,
+    "accepted_gauss": true,
+    "kde_branch": "kde"
+   }
+  },
+  "iterations": 2,
+  "converged": true,
+  "tolerance": 0.5
+ },
+ "result": {
+  "m_GeV": 706.5326633165829,
+  "sigmav_cm3s": 9.75241264804975e-25,
+  "chi2": 78.40559659870375,
+  "chi2_nu": 7.127781508973069,
+  "m_1sigma_grid": [
+   676.6834170854271,
+   726.43216080402
+  ],
+  "at_grid_edge": false
+ },
+ "target": {
+  "m_GeV": 716.48,
+  "sigmav": 9.8678e-25,
+  "source": "results/pppc_mass_scan/pixelwise_global_fig6/bb (published scan)"
+ },
+ "criteria": {
+  "m_within_one_grid_step": {
+   "tol_GeV": 9.949748743718592,
+   "abs_diff_GeV": 9.94733668341712,
+   "diff_in_grid_steps": 1.0000000000000009,
+   "published_grid_point_GeV": 716.4824120603015,
+   "ok": true,
+   "note": "the criterion is a distance in grid steps from the published grid point 716.4824, so one step is allowed; the GeV difference is against the rounded 716.48 and is not used"
+  },
+  "sigmav_within_5pc": {
+   "tol": 0.05,
+   "rel_diff": 0.01169332089728714,
+   "ok": true
+  }
+ },
+ "convention": "1D Gaussian surface per bin from the chain mean and covariance after detect_burnin; positive-median bins only (the published rule); halo = prompt b-bbar PPPC on the published 200-point linear mass grid, grid minimum",
+ "caveat": "statistical only, template-level, baseline 2D GALPROP foreground. 2 Delta lnL is a diagnostic, never a significance",
+ "pass": true,
+ "marginal": true,
+ "chain_md5": {
+  "1": "3a2be512e7cfe5b2ba7e8cb742166219",
+  "2": "0b3d65df6608d4f3dcc755af4b81845f",
+  "3": "ed88cb391ad87cad739c236e1aeddeb8",
+  "4": "2a0b235bc60169403ec6ce4bfbdf537d",
+  "5": "87a7964fd658ee6105594636fc76663c",
+  "6": "8e0692c3ec952c917b67704cae8b1cf1",
+  "7": "e97d2d837b63c30630de383f7022b56e",
+  "8": "28bb5e7c123c3a097654dae892ce5fce",
+  "9": "65329e750057d1df70d1d856d320b2c1",
+  "10": "194fd9a403ee62c841b51ab9b17704de",
+  "11": "c715a0c1b56ef25e44eb60a8988e72bd",
+  "12": "d27ff23e33a18bb56ad6ebe8c3cc2848"
+ },
+ "cross_check_published_convention": {
+  "m_GeV": 716.4824120603015,
+  "sigmav_cm3s": 9.867793036807522e-25,
+  "chi2": 82.62749432417954,
+  "note": "dm_fits.scan on the stored percentiles, the published scan"
+ }
+}

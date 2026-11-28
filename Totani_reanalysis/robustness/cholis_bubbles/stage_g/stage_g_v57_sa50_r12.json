@@ -1,0 +1,4398 @@
+{
+ "iem": "v57_sa50_r12",
+ "bins": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "n_sub": 3,
+ "passes": 2,
+ "data": "ours, 0.125 deg, ULTRACLEANVETO",
+ "mask_md5": "3733752c282f124cc4f733a20f6d553a",
+ "geometry": {
+  "cocoons": {
+   "a": 3.444444444,
+   "b": 1.277777777,
+   "z0": 2.333333333,
+   "pitch": 25.0,
+   "yaw": -29.0,
+   "south_over_north": 2.222222222
+  },
+  "inner": {
+   "a": 2.361111111,
+   "b": 1.672222222,
+   "z0": 8.266666665,
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "south_over_north": 1.0
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "param": "cocoon.a",
+   "from": 2.0,
+   "to": 2.0,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2014356.5944291893,
+     "converged": true
+    },
+    {
+     "value": 1.3333333333333333,
+     "m2lnL": 2014212.6051141024,
+     "converged": true
+    },
+    {
+     "value": 1.6666666666666665,
+     "m2lnL": 2014065.8691761303,
+     "converged": true
+    },
+    {
+     "value": 2.0,
+     "m2lnL": 2013977.7461211362,
+     "converged": true
+    },
+    {
+     "value": 2.333333333333333,
+     "m2lnL": 2013986.1333158682,
+     "converged": true
+    },
+    {
+     "value": 2.6666666666666665,
+     "m2lnL": 2014041.1625675869,
+     "converged": true
+    },
+    {
+     "value": 3.0,
+     "m2lnL": 2014104.611958379,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "cocoon.b",
+   "from": 1.0,
+   "to": 1.5,
+   "steps_moved": 3,
+   "profile": [
+    {
+     "value": 0.5,
+     "m2lnL": 2014296.310524435,
+     "converged": true
+    },
+    {
+     "value": 0.6666666666666666,
+     "m2lnL": 2014130.6538262845,
+     "converged": true
+    },
+    {
+     "value": 0.8333333333333333,
+     "m2lnL": 2014067.690205775,
+     "converged": true
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2013977.7461211362,
+     "converged": true
+    },
+    {
+     "value": 1.1666666666666665,
+     "m2lnL": 2013926.7921091767,
+     "converged": true
+    },
+    {
+     "value": 1.3333333333333333,
+     "m2lnL": 2013876.5380258944,
+     "converged": true
+    },
+    {
+     "value": 1.5,
+     "m2lnL": 2013837.9412953784,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "cocoon.z0",
+   "from": 3.5,
+   "to": 2.9166666666666665,
+   "steps_moved": 1,
+   "profile": [
+    {
+     "value": 1.75,
+     "m2lnL": 2013886.5438618567,
+     "converged": true
+    },
+    {
+     "value": 2.333333333333333,
+     "m2lnL": 2013645.5475893705,
+     "converged": true
+    },
+    {
+     "value": 2.9166666666666665,
+     "m2lnL": 2013632.496327897,
+     "converged": true
+    },
+    {
+     "value": 3.5,
+     "m2lnL": 2013837.9412953784,
+     "converged": true
+    },
+    {
+     "value": 4.083333333333333,
+     "m2lnL": 2014314.1579201384,
+     "converged": true
+    },
+    {
+     "value": 4.666666666666666,
+     "m2lnL": 2014730.0504503087,
+     "converged": true
+    },
+    {
+     "value": 5.25,
+     "m2lnL": 2014913.9096678314,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "cocoon.pitch",
+   "from": 35.0,
+   "to": 25.0,
+   "steps_moved": 1,
+   "profile": [
+    {
+     "value": 5.0,
+     "m2lnL": 2014066.39537235,
+     "converged": true
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013713.3801792618,
+     "converged": true
+    },
+    {
+     "value": 25.0,
+     "m2lnL": 2013579.4946170328,
+     "converged": true
+    },
+    {
+     "value": 35.0,
+     "m2lnL": 2013632.496327897,
+     "converged": true
+    },
+    {
+     "value": 45.0,
+     "m2lnL": 2013842.6226077715,
+     "converged": true
+    },
+    {
+     "value": 55.0,
+     "m2lnL": 2014077.3233969747,
+     "converged": true
+    },
+    {
+     "value": 65.0,
+     "m2lnL": 2014337.805961522,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "cocoon.yaw",
+   "from": -29.0,
+   "to": -29.0,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": -59.0,
+     "m2lnL": 2013770.6976810133,
+     "converged": true
+    },
+    {
+     "value": -49.0,
+     "m2lnL": 2013677.7711202013,
+     "converged": true
+    },
+    {
+     "value": -39.0,
+     "m2lnL": 2013597.4933285897,
+     "converged": true
+    },
+    {
+     "value": -29.0,
+     "m2lnL": 2013579.4946170328,
+     "converged": true
+    },
+    {
+     "value": -19.0,
+     "m2lnL": 2013682.0556482514,
+     "converged": true
+    },
+    {
+     "value": -9.0,
+     "m2lnL": 2013901.132080863,
+     "converged": true
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2014209.892097105,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "cocoon.ratio",
+   "from": 10.0,
+   "to": 5.0,
+   "steps_moved": 3,
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2013573.616001406,
+     "converged": true
+    },
+    {
+     "value": 5.0,
+     "m2lnL": 2013538.8640048888,
+     "converged": true
+    },
+    {
+     "value": 6.666666666666666,
+     "m2lnL": 2013557.8187882511,
+     "converged": true
+    },
+    {
+     "value": 8.333333333333332,
+     "m2lnL": 2013570.5048851066,
+     "converged": true
+    },
+    {
+     "value": 10.0,
+     "m2lnL": 2013579.4946170328,
+     "converged": true
+    },
+    {
+     "value": 11.666666666666664,
+     "m2lnL": 2013586.1708971001,
+     "converged": true
+    },
+    {
+     "value": 13.333333333333332,
+     "m2lnL": 2013591.3151762655,
+     "converged": true
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013595.396360163,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "inner.a",
+   "from": 2.5,
+   "to": 3.75,
+   "steps_moved": 3,
+   "profile": [
+    {
+     "value": 1.25,
+     "m2lnL": 2013543.2947664426,
+     "converged": true
+    },
+    {
+     "value": 1.6666666666666665,
+     "m2lnL": 2013542.0961978883,
+     "converged": true
+    },
+    {
+     "value": 2.083333333333333,
+     "m2lnL": 2013540.9768549942,
+     "converged": true
+    },
+    {
+     "value": 2.5,
+     "m2lnL": 2013538.8640048888,
+     "converged": true
+    },
+    {
+     "value": 2.916666666666666,
+     "m2lnL": 2013539.22631869,
+     "converged": true
+    },
+    {
+     "value": 3.333333333333333,
+     "m2lnL": 2013537.9366220038,
+     "converged": true
+    },
+    {
+     "value": 3.75,
+     "m2lnL": 2013535.9851294963,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "inner.b",
+   "from": 4.3,
+   "to": 2.15,
+   "steps_moved": 3,
+   "profile": [
+    {
+     "value": 2.15,
+     "m2lnL": 2013487.6747351314,
+     "converged": true
+    },
+    {
+     "value": 2.8666666666666663,
+     "m2lnL": 2013498.6607103206,
+     "converged": true
+    },
+    {
+     "value": 3.583333333333333,
+     "m2lnL": 2013516.1817525646,
+     "converged": true
+    },
+    {
+     "value": 4.3,
+     "m2lnL": 2013535.9851294963,
+     "converged": true
+    },
+    {
+     "value": 5.016666666666666,
+     "m2lnL": 2013547.001870996,
+     "converged": true
+    },
+    {
+     "value": 5.7333333333333325,
+     "m2lnL": 2013551.5476762918,
+     "converged": true
+    },
+    {
+     "value": 6.449999999999999,
+     "m2lnL": 2013553.0473645243,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 1,
+   "param": "inner.z0",
+   "from": 6.2,
+   "to": 7.2333333333333325,
+   "steps_moved": 1,
+   "profile": [
+    {
+     "value": 3.1,
+     "m2lnL": 2013511.5603260654,
+     "converged": true
+    },
+    {
+     "value": 4.133333333333333,
+     "m2lnL": 2013500.1540624152,
+     "converged": true
+    },
+    {
+     "value": 5.166666666666666,
+     "m2lnL": 2013512.64172316,
+     "converged": true
+    },
+    {
+     "value": 6.2,
+     "m2lnL": 2013487.6747351314,
+     "converged": true
+    },
+    {
+     "value": 7.2333333333333325,
+     "m2lnL": 2013479.2587235542,
+     "converged": true
+    },
+    {
+     "value": 8.266666666666666,
+     "m2lnL": 2013493.4006387258,
+     "converged": true
+    },
+    {
+     "value": 9.3,
+     "m2lnL": 2013505.2997074712,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "cocoon.a",
+   "from": 2.0,
+   "to": 2.6666666666666665,
+   "steps_moved": 2,
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2013944.244842152,
+     "converged": true
+    },
+    {
+     "value": 1.3333333333333333,
+     "m2lnL": 2013643.7992761799,
+     "converged": true
+    },
+    {
+     "value": 1.6666666666666665,
+     "m2lnL": 2013505.647372159,
+     "converged": true
+    },
+    {
+     "value": 2.0,
+     "m2lnL": 2013479.2587235542,
+     "converged": true
+    },
+    {
+     "value": 2.333333333333333,
+     "m2lnL": 2013484.6472403675,
+     "converged": true
+    },
+    {
+     "value": 2.6666666666666665,
+     "m2lnL": 2013476.5865433647,
+     "converged": true
+    },
+    {
+     "value": 3.0,
+     "m2lnL": 2013501.5010547559,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "cocoon.b",
+   "from": 1.5,
+   "to": 1.3333333333333333,
+   "steps_moved": 1,
+   "profile": [
+    {
+     "value": 0.5,
+     "m2lnL": 2014155.5536615588,
+     "converged": true
+    },
+    {
+     "value": 0.6666666666666666,
+     "m2lnL": 2013918.8111451233,
+     "converged": true
+    },
+    {
+     "value": 0.8333333333333333,
+     "m2lnL": 2013708.1642337658,
+     "converged": true
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2013529.1941005166,
+     "converged": true
+    },
+    {
+     "value": 1.1666666666666665,
+     "m2lnL": 2013417.6808295934,
+     "converged": true
+    },
+    {
+     "value": 1.3333333333333333,
+     "m2lnL": 2013416.9963012843,
+     "converged": true
+    },
+    {
+     "value": 1.5,
+     "m2lnL": 2013476.5865433647,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "cocoon.z0",
+   "from": 2.9166666666666665,
+   "to": 2.333333333333333,
+   "steps_moved": 1,
+   "profile": [
+    {
+     "value": 1.75,
+     "m2lnL": 2013545.8654125421,
+     "converged": true
+    },
+    {
+     "value": 2.333333333333333,
+     "m2lnL": 2013399.5469186597,
+     "converged": true
+    },
+    {
+     "value": 2.9166666666666665,
+     "m2lnL": 2013416.9963012843,
+     "converged": true
+    },
+    {
+     "value": 3.5,
+     "m2lnL": 2013602.5036042766,
+     "converged": true
+    },
+    {
+     "value": 4.083333333333333,
+     "m2lnL": 2014003.0677715184,
+     "converged": true
+    },
+    {
+     "value": 4.666666666666666,
+     "m2lnL": 2014489.0919555363,
+     "converged": true
+    },
+    {
+     "value": 5.25,
+     "m2lnL": 2014766.4751489055,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "cocoon.pitch",
+   "from": 25.0,
+   "to": 25.0,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": 5.0,
+     "m2lnL": 2014011.1891345028,
+     "converged": true
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013656.011539475,
+     "converged": true
+    },
+    {
+     "value": 25.0,
+     "m2lnL": 2013399.5469186597,
+     "converged": true
+    },
+    {
+     "value": 35.0,
+     "m2lnL": 2013509.2922401326,
+     "converged": true
+    },
+    {
+     "value": 45.0,
+     "m2lnL": 2013762.0096837322,
+     "converged": true
+    },
+    {
+     "value": 55.0,
+     "m2lnL": 2014098.0235284881,
+     "converged": true
+    },
+    {
+     "value": 65.0,
+     "m2lnL": 2014452.0762065323,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "cocoon.yaw",
+   "from": -29.0,
+   "to": -29.0,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": -59.0,
+     "m2lnL": 2013607.8466087526,
+     "converged": true
+    },
+    {
+     "value": -49.0,
+     "m2lnL": 2013533.3077597003,
+     "converged": true
+    },
+    {
+     "value": -39.0,
+     "m2lnL": 2013429.9923379885,
+     "converged": true
+    },
+    {
+     "value": -29.0,
+     "m2lnL": 2013399.5469186597,
+     "converged": true
+    },
+    {
+     "value": -19.0,
+     "m2lnL": 2013548.8358521871,
+     "converged": true
+    },
+    {
+     "value": -9.0,
+     "m2lnL": 2013870.879056145,
+     "converged": true
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2014188.159283035,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "cocoon.ratio",
+   "from": 5.0,
+   "to": 5.0,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2013472.5945238078,
+     "converged": true
+    },
+    {
+     "value": 5.0,
+     "m2lnL": 2013399.5469186597,
+     "converged": true
+    },
+    {
+     "value": 6.666666666666666,
+     "m2lnL": 2013420.4255208499,
+     "converged": true
+    },
+    {
+     "value": 8.333333333333332,
+     "m2lnL": 2013434.6778618298,
+     "converged": true
+    },
+    {
+     "value": 10.0,
+     "m2lnL": 2013444.8855406062,
+     "converged": true
+    },
+    {
+     "value": 11.666666666666664,
+     "m2lnL": 2013452.5170372212,
+     "converged": true
+    },
+    {
+     "value": 13.333333333333332,
+     "m2lnL": 2013458.424247604,
+     "converged": true
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013463.1262992143,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "inner.a",
+   "from": 3.75,
+   "to": 2.916666666666666,
+   "steps_moved": 2,
+   "profile": [
+    {
+     "value": 1.25,
+     "m2lnL": 2013430.8655238978,
+     "converged": true
+    },
+    {
+     "value": 1.6666666666666665,
+     "m2lnL": 2013420.3750840002,
+     "converged": true
+    },
+    {
+     "value": 2.083333333333333,
+     "m2lnL": 2013409.4990953354,
+     "converged": true
+    },
+    {
+     "value": 2.5,
+     "m2lnL": 2013392.7049063372,
+     "converged": true
+    },
+    {
+     "value": 2.916666666666666,
+     "m2lnL": 2013387.3573010503,
+     "converged": true
+    },
+    {
+     "value": 3.333333333333333,
+     "m2lnL": 2013389.928639405,
+     "converged": true
+    },
+    {
+     "value": 3.75,
+     "m2lnL": 2013399.5469186597,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "inner.b",
+   "from": 2.15,
+   "to": 2.15,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": 2.15,
+     "m2lnL": 2013387.3573010503,
+     "converged": true
+    },
+    {
+     "value": 2.8666666666666663,
+     "m2lnL": 2013422.142066521,
+     "converged": true
+    },
+    {
+     "value": 3.583333333333333,
+     "m2lnL": 2013444.744548091,
+     "converged": true
+    },
+    {
+     "value": 4.3,
+     "m2lnL": 2013458.9435233674,
+     "converged": true
+    },
+    {
+     "value": 5.016666666666666,
+     "m2lnL": 2013464.0463742197,
+     "converged": true
+    },
+    {
+     "value": 5.7333333333333325,
+     "m2lnL": 2013467.8194107588,
+     "converged": true
+    },
+    {
+     "value": 6.449999999999999,
+     "m2lnL": 2013469.6732823555,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 2,
+   "param": "inner.z0",
+   "from": 7.2333333333333325,
+   "to": 7.2333333333333325,
+   "steps_moved": 0,
+   "profile": [
+    {
+     "value": 3.1,
+     "m2lnL": 2013453.6723421223,
+     "converged": true
+    },
+    {
+     "value": 4.133333333333333,
+     "m2lnL": 2013454.1117700704,
+     "converged": true
+    },
+    {
+     "value": 5.166666666666666,
+     "m2lnL": 2013444.0647189203,
+     "converged": true
+    },
+    {
+     "value": 6.2,
+     "m2lnL": 2013429.6124777712,
+     "converged": true
+    },
+    {
+     "value": 7.2333333333333325,
+     "m2lnL": 2013387.3573010503,
+     "converged": true
+    },
+    {
+     "value": 8.266666666666666,
+     "m2lnL": 2013421.0507465045,
+     "converged": true
+    },
+    {
+     "value": 9.3,
+     "m2lnL": 2013446.7619993167,
+     "converged": true
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "cocoon.a",
+   "from": 2.6666666666666665,
+   "to": 3.333333333,
+   "steps_moved": 2,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.0,
+    1.333333333,
+    1.666666667,
+    2.0,
+    2.333333333,
+    2.666666667,
+    3.0,
+    3.333333333,
+    3.666666666
+   ],
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2014032.8326114067,
+     "converged": true,
+     "seconds": 19.31329894065857
+    },
+    {
+     "value": 1.333333333,
+     "m2lnL": 2013848.9689181908,
+     "converged": true,
+     "seconds": 17.530152320861816
+    },
+    {
+     "value": 1.666666667,
+     "m2lnL": 2013666.8024345194,
+     "converged": true,
+     "seconds": 16.062084674835205
+    },
+    {
+     "value": 2.0,
+     "m2lnL": 2013527.8092742795,
+     "converged": true,
+     "seconds": 16.849859952926636
+    },
+    {
+     "value": 2.333333333,
+     "m2lnL": 2013425.4075702368,
+     "converged": true,
+     "seconds": 16.68488574028015
+    },
+    {
+     "value": 2.666666667,
+     "m2lnL": 2013387.3573011113,
+     "converged": true,
+     "seconds": 15.595935821533203
+    },
+    {
+     "value": 3.0,
+     "m2lnL": 2013360.9450849555,
+     "converged": true,
+     "seconds": 15.978617906570435
+    },
+    {
+     "value": 3.333333333,
+     "m2lnL": 2013358.8264239375,
+     "converged": true,
+     "seconds": 15.294559240341187
+    },
+    {
+     "value": 3.666666666,
+     "m2lnL": 2013385.2673823873,
+     "converged": true,
+     "seconds": 16.889262914657593
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "cocoon.b",
+   "from": 1.3333333333333333,
+   "to": 1.333333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    0.5,
+    0.666666667,
+    0.833333333,
+    1.0,
+    1.166666667,
+    1.333333333,
+    1.5
+   ],
+   "profile": [
+    {
+     "value": 0.5,
+     "m2lnL": 2014143.8271659228,
+     "converged": true,
+     "seconds": 16.765639305114746
+    },
+    {
+     "value": 0.666666667,
+     "m2lnL": 2013901.001887057,
+     "converged": true,
+     "seconds": 17.344176292419434
+    },
+    {
+     "value": 0.833333333,
+     "m2lnL": 2013686.918893464,
+     "converged": true,
+     "seconds": 16.742507696151733
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2013507.5511595309,
+     "converged": true,
+     "seconds": 16.01535391807556
+    },
+    {
+     "value": 1.166666667,
+     "m2lnL": 2013377.9991485677,
+     "converged": true,
+     "seconds": 15.96657133102417
+    },
+    {
+     "value": 1.333333333,
+     "m2lnL": 2013358.826423674,
+     "converged": true,
+     "seconds": 15.526870489120483
+    },
+    {
+     "value": 1.5,
+     "m2lnL": 2013409.5347403889,
+     "converged": true,
+     "seconds": 14.771074056625366
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "cocoon.z0",
+   "from": 2.333333333333333,
+   "to": 2.333333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.75,
+    2.333333333,
+    2.916666667,
+    3.5,
+    4.083333333,
+    4.666666667,
+    5.25
+   ],
+   "profile": [
+    {
+     "value": 1.75,
+     "m2lnL": 2013390.4706397774,
+     "converged": true,
+     "seconds": 14.941490650177002
+    },
+    {
+     "value": 2.333333333,
+     "m2lnL": 2013358.8264234634,
+     "converged": true,
+     "seconds": 14.336708307266235
+    },
+    {
+     "value": 2.916666667,
+     "m2lnL": 2013476.7300002212,
+     "converged": true,
+     "seconds": 14.694681644439697
+    },
+    {
+     "value": 3.5,
+     "m2lnL": 2013733.1468149568,
+     "converged": true,
+     "seconds": 15.948412895202637
+    },
+    {
+     "value": 4.083333333,
+     "m2lnL": 2014045.8698499005,
+     "converged": true,
+     "seconds": 14.433264970779419
+    },
+    {
+     "value": 4.666666667,
+     "m2lnL": 2014309.5654085171,
+     "converged": true,
+     "seconds": 14.18505048751831
+    },
+    {
+     "value": 5.25,
+     "m2lnL": 2014341.5314659106,
+     "converged": true,
+     "seconds": 14.427613019943237
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "cocoon.pitch",
+   "from": 25.0,
+   "to": 25.0,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    5.0,
+    15.0,
+    25.0,
+    35.0,
+    45.0,
+    55.0,
+    65.0
+   ],
+   "profile": [
+    {
+     "value": 5.0,
+     "m2lnL": 2014042.204550759,
+     "converged": true,
+     "seconds": 15.694364547729492
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013618.7235661303,
+     "converged": true,
+     "seconds": 15.93261456489563
+    },
+    {
+     "value": 25.0,
+     "m2lnL": 2013358.8264234634,
+     "converged": true,
+     "seconds": 14.428536415100098
+    },
+    {
+     "value": 35.0,
+     "m2lnL": 2013563.8379367145,
+     "converged": true,
+     "seconds": 14.828863382339478
+    },
+    {
+     "value": 45.0,
+     "m2lnL": 2013874.108167771,
+     "converged": true,
+     "seconds": 15.767022848129272
+    },
+    {
+     "value": 55.0,
+     "m2lnL": 2014161.7466375001,
+     "converged": true,
+     "seconds": 15.337215423583984
+    },
+    {
+     "value": 65.0,
+     "m2lnL": 2014414.5434507572,
+     "converged": true,
+     "seconds": 15.905925750732422
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "cocoon.yaw",
+   "from": -29.0,
+   "to": -29.0,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    -59.0,
+    -49.0,
+    -39.0,
+    -29.0,
+    -19.0,
+    -9.0,
+    1.0
+   ],
+   "profile": [
+    {
+     "value": -59.0,
+     "m2lnL": 2013697.1511308113,
+     "converged": true,
+     "seconds": 16.8471622467041
+    },
+    {
+     "value": -49.0,
+     "m2lnL": 2013577.03491524,
+     "converged": true,
+     "seconds": 14.730780124664307
+    },
+    {
+     "value": -39.0,
+     "m2lnL": 2013426.019610596,
+     "converged": true,
+     "seconds": 15.740206480026245
+    },
+    {
+     "value": -29.0,
+     "m2lnL": 2013358.8264234634,
+     "converged": true,
+     "seconds": 14.719418048858643
+    },
+    {
+     "value": -19.0,
+     "m2lnL": 2013505.252519807,
+     "converged": true,
+     "seconds": 14.843820571899414
+    },
+    {
+     "value": -9.0,
+     "m2lnL": 2013849.7804691466,
+     "converged": true,
+     "seconds": 15.032625198364258
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2014215.3191837259,
+     "converged": true,
+     "seconds": 16.122206449508667
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "cocoon.ratio",
+   "from": 5.0,
+   "to": 1.666666666,
+   "steps_moved": 2,
+   "at_edge": false,
+   "at_limit": 1.0,
+   "grid": [
+    1.666666666,
+    3.333333333,
+    5.0,
+    6.666666667,
+    8.333333333,
+    10.0,
+    11.666666667,
+    13.333333333,
+    15.0
+   ],
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2013433.915979342,
+     "converged": true,
+     "seconds": 16.235620737075806
+    },
+    {
+     "value": 5.0,
+     "m2lnL": 2013358.8264234634,
+     "converged": true,
+     "seconds": 14.502472400665283
+    },
+    {
+     "value": 6.666666667,
+     "m2lnL": 2013381.230920569,
+     "converged": true,
+     "seconds": 15.370627880096436
+    },
+    {
+     "value": 8.333333333,
+     "m2lnL": 2013396.4895975804,
+     "converged": true,
+     "seconds": 16.323536157608032
+    },
+    {
+     "value": 10.0,
+     "m2lnL": 2013407.4031382597,
+     "converged": true,
+     "seconds": 16.647913932800293
+    },
+    {
+     "value": 11.666666667,
+     "m2lnL": 2013415.5549401825,
+     "converged": true,
+     "seconds": 16.484363079071045
+    },
+    {
+     "value": 13.333333333,
+     "m2lnL": 2013421.8607782128,
+     "converged": true,
+     "seconds": 16.175676345825195
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013426.8776659467,
+     "converged": true,
+     "seconds": 17.09260392189026
+    },
+    {
+     "value": 3.333333333,
+     "m2lnL": 2013325.544039056,
+     "converged": true,
+     "seconds": 14.900252342224121
+    },
+    {
+     "value": 1.666666666,
+     "m2lnL": 2013311.8420205826,
+     "converged": true,
+     "seconds": 15.36803150177002
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "inner.a",
+   "from": 2.916666666666666,
+   "to": 2.916666667,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.25,
+    1.666666667,
+    2.083333333,
+    2.5,
+    2.916666667,
+    3.333333333,
+    3.75
+   ],
+   "profile": [
+    {
+     "value": 1.25,
+     "m2lnL": 2013342.119742967,
+     "converged": true,
+     "seconds": 20.69036555290222
+    },
+    {
+     "value": 1.666666667,
+     "m2lnL": 2013336.6843564243,
+     "converged": true,
+     "seconds": 19.36661124229431
+    },
+    {
+     "value": 2.083333333,
+     "m2lnL": 2013330.0240512488,
+     "converged": true,
+     "seconds": 19.644086360931396
+    },
+    {
+     "value": 2.5,
+     "m2lnL": 2013316.331492154,
+     "converged": true,
+     "seconds": 19.155076026916504
+    },
+    {
+     "value": 2.916666667,
+     "m2lnL": 2013311.8420205824,
+     "converged": true,
+     "seconds": 19.677902698516846
+    },
+    {
+     "value": 3.333333333,
+     "m2lnL": 2013314.2341784104,
+     "converged": true,
+     "seconds": 20.454626083374023
+    },
+    {
+     "value": 3.75,
+     "m2lnL": 2013323.9671567732,
+     "converged": true,
+     "seconds": 19.201512575149536
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "inner.b",
+   "from": 2.15,
+   "to": 2.15,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.433333333,
+    2.15,
+    2.866666667,
+    3.583333333,
+    4.3,
+    5.016666667,
+    5.733333333,
+    6.45
+   ],
+   "profile": [
+    {
+     "value": 2.15,
+     "m2lnL": 2013311.8420205824,
+     "converged": true,
+     "seconds": 20.107485055923462
+    },
+    {
+     "value": 2.866666667,
+     "m2lnL": 2013345.1449371532,
+     "converged": true,
+     "seconds": 19.80036473274231
+    },
+    {
+     "value": 3.583333333,
+     "m2lnL": 2013365.5932599471,
+     "converged": true,
+     "seconds": 19.743257522583008
+    },
+    {
+     "value": 4.3,
+     "m2lnL": 2013378.38554403,
+     "converged": true,
+     "seconds": 19.470969676971436
+    },
+    {
+     "value": 5.016666667,
+     "m2lnL": 2013383.1098601145,
+     "converged": true,
+     "seconds": 18.70511531829834
+    },
+    {
+     "value": 5.733333333,
+     "m2lnL": 2013386.4440067841,
+     "converged": true,
+     "seconds": 19.761024951934814
+    },
+    {
+     "value": 6.45,
+     "m2lnL": 2013387.9849345302,
+     "converged": true,
+     "seconds": 18.442089080810547
+    },
+    {
+     "value": 1.433333333,
+     "m2lnL": 2013328.6843159825,
+     "converged": true,
+     "seconds": 20.674983024597168
+    }
+   ]
+  },
+  {
+   "pass": 3,
+   "param": "inner.z0",
+   "from": 7.2333333333333325,
+   "to": 7.233333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    3.1,
+    4.133333333,
+    5.166666667,
+    6.2,
+    7.233333333,
+    8.266666667,
+    9.3
+   ],
+   "profile": [
+    {
+     "value": 3.1,
+     "m2lnL": 2013386.9934364902,
+     "converged": true,
+     "seconds": 17.738109588623047
+    },
+    {
+     "value": 4.133333333,
+     "m2lnL": 2013390.2958900123,
+     "converged": true,
+     "seconds": 18.4750554561615
+    },
+    {
+     "value": 5.166666667,
+     "m2lnL": 2013380.4903253608,
+     "converged": true,
+     "seconds": 17.807857751846313
+    },
+    {
+     "value": 6.2,
+     "m2lnL": 2013362.7473023213,
+     "converged": true,
+     "seconds": 18.944069385528564
+    },
+    {
+     "value": 7.233333333,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 19.444915771484375
+    },
+    {
+     "value": 8.266666667,
+     "m2lnL": 2013322.5965803866,
+     "converged": true,
+     "seconds": 19.48676896095276
+    },
+    {
+     "value": 9.3,
+     "m2lnL": 2013337.2129563072,
+     "converged": true,
+     "seconds": 19.61802864074707
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "cocoon.a",
+   "from": 3.333333333,
+   "to": 3.333333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.0,
+    1.333333333,
+    1.666666667,
+    2.0,
+    2.333333333,
+    2.666666667,
+    3.0,
+    3.333333333,
+    3.666666666
+   ],
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2013994.9291145643,
+     "converged": true,
+     "seconds": 17.02541971206665
+    },
+    {
+     "value": 1.333333333,
+     "m2lnL": 2013808.2556191431,
+     "converged": true,
+     "seconds": 15.979371309280396
+    },
+    {
+     "value": 1.666666667,
+     "m2lnL": 2013629.3258112278,
+     "converged": true,
+     "seconds": 16.042994260787964
+    },
+    {
+     "value": 2.0,
+     "m2lnL": 2013492.4258916639,
+     "converged": true,
+     "seconds": 15.237313270568848
+    },
+    {
+     "value": 2.333333333,
+     "m2lnL": 2013389.4326717316,
+     "converged": true,
+     "seconds": 15.029471397399902
+    },
+    {
+     "value": 2.666666667,
+     "m2lnL": 2013347.8025749451,
+     "converged": true,
+     "seconds": 14.536744832992554
+    },
+    {
+     "value": 3.0,
+     "m2lnL": 2013317.3676206963,
+     "converged": true,
+     "seconds": 14.628063440322876
+    },
+    {
+     "value": 3.333333333,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 15.00836968421936
+    },
+    {
+     "value": 3.666666666,
+     "m2lnL": 2013335.3356040358,
+     "converged": true,
+     "seconds": 17.18153953552246
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "cocoon.b",
+   "from": 1.333333333,
+   "to": 1.333333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    0.5,
+    0.666666667,
+    0.833333333,
+    1.0,
+    1.166666667,
+    1.333333333,
+    1.5
+   ],
+   "profile": [
+    {
+     "value": 0.5,
+     "m2lnL": 2014149.0275604224,
+     "converged": true,
+     "seconds": 16.337021350860596
+    },
+    {
+     "value": 0.666666667,
+     "m2lnL": 2013888.3967241384,
+     "converged": true,
+     "seconds": 15.025681734085083
+    },
+    {
+     "value": 0.833333333,
+     "m2lnL": 2013664.6782518926,
+     "converged": true,
+     "seconds": 15.849870681762695
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2013482.8989661534,
+     "converged": true,
+     "seconds": 15.337356805801392
+    },
+    {
+     "value": 1.166666667,
+     "m2lnL": 2013348.459760302,
+     "converged": true,
+     "seconds": 15.194997549057007
+    },
+    {
+     "value": 1.333333333,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 14.925829887390137
+    },
+    {
+     "value": 1.5,
+     "m2lnL": 2013352.7783449918,
+     "converged": true,
+     "seconds": 14.027365684509277
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "cocoon.z0",
+   "from": 2.333333333,
+   "to": 2.333333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.75,
+    2.333333333,
+    2.916666667,
+    3.5,
+    4.083333333,
+    4.666666667,
+    5.25
+   ],
+   "profile": [
+    {
+     "value": 1.75,
+     "m2lnL": 2013353.9742347698,
+     "converged": true,
+     "seconds": 15.613990545272827
+    },
+    {
+     "value": 2.333333333,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 15.215958595275879
+    },
+    {
+     "value": 2.916666667,
+     "m2lnL": 2013424.5051154876,
+     "converged": true,
+     "seconds": 15.296109199523926
+    },
+    {
+     "value": 3.5,
+     "m2lnL": 2013687.0232869366,
+     "converged": true,
+     "seconds": 14.142673015594482
+    },
+    {
+     "value": 4.083333333,
+     "m2lnL": 2014017.0182064078,
+     "converged": true,
+     "seconds": 15.446665525436401
+    },
+    {
+     "value": 4.666666667,
+     "m2lnL": 2014296.997403781,
+     "converged": true,
+     "seconds": 14.248882532119751
+    },
+    {
+     "value": 5.25,
+     "m2lnL": 2014349.0296305702,
+     "converged": true,
+     "seconds": 14.168862342834473
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "cocoon.pitch",
+   "from": 25.0,
+   "to": 25.0,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    5.0,
+    15.0,
+    25.0,
+    35.0,
+    45.0,
+    55.0,
+    65.0
+   ],
+   "profile": [
+    {
+     "value": 5.0,
+     "m2lnL": 2014041.9201575504,
+     "converged": true,
+     "seconds": 16.29803705215454
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013600.86204865,
+     "converged": true,
+     "seconds": 14.237889528274536
+    },
+    {
+     "value": 25.0,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 14.959277391433716
+    },
+    {
+     "value": 35.0,
+     "m2lnL": 2013492.9670355178,
+     "converged": true,
+     "seconds": 14.85595989227295
+    },
+    {
+     "value": 45.0,
+     "m2lnL": 2013822.3077991856,
+     "converged": true,
+     "seconds": 15.690647602081299
+    },
+    {
+     "value": 55.0,
+     "m2lnL": 2014154.757182526,
+     "converged": true,
+     "seconds": 15.232975721359253
+    },
+    {
+     "value": 65.0,
+     "m2lnL": 2014405.6008195481,
+     "converged": true,
+     "seconds": 15.899417161941528
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "cocoon.yaw",
+   "from": -29.0,
+   "to": -29.0,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    -59.0,
+    -49.0,
+    -39.0,
+    -29.0,
+    -19.0,
+    -9.0,
+    1.0
+   ],
+   "profile": [
+    {
+     "value": -59.0,
+     "m2lnL": 2013633.7833948657,
+     "converged": true,
+     "seconds": 14.902110815048218
+    },
+    {
+     "value": -49.0,
+     "m2lnL": 2013509.5542334262,
+     "converged": true,
+     "seconds": 15.481812477111816
+    },
+    {
+     "value": -39.0,
+     "m2lnL": 2013371.7521745586,
+     "converged": true,
+     "seconds": 15.986095428466797
+    },
+    {
+     "value": -29.0,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 15.238635778427124
+    },
+    {
+     "value": -19.0,
+     "m2lnL": 2013476.3506024217,
+     "converged": true,
+     "seconds": 14.734103679656982
+    },
+    {
+     "value": -9.0,
+     "m2lnL": 2013830.7536890341,
+     "converged": true,
+     "seconds": 15.059245347976685
+    },
+    {
+     "value": 1.0,
+     "m2lnL": 2014203.6902016106,
+     "converged": true,
+     "seconds": 15.010409593582153
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "cocoon.ratio",
+   "from": 1.666666666,
+   "to": 1.666666666,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": 1.0,
+   "grid": [
+    1.666666666,
+    3.333333333,
+    5.0,
+    6.666666667,
+    8.333333333,
+    10.0,
+    11.666666667,
+    13.333333333,
+    15.0
+   ],
+   "profile": [
+    {
+     "value": 1.0,
+     "m2lnL": 2013433.915979264,
+     "converged": true,
+     "seconds": 14.865768671035767
+    },
+    {
+     "value": 1.666666666,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 14.949141025543213
+    },
+    {
+     "value": 3.333333333,
+     "m2lnL": 2013325.5440389886,
+     "converged": true,
+     "seconds": 14.420806169509888
+    },
+    {
+     "value": 5.0,
+     "m2lnL": 2013358.8264233987,
+     "converged": true,
+     "seconds": 14.352152585983276
+    },
+    {
+     "value": 6.666666667,
+     "m2lnL": 2013381.2309205062,
+     "converged": true,
+     "seconds": 15.767749071121216
+    },
+    {
+     "value": 8.333333333,
+     "m2lnL": 2013396.4895975196,
+     "converged": true,
+     "seconds": 15.697882175445557
+    },
+    {
+     "value": 10.0,
+     "m2lnL": 2013407.4031381982,
+     "converged": true,
+     "seconds": 14.955129623413086
+    },
+    {
+     "value": 11.666666667,
+     "m2lnL": 2013415.5549401215,
+     "converged": true,
+     "seconds": 15.50462031364441
+    },
+    {
+     "value": 13.333333333,
+     "m2lnL": 2013421.860778153,
+     "converged": true,
+     "seconds": 16.717153310775757
+    },
+    {
+     "value": 15.0,
+     "m2lnL": 2013426.8776658867,
+     "converged": true,
+     "seconds": 15.765432596206665
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "inner.a",
+   "from": 2.916666667,
+   "to": 2.916666667,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.25,
+    1.666666667,
+    2.083333333,
+    2.5,
+    2.916666667,
+    3.333333333,
+    3.75
+   ],
+   "profile": [
+    {
+     "value": 1.25,
+     "m2lnL": 2013342.1197429455,
+     "converged": true,
+     "seconds": 20.206161737442017
+    },
+    {
+     "value": 1.666666667,
+     "m2lnL": 2013336.6843564585,
+     "converged": true,
+     "seconds": 20.441612005233765
+    },
+    {
+     "value": 2.083333333,
+     "m2lnL": 2013330.0240513077,
+     "converged": true,
+     "seconds": 19.509324550628662
+    },
+    {
+     "value": 2.5,
+     "m2lnL": 2013316.3314922343,
+     "converged": true,
+     "seconds": 19.484899044036865
+    },
+    {
+     "value": 2.916666667,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 20.103687524795532
+    },
+    {
+     "value": 3.333333333,
+     "m2lnL": 2013314.234178527,
+     "converged": true,
+     "seconds": 19.70619034767151
+    },
+    {
+     "value": 3.75,
+     "m2lnL": 2013323.967156739,
+     "converged": true,
+     "seconds": 19.53934621810913
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "inner.b",
+   "from": 2.15,
+   "to": 2.15,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    1.433333333,
+    2.15,
+    2.866666667,
+    3.583333333,
+    4.3,
+    5.016666667,
+    5.733333333,
+    6.45
+   ],
+   "profile": [
+    {
+     "value": 1.433333333,
+     "m2lnL": 2013328.6843160482,
+     "converged": true,
+     "seconds": 19.74437427520752
+    },
+    {
+     "value": 2.15,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 19.65408205986023
+    },
+    {
+     "value": 2.866666667,
+     "m2lnL": 2013345.144937202,
+     "converged": true,
+     "seconds": 19.64976692199707
+    },
+    {
+     "value": 3.583333333,
+     "m2lnL": 2013365.5932599404,
+     "converged": true,
+     "seconds": 18.564374923706055
+    },
+    {
+     "value": 4.3,
+     "m2lnL": 2013378.3855440263,
+     "converged": true,
+     "seconds": 18.858867406845093
+    },
+    {
+     "value": 5.016666667,
+     "m2lnL": 2013383.1098601122,
+     "converged": true,
+     "seconds": 19.353325128555298
+    },
+    {
+     "value": 5.733333333,
+     "m2lnL": 2013386.4440068237,
+     "converged": true,
+     "seconds": 19.00005078315735
+    },
+    {
+     "value": 6.45,
+     "m2lnL": 2013387.9849345319,
+     "converged": true,
+     "seconds": 18.43481683731079
+    }
+   ]
+  },
+  {
+   "pass": 4,
+   "param": "inner.z0",
+   "from": 7.233333333,
+   "to": 7.233333333,
+   "steps_moved": 0,
+   "at_edge": false,
+   "at_limit": false,
+   "grid": [
+    3.1,
+    4.133333333,
+    5.166666667,
+    6.2,
+    7.233333333,
+    8.266666667,
+    9.3
+   ],
+   "profile": [
+    {
+     "value": 3.1,
+     "m2lnL": 2013386.9934364902,
+     "converged": true,
+     "seconds": 18.450310945510864
+    },
+    {
+     "value": 4.133333333,
+     "m2lnL": 2013390.2958900123,
+     "converged": true,
+     "seconds": 19.030346393585205
+    },
+    {
+     "value": 5.166666667,
+     "m2lnL": 2013380.4903253608,
+     "converged": true,
+     "seconds": 18.32080388069153
+    },
+    {
+     "value": 6.2,
+     "m2lnL": 2013362.7473023213,
+     "converged": true,
+     "seconds": 19.286625385284424
+    },
+    {
+     "value": 7.233333333,
+     "m2lnL": 2013311.8420205084,
+     "converged": true,
+     "seconds": 20.1142098903656
+    },
+    {
+     "value": 8.266666667,
+     "m2lnL": 2013322.5965803866,
+     "converged": true,
+     "seconds": 20.579163551330566
+    },
+    {
+     "value": 9.3,
+     "m2lnL": 2013337.2129563072,
+     "converged": true,
+     "seconds": 20.569774866104126
+    }
+   ]
+  }
+ ],
+ "position": [
+  4,
+  0
+ ],
+ "finished": true,
+ "m2lnL_published": 2013977.7461211362,
+ "published_converged": true,
+ "resumed_from": {
+  "converged": false,
+  "m2lnL_final": 2013387.3573010503,
+  "final_converged": true,
+  "delta_final_minus_published": -590.3888200859074,
+  "edges_m2lnL": {
+   "E": 2013387.3573010503,
+   "Su2010": 2013563.4411159467,
+   "hand": 2014165.9469053517
+  },
+  "edges_delta_vs_Su2010": {
+   "E": -176.08381489641033,
+   "Su2010": 0.0,
+   "hand": 602.5057894049678
+  }
+ },
+ "rule": "28 Oct 2026: edge extension, passes until no parameter moves > 1 step (max 6)",
+ "max_passes": 6,
+ "grids": {
+  "cocoon.a": [
+   3.333333333,
+   3.666666666
+  ],
+  "cocoon.ratio": [
+   1.666666666,
+   3.333333333
+  ],
+  "inner.b": [
+   1.433333333
+  ]
+ },
+ "passes_run": 4,
+ "converged": true,
+ "params_at_edge": [],
+ "params_at_limit": [
+  "cocoon.ratio"
+ ],
+ "m2lnL_final": 2013256.4659147316,
+ "final_converged": true,
+ "delta_final_minus_published": -721.2802064046264,
+ "edges_m2lnL": {
+  "E": 2013256.4659147316,
+  "Su2010": 2013442.311715378,
+  "hand": 2013988.6815969618
+ },
+ "edges_delta_vs_Su2010": {
+  "E": -185.84580064634793,
+  "Su2010": 0.0,
+  "hand": 546.3698815838434
+ },
+ "coarse": {
+  "geometry": {
+   "cocoons": {
+    "a": 3.333333333,
+    "b": 1.333333333,
+    "z0": 2.333333333,
+    "pitch": 25.0,
+    "yaw": -29.0,
+    "south_over_north": 1.666666666
+   },
+   "inner": {
+    "a": 2.916666667,
+    "b": 2.15,
+    "z0": 7.233333333,
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "south_over_north": 1.0
+   }
+  },
+  "m2lnL_final": 2013311.8420205084,
+  "delta_final_minus_published": -665.9041006278712,
+  "converged": true,
+  "passes_run": 4,
+  "params_at_edge": [],
+  "params_at_limit": [
+   "cocoon.ratio"
+  ],
+  "edges_m2lnL": {
+   "E": 2013311.8420205084,
+   "Su2010": 2013511.5964126377,
+   "hand": 2014101.393382397
+  },
+  "edges_delta_vs_Su2010": {
+   "E": -199.75439212936908,
+   "Su2010": 0.0,
+   "hand": 589.796969759278
+  }
+ },
+ "refine": {
+  "rule": "28 Oct 2026 (evening): fine grids (coarse step x 0.3333) centred on the coarse result, limit rule, passes until no move > 1 fine step (max 4)",
+  "scale": 0.3333333333333333,
+  "max_passes": 4,
+  "history": [
+   {
+    "pass": 1,
+    "param": "cocoon.a",
+    "from": 3.333333333,
+    "to": 3.222222222,
+    "step": 0.111111111,
+    "steps_moved": 1,
+    "at_limit": false,
+    "grid": [
+     3.0,
+     3.111111111,
+     3.222222222,
+     3.333333333,
+     3.444444444,
+     3.555555555,
+     3.666666666
+    ],
+    "profile": [
+     {
+      "value": 3.0,
+      "m2lnL": 2013317.3676206963,
+      "converged": true,
+      "seconds": 13.394551515579224
+     },
+     {
+      "value": 3.111111111,
+      "m2lnL": 2013309.9768274534,
+      "converged": true,
+      "seconds": 12.79336404800415
+     },
+     {
+      "value": 3.222222222,
+      "m2lnL": 2013308.720877266,
+      "converged": true,
+      "seconds": 12.45583200454712
+     },
+     {
+      "value": 3.333333333,
+      "m2lnL": 2013311.8420205084,
+      "converged": true,
+      "seconds": 13.202641487121582
+     },
+     {
+      "value": 3.444444444,
+      "m2lnL": 2013315.1684176475,
+      "converged": true,
+      "seconds": 13.394464254379272
+     },
+     {
+      "value": 3.555555555,
+      "m2lnL": 2013323.5584000149,
+      "converged": true,
+      "seconds": 12.938822269439697
+     },
+     {
+      "value": 3.666666666,
+      "m2lnL": 2013335.3356040358,
+      "converged": true,
+      "seconds": 14.695916652679443
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "cocoon.b",
+    "from": 1.333333333,
+    "to": 1.333333333,
+    "step": 0.055555556,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.166666665,
+     1.222222221,
+     1.277777777,
+     1.333333333,
+     1.388888889,
+     1.444444445,
+     1.500000001
+    ],
+    "profile": [
+     {
+      "value": 1.166666665,
+      "m2lnL": 2013349.04615962,
+      "converged": true,
+      "seconds": 13.647881507873535
+     },
+     {
+      "value": 1.222222221,
+      "m2lnL": 2013326.2279144826,
+      "converged": true,
+      "seconds": 12.601977586746216
+     },
+     {
+      "value": 1.277777777,
+      "m2lnL": 2013308.7524705627,
+      "converged": true,
+      "seconds": 12.465296268463135
+     },
+     {
+      "value": 1.333333333,
+      "m2lnL": 2013308.720877266,
+      "converged": true,
+      "seconds": 12.433310270309448
+     },
+     {
+      "value": 1.388888889,
+      "m2lnL": 2013318.378612755,
+      "converged": true,
+      "seconds": 13.026668310165405
+     },
+     {
+      "value": 1.444444445,
+      "m2lnL": 2013335.4811249375,
+      "converged": true,
+      "seconds": 12.498601198196411
+     },
+     {
+      "value": 1.500000001,
+      "m2lnL": 2013349.4576203842,
+      "converged": true,
+      "seconds": 12.194204092025757
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "cocoon.z0",
+    "from": 2.333333333,
+    "to": 2.333333333,
+    "step": 0.194444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.750000001,
+     1.944444445,
+     2.138888889,
+     2.333333333,
+     2.527777777,
+     2.722222221,
+     2.916666665
+    ],
+    "profile": [
+     {
+      "value": 1.750000001,
+      "m2lnL": 2013363.7035784805,
+      "converged": true,
+      "seconds": 13.953555583953857
+     },
+     {
+      "value": 1.944444445,
+      "m2lnL": 2013340.1231197014,
+      "converged": true,
+      "seconds": 12.762053489685059
+     },
+     {
+      "value": 2.138888889,
+      "m2lnL": 2013313.8527993292,
+      "converged": true,
+      "seconds": 13.368541955947876
+     },
+     {
+      "value": 2.333333333,
+      "m2lnL": 2013308.720877266,
+      "converged": true,
+      "seconds": 12.306294441223145
+     },
+     {
+      "value": 2.527777777,
+      "m2lnL": 2013325.4729610723,
+      "converged": true,
+      "seconds": 13.331950426101685
+     },
+     {
+      "value": 2.722222221,
+      "m2lnL": 2013357.778254096,
+      "converged": true,
+      "seconds": 13.139904975891113
+     },
+     {
+      "value": 2.916666665,
+      "m2lnL": 2013405.4104977713,
+      "converged": true,
+      "seconds": 13.888523578643799
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "cocoon.pitch",
+    "from": 25.0,
+    "to": 25.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     15.000000001,
+     18.333333334,
+     21.666666667,
+     25.0,
+     28.333333333,
+     31.666666666,
+     34.999999999
+    ],
+    "profile": [
+     {
+      "value": 15.000000001,
+      "m2lnL": 2013607.4709708604,
+      "converged": true,
+      "seconds": 12.864123821258545
+     },
+     {
+      "value": 18.333333334,
+      "m2lnL": 2013470.126883736,
+      "converged": true,
+      "seconds": 12.19026803970337
+     },
+     {
+      "value": 21.666666667,
+      "m2lnL": 2013358.2232101532,
+      "converged": true,
+      "seconds": 13.113513708114624
+     },
+     {
+      "value": 25.0,
+      "m2lnL": 2013308.720877266,
+      "converged": true,
+      "seconds": 12.318947553634644
+     },
+     {
+      "value": 28.333333333,
+      "m2lnL": 2013328.6178126433,
+      "converged": true,
+      "seconds": 13.159184217453003
+     },
+     {
+      "value": 31.666666666,
+      "m2lnL": 2013386.5660462526,
+      "converged": true,
+      "seconds": 13.155070781707764
+     },
+     {
+      "value": 34.999999999,
+      "m2lnL": 2013475.0162245592,
+      "converged": true,
+      "seconds": 13.336613893508911
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "cocoon.yaw",
+    "from": -29.0,
+    "to": -29.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     -38.999999999,
+     -35.666666666,
+     -32.333333333,
+     -29.0,
+     -25.666666667,
+     -22.333333334,
+     -19.000000001
+    ],
+    "profile": [
+     {
+      "value": -38.999999999,
+      "m2lnL": 2013361.520651109,
+      "converged": true,
+      "seconds": 13.447572708129883
+     },
+     {
+      "value": -35.666666666,
+      "m2lnL": 2013329.483639708,
+      "converged": true,
+      "seconds": 14.51245379447937
+     },
+     {
+      "value": -32.333333333,
+      "m2lnL": 2013309.1281869635,
+      "converged": true,
+      "seconds": 13.233563661575317
+     },
+     {
+      "value": -29.0,
+      "m2lnL": 2013308.720877266,
+      "converged": true,
+      "seconds": 12.513280868530273
+     },
+     {
+      "value": -25.666666667,
+      "m2lnL": 2013341.9629655352,
+      "converged": true,
+      "seconds": 13.323126316070557
+     },
+     {
+      "value": -22.333333334,
+      "m2lnL": 2013396.0093885488,
+      "converged": true,
+      "seconds": 13.669789552688599
+     },
+     {
+      "value": -19.000000001,
+      "m2lnL": 2013476.7236808466,
+      "converged": true,
+      "seconds": 12.387912511825562
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "cocoon.ratio",
+    "from": 1.666666666,
+    "to": 2.222222222,
+    "step": 0.555555556,
+    "steps_moved": 1,
+    "at_limit": false,
+    "grid": [
+     1.0,
+     1.11111111,
+     1.666666666,
+     2.222222222,
+     2.777777778,
+     3.333333334
+    ],
+    "profile": [
+     {
+      "value": 1.0,
+      "m2lnL": 2013431.963619792,
+      "converged": true,
+      "seconds": 13.146261215209961
+     },
+     {
+      "value": 1.11111111,
+      "m2lnL": 2013391.6875352208,
+      "converged": true,
+      "seconds": 12.674196243286133
+     },
+     {
+      "value": 1.666666666,
+      "m2lnL": 2013308.720877266,
+      "converged": true,
+      "seconds": 12.457821369171143
+     },
+     {
+      "value": 2.222222222,
+      "m2lnL": 2013299.9338389996,
+      "converged": true,
+      "seconds": 14.047829389572144
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013308.7215240928,
+      "converged": true,
+      "seconds": 12.898388862609863
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013321.1040710262,
+      "converged": true,
+      "seconds": 13.508017539978027
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "inner.a",
+    "from": 2.916666667,
+    "to": 3.055555556,
+    "step": 0.138888889,
+    "steps_moved": 1,
+    "at_limit": false,
+    "grid": [
+     2.5,
+     2.638888889,
+     2.777777778,
+     2.916666667,
+     3.055555556,
+     3.194444445,
+     3.333333334
+    ],
+    "profile": [
+     {
+      "value": 2.5,
+      "m2lnL": 2013303.6631611867,
+      "converged": true,
+      "seconds": 17.542367458343506
+     },
+     {
+      "value": 2.638888889,
+      "m2lnL": 2013301.4690018028,
+      "converged": true,
+      "seconds": 16.85537338256836
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013300.9635158847,
+      "converged": true,
+      "seconds": 16.544861316680908
+     },
+     {
+      "value": 2.916666667,
+      "m2lnL": 2013299.9338389996,
+      "converged": true,
+      "seconds": 17.642252206802368
+     },
+     {
+      "value": 3.055555556,
+      "m2lnL": 2013298.969581359,
+      "converged": true,
+      "seconds": 16.637837171554565
+     },
+     {
+      "value": 3.194444445,
+      "m2lnL": 2013300.0758767922,
+      "converged": true,
+      "seconds": 16.449959993362427
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013302.828640344,
+      "converged": true,
+      "seconds": 16.539085149765015
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "inner.b",
+    "from": 2.15,
+    "to": 2.15,
+    "step": 0.238888889,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.433333333,
+     1.672222222,
+     1.911111111,
+     2.15,
+     2.388888889,
+     2.627777778,
+     2.866666667
+    ],
+    "profile": [
+     {
+      "value": 1.433333333,
+      "m2lnL": 2013312.3437491683,
+      "converged": true,
+      "seconds": 15.821852207183838
+     },
+     {
+      "value": 1.672222222,
+      "m2lnL": 2013299.9401436907,
+      "converged": true,
+      "seconds": 15.362653017044067
+     },
+     {
+      "value": 1.911111111,
+      "m2lnL": 2013299.6109456785,
+      "converged": true,
+      "seconds": 15.650139093399048
+     },
+     {
+      "value": 2.15,
+      "m2lnL": 2013298.969581359,
+      "converged": true,
+      "seconds": 15.338889598846436
+     },
+     {
+      "value": 2.388888889,
+      "m2lnL": 2013309.5689301996,
+      "converged": true,
+      "seconds": 15.04997992515564
+     },
+     {
+      "value": 2.627777778,
+      "m2lnL": 2013324.3126430693,
+      "converged": true,
+      "seconds": 14.530265808105469
+     },
+     {
+      "value": 2.866666667,
+      "m2lnL": 2013334.5746703178,
+      "converged": true,
+      "seconds": 15.33037805557251
+     }
+    ]
+   },
+   {
+    "pass": 1,
+    "param": "inner.z0",
+    "from": 7.233333333,
+    "to": 7.233333333,
+    "step": 0.344444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     6.200000001,
+     6.544444445,
+     6.888888889,
+     7.233333333,
+     7.577777777,
+     7.922222221,
+     8.266666665
+    ],
+    "profile": [
+     {
+      "value": 6.200000001,
+      "m2lnL": 2013346.9250598764,
+      "converged": true,
+      "seconds": 14.291500806808472
+     },
+     {
+      "value": 6.544444445,
+      "m2lnL": 2013331.859673571,
+      "converged": true,
+      "seconds": 15.14333701133728
+     },
+     {
+      "value": 6.888888889,
+      "m2lnL": 2013313.746906901,
+      "converged": true,
+      "seconds": 15.106506109237671
+     },
+     {
+      "value": 7.233333333,
+      "m2lnL": 2013298.969581359,
+      "converged": true,
+      "seconds": 15.18059778213501
+     },
+     {
+      "value": 7.577777777,
+      "m2lnL": 2013300.4308740569,
+      "converged": true,
+      "seconds": 15.381965398788452
+     },
+     {
+      "value": 7.922222221,
+      "m2lnL": 2013313.0180534665,
+      "converged": true,
+      "seconds": 16.03622531890869
+     },
+     {
+      "value": 8.266666665,
+      "m2lnL": 2013314.9969217535,
+      "converged": true,
+      "seconds": 16.531171560287476
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "cocoon.a",
+    "from": 3.222222222,
+    "to": 3.222222222,
+    "step": 0.111111111,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     2.888888889,
+     3.0,
+     3.111111111,
+     3.222222222,
+     3.333333333,
+     3.444444444,
+     3.555555555
+    ],
+    "profile": [
+     {
+      "value": 2.888888889,
+      "m2lnL": 2013319.9043307472,
+      "converged": true,
+      "seconds": 12.279055118560791
+     },
+     {
+      "value": 3.0,
+      "m2lnL": 2013307.1606025002,
+      "converged": true,
+      "seconds": 11.685948848724365
+     },
+     {
+      "value": 3.111111111,
+      "m2lnL": 2013299.820724836,
+      "converged": true,
+      "seconds": 12.397030115127563
+     },
+     {
+      "value": 3.222222222,
+      "m2lnL": 2013298.969581359,
+      "converged": true,
+      "seconds": 11.937128782272339
+     },
+     {
+      "value": 3.333333333,
+      "m2lnL": 2013302.7921506015,
+      "converged": true,
+      "seconds": 11.594534397125244
+     },
+     {
+      "value": 3.444444444,
+      "m2lnL": 2013306.593215263,
+      "converged": true,
+      "seconds": 11.427896499633789
+     },
+     {
+      "value": 3.555555555,
+      "m2lnL": 2013315.4591663382,
+      "converged": true,
+      "seconds": 12.534335613250732
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "cocoon.b",
+    "from": 1.333333333,
+    "to": 1.277777777,
+    "step": 0.055555556,
+    "steps_moved": 1,
+    "at_limit": false,
+    "grid": [
+     1.166666665,
+     1.222222221,
+     1.277777777,
+     1.333333333,
+     1.388888889,
+     1.444444445,
+     1.500000001
+    ],
+    "profile": [
+     {
+      "value": 1.166666665,
+      "m2lnL": 2013334.243444803,
+      "converged": true,
+      "seconds": 12.025885581970215
+     },
+     {
+      "value": 1.222222221,
+      "m2lnL": 2013312.5773546041,
+      "converged": true,
+      "seconds": 11.468421220779419
+     },
+     {
+      "value": 1.277777777,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 12.113688230514526
+     },
+     {
+      "value": 1.333333333,
+      "m2lnL": 2013298.969581359,
+      "converged": true,
+      "seconds": 12.377465009689331
+     },
+     {
+      "value": 1.388888889,
+      "m2lnL": 2013310.9374648966,
+      "converged": true,
+      "seconds": 12.094210386276245
+     },
+     {
+      "value": 1.444444445,
+      "m2lnL": 2013329.3752094188,
+      "converged": true,
+      "seconds": 11.681919574737549
+     },
+     {
+      "value": 1.500000001,
+      "m2lnL": 2013344.3584161585,
+      "converged": true,
+      "seconds": 13.31590986251831
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "cocoon.z0",
+    "from": 2.333333333,
+    "to": 2.333333333,
+    "step": 0.194444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.750000001,
+     1.944444445,
+     2.138888889,
+     2.333333333,
+     2.527777777,
+     2.722222221,
+     2.916666665
+    ],
+    "profile": [
+     {
+      "value": 1.750000001,
+      "m2lnL": 2013365.5468381266,
+      "converged": true,
+      "seconds": 12.604736089706421
+     },
+     {
+      "value": 1.944444445,
+      "m2lnL": 2013338.3047591853,
+      "converged": true,
+      "seconds": 12.110174655914307
+     },
+     {
+      "value": 2.138888889,
+      "m2lnL": 2013308.8361267843,
+      "converged": true,
+      "seconds": 12.202209711074829
+     },
+     {
+      "value": 2.333333333,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 12.18408465385437
+     },
+     {
+      "value": 2.527777777,
+      "m2lnL": 2013311.1050575874,
+      "converged": true,
+      "seconds": 13.137235164642334
+     },
+     {
+      "value": 2.722222221,
+      "m2lnL": 2013341.3212073292,
+      "converged": true,
+      "seconds": 12.633106470108032
+     },
+     {
+      "value": 2.916666665,
+      "m2lnL": 2013387.9957646667,
+      "converged": true,
+      "seconds": 12.805833101272583
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "cocoon.pitch",
+    "from": 25.0,
+    "to": 25.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     15.000000001,
+     18.333333334,
+     21.666666667,
+     25.0,
+     28.333333333,
+     31.666666666,
+     34.999999999
+    ],
+    "profile": [
+     {
+      "value": 15.000000001,
+      "m2lnL": 2013621.7154800836,
+      "converged": true,
+      "seconds": 11.575615644454956
+     },
+     {
+      "value": 18.333333334,
+      "m2lnL": 2013471.003241005,
+      "converged": true,
+      "seconds": 11.974553108215332
+     },
+     {
+      "value": 21.666666667,
+      "m2lnL": 2013354.9575090795,
+      "converged": true,
+      "seconds": 13.563957691192627
+     },
+     {
+      "value": 25.0,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 12.191014528274536
+     },
+     {
+      "value": 28.333333333,
+      "m2lnL": 2013319.1665195576,
+      "converged": true,
+      "seconds": 12.968451023101807
+     },
+     {
+      "value": 31.666666666,
+      "m2lnL": 2013386.416060048,
+      "converged": true,
+      "seconds": 12.148392915725708
+     },
+     {
+      "value": 34.999999999,
+      "m2lnL": 2013495.742625086,
+      "converged": true,
+      "seconds": 13.556575536727905
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "cocoon.yaw",
+    "from": -29.0,
+    "to": -29.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     -38.999999999,
+     -35.666666666,
+     -32.333333333,
+     -29.0,
+     -25.666666667,
+     -22.333333334,
+     -19.000000001
+    ],
+    "profile": [
+     {
+      "value": -38.999999999,
+      "m2lnL": 2013358.1679429563,
+      "converged": true,
+      "seconds": 12.239701986312866
+     },
+     {
+      "value": -35.666666666,
+      "m2lnL": 2013322.0247695106,
+      "converged": true,
+      "seconds": 13.082188606262207
+     },
+     {
+      "value": -32.333333333,
+      "m2lnL": 2013301.7261647375,
+      "converged": true,
+      "seconds": 12.877267122268677
+     },
+     {
+      "value": -29.0,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 12.217076063156128
+     },
+     {
+      "value": -25.666666667,
+      "m2lnL": 2013332.560394937,
+      "converged": true,
+      "seconds": 12.155111312866211
+     },
+     {
+      "value": -22.333333334,
+      "m2lnL": 2013396.6292043307,
+      "converged": true,
+      "seconds": 12.52993893623352
+     },
+     {
+      "value": -19.000000001,
+      "m2lnL": 2013476.4942616588,
+      "converged": true,
+      "seconds": 11.934648990631104
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "cocoon.ratio",
+    "from": 2.222222222,
+    "to": 2.222222222,
+    "step": 0.555555556,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.0,
+     1.11111111,
+     1.666666666,
+     2.222222222,
+     2.777777778,
+     3.333333334,
+     3.88888889
+    ],
+    "profile": [
+     {
+      "value": 1.0,
+      "m2lnL": 2013432.8707542617,
+      "converged": true,
+      "seconds": 12.096469402313232
+     },
+     {
+      "value": 1.11111111,
+      "m2lnL": 2013392.2446761152,
+      "converged": true,
+      "seconds": 11.773181200027466
+     },
+     {
+      "value": 1.666666666,
+      "m2lnL": 2013307.3855668418,
+      "converged": true,
+      "seconds": 12.689849138259888
+     },
+     {
+      "value": 2.222222222,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 12.448845386505127
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013304.9626841268,
+      "converged": true,
+      "seconds": 12.70137095451355
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013316.663305801,
+      "converged": true,
+      "seconds": 11.912155389785767
+     },
+     {
+      "value": 3.88888889,
+      "m2lnL": 2013328.3536104066,
+      "converged": true,
+      "seconds": 14.585105657577515
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "inner.a",
+    "from": 3.055555556,
+    "to": 3.055555556,
+    "step": 0.138888889,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     2.638888889,
+     2.777777778,
+     2.916666667,
+     3.055555556,
+     3.194444445,
+     3.333333334,
+     3.472222223
+    ],
+    "profile": [
+     {
+      "value": 2.638888889,
+      "m2lnL": 2013299.8627069353,
+      "converged": true,
+      "seconds": 18.76051950454712
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013299.282449116,
+      "converged": true,
+      "seconds": 18.886892318725586
+     },
+     {
+      "value": 2.916666667,
+      "m2lnL": 2013298.1929582048,
+      "converged": true,
+      "seconds": 18.344677448272705
+     },
+     {
+      "value": 3.055555556,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 18.20830750465393
+     },
+     {
+      "value": 3.194444445,
+      "m2lnL": 2013298.1366640173,
+      "converged": true,
+      "seconds": 18.073673486709595
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013300.7422975036,
+      "converged": true,
+      "seconds": 16.803945541381836
+     },
+     {
+      "value": 3.472222223,
+      "m2lnL": 2013304.7947185654,
+      "converged": true,
+      "seconds": 15.338627338409424
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "inner.b",
+    "from": 2.15,
+    "to": 1.672222222,
+    "step": 0.238888889,
+    "steps_moved": 2,
+    "at_limit": false,
+    "grid": [
+     1.433333333,
+     1.672222222,
+     1.911111111,
+     2.15,
+     2.388888889,
+     2.627777778,
+     2.866666667
+    ],
+    "profile": [
+     {
+      "value": 1.433333333,
+      "m2lnL": 2013308.7247684952,
+      "converged": true,
+      "seconds": 15.975254774093628
+     },
+     {
+      "value": 1.672222222,
+      "m2lnL": 2013296.9657470412,
+      "converged": true,
+      "seconds": 16.901365041732788
+     },
+     {
+      "value": 1.911111111,
+      "m2lnL": 2013297.234474737,
+      "converged": true,
+      "seconds": 16.15004849433899
+     },
+     {
+      "value": 2.15,
+      "m2lnL": 2013297.1580340634,
+      "converged": true,
+      "seconds": 15.619927406311035
+     },
+     {
+      "value": 2.388888889,
+      "m2lnL": 2013308.0541181117,
+      "converged": true,
+      "seconds": 14.707741737365723
+     },
+     {
+      "value": 2.627777778,
+      "m2lnL": 2013322.8374837786,
+      "converged": true,
+      "seconds": 15.664019584655762
+     },
+     {
+      "value": 2.866666667,
+      "m2lnL": 2013333.0769541734,
+      "converged": true,
+      "seconds": 14.488951206207275
+     }
+    ]
+   },
+   {
+    "pass": 2,
+    "param": "inner.z0",
+    "from": 7.233333333,
+    "to": 8.266666665,
+    "step": 0.344444444,
+    "steps_moved": 3,
+    "at_limit": false,
+    "grid": [
+     6.200000001,
+     6.544444445,
+     6.888888889,
+     7.233333333,
+     7.577777777,
+     7.922222221,
+     8.266666665,
+     8.611111109
+    ],
+    "profile": [
+     {
+      "value": 6.200000001,
+      "m2lnL": 2013353.1490039625,
+      "converged": true,
+      "seconds": 15.495155572891235
+     },
+     {
+      "value": 6.544444445,
+      "m2lnL": 2013338.1334361476,
+      "converged": true,
+      "seconds": 15.548746109008789
+     },
+     {
+      "value": 6.888888889,
+      "m2lnL": 2013316.132783142,
+      "converged": true,
+      "seconds": 16.417389392852783
+     },
+     {
+      "value": 7.233333333,
+      "m2lnL": 2013296.9657470412,
+      "converged": true,
+      "seconds": 16.65890884399414
+     },
+     {
+      "value": 7.577777777,
+      "m2lnL": 2013285.2669503794,
+      "converged": true,
+      "seconds": 15.727136850357056
+     },
+     {
+      "value": 7.922222221,
+      "m2lnL": 2013279.7749139853,
+      "converged": true,
+      "seconds": 16.484806060791016
+     },
+     {
+      "value": 8.266666665,
+      "m2lnL": 2013278.531701269,
+      "converged": true,
+      "seconds": 15.888231039047241
+     },
+     {
+      "value": 8.611111109,
+      "m2lnL": 2013287.5908681245,
+      "converged": true,
+      "seconds": 16.482768774032593
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "cocoon.a",
+    "from": 3.222222222,
+    "to": 3.444444444,
+    "step": 0.111111111,
+    "steps_moved": 2,
+    "at_limit": false,
+    "grid": [
+     2.888888889,
+     3.0,
+     3.111111111,
+     3.222222222,
+     3.333333333,
+     3.444444444,
+     3.555555555
+    ],
+    "profile": [
+     {
+      "value": 2.888888889,
+      "m2lnL": 2013325.3841064533,
+      "converged": true,
+      "seconds": 12.67278242111206
+     },
+     {
+      "value": 3.0,
+      "m2lnL": 2013304.6718825956,
+      "converged": true,
+      "seconds": 13.4003746509552
+     },
+     {
+      "value": 3.111111111,
+      "m2lnL": 2013290.4000724012,
+      "converged": true,
+      "seconds": 12.497498273849487
+     },
+     {
+      "value": 3.222222222,
+      "m2lnL": 2013278.531701269,
+      "converged": true,
+      "seconds": 13.065610885620117
+     },
+     {
+      "value": 3.333333333,
+      "m2lnL": 2013275.6585185933,
+      "converged": true,
+      "seconds": 12.653127908706665
+     },
+     {
+      "value": 3.444444444,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 13.379995822906494
+     },
+     {
+      "value": 3.555555555,
+      "m2lnL": 2013278.6253853436,
+      "converged": true,
+      "seconds": 11.981789112091064
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "cocoon.b",
+    "from": 1.277777777,
+    "to": 1.277777777,
+    "step": 0.055555556,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.111111109,
+     1.166666665,
+     1.222222221,
+     1.277777777,
+     1.333333333,
+     1.388888889,
+     1.444444445
+    ],
+    "profile": [
+     {
+      "value": 1.111111109,
+      "m2lnL": 2013344.8054020153,
+      "converged": true,
+      "seconds": 13.774659395217896
+     },
+     {
+      "value": 1.166666665,
+      "m2lnL": 2013308.7174413027,
+      "converged": true,
+      "seconds": 12.714004516601562
+     },
+     {
+      "value": 1.222222221,
+      "m2lnL": 2013287.3121561836,
+      "converged": true,
+      "seconds": 12.593233108520508
+     },
+     {
+      "value": 1.277777777,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 13.45694637298584
+     },
+     {
+      "value": 1.333333333,
+      "m2lnL": 2013278.1528652958,
+      "converged": true,
+      "seconds": 12.66557788848877
+     },
+     {
+      "value": 1.388888889,
+      "m2lnL": 2013291.3669890817,
+      "converged": true,
+      "seconds": 12.900964736938477
+     },
+     {
+      "value": 1.444444445,
+      "m2lnL": 2013310.1209019185,
+      "converged": true,
+      "seconds": 12.995468139648438
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "cocoon.z0",
+    "from": 2.333333333,
+    "to": 2.333333333,
+    "step": 0.194444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.750000001,
+     1.944444445,
+     2.138888889,
+     2.333333333,
+     2.527777777,
+     2.722222221,
+     2.916666665
+    ],
+    "profile": [
+     {
+      "value": 1.750000001,
+      "m2lnL": 2013349.031366652,
+      "converged": true,
+      "seconds": 12.366369485855103
+     },
+     {
+      "value": 1.944444445,
+      "m2lnL": 2013303.1660733523,
+      "converged": true,
+      "seconds": 13.178852796554565
+     },
+     {
+      "value": 2.138888889,
+      "m2lnL": 2013278.6564073416,
+      "converged": true,
+      "seconds": 14.087980031967163
+     },
+     {
+      "value": 2.333333333,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 13.726079940795898
+     },
+     {
+      "value": 2.527777777,
+      "m2lnL": 2013293.3629268566,
+      "converged": true,
+      "seconds": 12.537134170532227
+     },
+     {
+      "value": 2.722222221,
+      "m2lnL": 2013330.2416588953,
+      "converged": true,
+      "seconds": 12.726080179214478
+     },
+     {
+      "value": 2.916666665,
+      "m2lnL": 2013383.8979604046,
+      "converged": true,
+      "seconds": 12.69306492805481
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "cocoon.pitch",
+    "from": 25.0,
+    "to": 25.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     15.000000001,
+     18.333333334,
+     21.666666667,
+     25.0,
+     28.333333333,
+     31.666666666,
+     34.999999999
+    ],
+    "profile": [
+     {
+      "value": 15.000000001,
+      "m2lnL": 2013579.4127610754,
+      "converged": true,
+      "seconds": 12.955074787139893
+     },
+     {
+      "value": 18.333333334,
+      "m2lnL": 2013430.7731200985,
+      "converged": true,
+      "seconds": 12.859510660171509
+     },
+     {
+      "value": 21.666666667,
+      "m2lnL": 2013322.8909358643,
+      "converged": true,
+      "seconds": 13.056374549865723
+     },
+     {
+      "value": 25.0,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 13.631662845611572
+     },
+     {
+      "value": 28.333333333,
+      "m2lnL": 2013316.0429942664,
+      "converged": true,
+      "seconds": 13.87788987159729
+     },
+     {
+      "value": 31.666666666,
+      "m2lnL": 2013397.4567821857,
+      "converged": true,
+      "seconds": 14.7362539768219
+     },
+     {
+      "value": 34.999999999,
+      "m2lnL": 2013532.600074808,
+      "converged": true,
+      "seconds": 15.202403783798218
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "cocoon.yaw",
+    "from": -29.0,
+    "to": -29.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     -38.999999999,
+     -35.666666666,
+     -32.333333333,
+     -29.0,
+     -25.666666667,
+     -22.333333334,
+     -19.000000001
+    ],
+    "profile": [
+     {
+      "value": -38.999999999,
+      "m2lnL": 2013377.866569684,
+      "converged": true,
+      "seconds": 13.855161905288696
+     },
+     {
+      "value": -35.666666666,
+      "m2lnL": 2013323.0839037132,
+      "converged": true,
+      "seconds": 15.25687289237976
+     },
+     {
+      "value": -32.333333333,
+      "m2lnL": 2013287.097613527,
+      "converged": true,
+      "seconds": 14.609810590744019
+     },
+     {
+      "value": -29.0,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 15.105446815490723
+     },
+     {
+      "value": -25.666666667,
+      "m2lnL": 2013304.0938343937,
+      "converged": true,
+      "seconds": 14.715969800949097
+     },
+     {
+      "value": -22.333333334,
+      "m2lnL": 2013361.6430252185,
+      "converged": true,
+      "seconds": 12.835566282272339
+     },
+     {
+      "value": -19.000000001,
+      "m2lnL": 2013453.1992339808,
+      "converged": true,
+      "seconds": 12.561276912689209
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "cocoon.ratio",
+    "from": 2.222222222,
+    "to": 2.222222222,
+    "step": 0.555555556,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.0,
+     1.11111111,
+     1.666666666,
+     2.222222222,
+     2.777777778,
+     3.333333334,
+     3.88888889
+    ],
+    "profile": [
+     {
+      "value": 1.0,
+      "m2lnL": 2013422.4537687122,
+      "converged": true,
+      "seconds": 12.384019374847412
+     },
+     {
+      "value": 1.11111111,
+      "m2lnL": 2013379.643038506,
+      "converged": true,
+      "seconds": 12.327596187591553
+     },
+     {
+      "value": 1.666666666,
+      "m2lnL": 2013288.0918649794,
+      "converged": true,
+      "seconds": 12.879963159561157
+     },
+     {
+      "value": 2.222222222,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 13.597284078598022
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013281.4095488393,
+      "converged": true,
+      "seconds": 12.842588663101196
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013292.4129529644,
+      "converged": true,
+      "seconds": 12.998810291290283
+     },
+     {
+      "value": 3.88888889,
+      "m2lnL": 2013303.7277306477,
+      "converged": true,
+      "seconds": 12.535957098007202
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "inner.a",
+    "from": 3.055555556,
+    "to": 2.361111111,
+    "step": 0.138888889,
+    "steps_moved": 5,
+    "at_limit": false,
+    "grid": [
+     2.222222222,
+     2.361111111,
+     2.5,
+     2.638888889,
+     2.777777778,
+     2.916666667,
+     3.055555556,
+     3.194444445,
+     3.333333334,
+     3.472222223
+    ],
+    "profile": [
+     {
+      "value": 2.638888889,
+      "m2lnL": 2013258.6437041292,
+      "converged": true,
+      "seconds": 15.717254161834717
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013261.4132660753,
+      "converged": true,
+      "seconds": 15.997681140899658
+     },
+     {
+      "value": 2.916666667,
+      "m2lnL": 2013268.1510743045,
+      "converged": true,
+      "seconds": 17.076164960861206
+     },
+     {
+      "value": 3.055555556,
+      "m2lnL": 2013274.9709677345,
+      "converged": true,
+      "seconds": 16.876293897628784
+     },
+     {
+      "value": 3.194444445,
+      "m2lnL": 2013282.5775471195,
+      "converged": true,
+      "seconds": 17.269297122955322
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013288.3494885361,
+      "converged": true,
+      "seconds": 15.967949628829956
+     },
+     {
+      "value": 3.472222223,
+      "m2lnL": 2013293.994071854,
+      "converged": true,
+      "seconds": 15.911804676055908
+     },
+     {
+      "value": 2.5,
+      "m2lnL": 2013257.3556674703,
+      "converged": true,
+      "seconds": 16.306907176971436
+     },
+     {
+      "value": 2.361111111,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 17.447799682617188
+     },
+     {
+      "value": 2.222222222,
+      "m2lnL": 2013258.9621927885,
+      "converged": true,
+      "seconds": 15.886524677276611
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "inner.b",
+    "from": 1.672222222,
+    "to": 1.672222222,
+    "step": 0.238888889,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     0.955555555,
+     1.194444444,
+     1.433333333,
+     1.672222222,
+     1.911111111,
+     2.15,
+     2.388888889
+    ],
+    "profile": [
+     {
+      "value": 0.955555555,
+      "m2lnL": 2013298.3764563105,
+      "converged": true,
+      "seconds": 16.41137433052063
+     },
+     {
+      "value": 1.194444444,
+      "m2lnL": 2013280.062753464,
+      "converged": true,
+      "seconds": 16.711297035217285
+     },
+     {
+      "value": 1.433333333,
+      "m2lnL": 2013266.862294916,
+      "converged": true,
+      "seconds": 16.59009599685669
+     },
+     {
+      "value": 1.672222222,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 17.803157806396484
+     },
+     {
+      "value": 1.911111111,
+      "m2lnL": 2013269.894497788,
+      "converged": true,
+      "seconds": 16.78259515762329
+     },
+     {
+      "value": 2.15,
+      "m2lnL": 2013292.387357321,
+      "converged": true,
+      "seconds": 15.849326848983765
+     },
+     {
+      "value": 2.388888889,
+      "m2lnL": 2013306.847368061,
+      "converged": true,
+      "seconds": 15.706850528717041
+     }
+    ]
+   },
+   {
+    "pass": 3,
+    "param": "inner.z0",
+    "from": 8.266666665,
+    "to": 8.266666665,
+    "step": 0.344444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     7.233333333,
+     7.577777777,
+     7.922222221,
+     8.266666665,
+     8.611111109,
+     8.955555553,
+     9.299999997
+    ],
+    "profile": [
+     {
+      "value": 7.233333333,
+      "m2lnL": 2013324.2868402575,
+      "converged": true,
+      "seconds": 16.128300428390503
+     },
+     {
+      "value": 7.577777777,
+      "m2lnL": 2013293.1560543028,
+      "converged": true,
+      "seconds": 16.170347213745117
+     },
+     {
+      "value": 7.922222221,
+      "m2lnL": 2013264.1952535775,
+      "converged": true,
+      "seconds": 17.15610909461975
+     },
+     {
+      "value": 8.266666665,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 17.43880534172058
+     },
+     {
+      "value": 8.611111109,
+      "m2lnL": 2013274.4606082793,
+      "converged": true,
+      "seconds": 16.461910009384155
+     },
+     {
+      "value": 8.955555553,
+      "m2lnL": 2013303.12348017,
+      "converged": true,
+      "seconds": 17.845396995544434
+     },
+     {
+      "value": 9.299999997,
+      "m2lnL": 2013316.3877080542,
+      "converged": true,
+      "seconds": 16.3675537109375
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "cocoon.a",
+    "from": 3.444444444,
+    "to": 3.444444444,
+    "step": 0.111111111,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     3.111111111,
+     3.222222222,
+     3.333333333,
+     3.444444444,
+     3.555555555,
+     3.666666666,
+     3.777777777
+    ],
+    "profile": [
+     {
+      "value": 3.111111111,
+      "m2lnL": 2013278.1995134489,
+      "converged": true,
+      "seconds": 12.556789875030518
+     },
+     {
+      "value": 3.222222222,
+      "m2lnL": 2013263.816012236,
+      "converged": true,
+      "seconds": 12.979463338851929
+     },
+     {
+      "value": 3.333333333,
+      "m2lnL": 2013258.890137961,
+      "converged": true,
+      "seconds": 15.610856533050537
+     },
+     {
+      "value": 3.444444444,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 17.100168228149414
+     },
+     {
+      "value": 3.555555555,
+      "m2lnL": 2013258.703591643,
+      "converged": true,
+      "seconds": 14.69212555885315
+     },
+     {
+      "value": 3.666666666,
+      "m2lnL": 2013265.8711920097,
+      "converged": true,
+      "seconds": 15.602377653121948
+     },
+     {
+      "value": 3.777777777,
+      "m2lnL": 2013274.638478503,
+      "converged": true,
+      "seconds": 15.076653003692627
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "cocoon.b",
+    "from": 1.277777777,
+    "to": 1.277777777,
+    "step": 0.055555556,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.111111109,
+     1.166666665,
+     1.222222221,
+     1.277777777,
+     1.333333333,
+     1.388888889,
+     1.444444445
+    ],
+    "profile": [
+     {
+      "value": 1.111111109,
+      "m2lnL": 2013329.2129748156,
+      "converged": true,
+      "seconds": 15.11837911605835
+     },
+     {
+      "value": 1.166666665,
+      "m2lnL": 2013292.1598124844,
+      "converged": true,
+      "seconds": 14.484819173812866
+     },
+     {
+      "value": 1.222222221,
+      "m2lnL": 2013269.7701971428,
+      "converged": true,
+      "seconds": 15.618308782577515
+     },
+     {
+      "value": 1.277777777,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 15.093573808670044
+     },
+     {
+      "value": 1.333333333,
+      "m2lnL": 2013258.7079301353,
+      "converged": true,
+      "seconds": 13.598636388778687
+     },
+     {
+      "value": 1.388888889,
+      "m2lnL": 2013271.1561107032,
+      "converged": true,
+      "seconds": 13.80239987373352
+     },
+     {
+      "value": 1.444444445,
+      "m2lnL": 2013289.1613025563,
+      "converged": true,
+      "seconds": 12.297376155853271
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "cocoon.z0",
+    "from": 2.333333333,
+    "to": 2.333333333,
+    "step": 0.194444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.750000001,
+     1.944444445,
+     2.138888889,
+     2.333333333,
+     2.527777777,
+     2.722222221,
+     2.916666665
+    ],
+    "profile": [
+     {
+      "value": 1.750000001,
+      "m2lnL": 2013343.6881195982,
+      "converged": true,
+      "seconds": 13.759598731994629
+     },
+     {
+      "value": 1.944444445,
+      "m2lnL": 2013293.5174259623,
+      "converged": true,
+      "seconds": 13.237261295318604
+     },
+     {
+      "value": 2.138888889,
+      "m2lnL": 2013264.1941980037,
+      "converged": true,
+      "seconds": 13.51556134223938
+     },
+     {
+      "value": 2.333333333,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 14.57149887084961
+     },
+     {
+      "value": 2.527777777,
+      "m2lnL": 2013271.9159834748,
+      "converged": true,
+      "seconds": 14.060024499893188
+     },
+     {
+      "value": 2.722222221,
+      "m2lnL": 2013307.17315841,
+      "converged": true,
+      "seconds": 13.505089044570923
+     },
+     {
+      "value": 2.916666665,
+      "m2lnL": 2013360.020236663,
+      "converged": true,
+      "seconds": 13.234414100646973
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "cocoon.pitch",
+    "from": 25.0,
+    "to": 25.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     15.000000001,
+     18.333333334,
+     21.666666667,
+     25.0,
+     28.333333333,
+     31.666666666,
+     34.999999999
+    ],
+    "profile": [
+     {
+      "value": 15.000000001,
+      "m2lnL": 2013557.078363713,
+      "converged": true,
+      "seconds": 13.114981174468994
+     },
+     {
+      "value": 18.333333334,
+      "m2lnL": 2013408.2003018653,
+      "converged": true,
+      "seconds": 13.859578371047974
+     },
+     {
+      "value": 21.666666667,
+      "m2lnL": 2013301.6138366505,
+      "converged": true,
+      "seconds": 13.599165201187134
+     },
+     {
+      "value": 25.0,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 14.255084991455078
+     },
+     {
+      "value": 28.333333333,
+      "m2lnL": 2013301.5835706703,
+      "converged": true,
+      "seconds": 12.635303258895874
+     },
+     {
+      "value": 31.666666666,
+      "m2lnL": 2013387.346227876,
+      "converged": true,
+      "seconds": 13.009984016418457
+     },
+     {
+      "value": 34.999999999,
+      "m2lnL": 2013526.257885096,
+      "converged": true,
+      "seconds": 12.508190631866455
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "cocoon.yaw",
+    "from": -29.0,
+    "to": -29.0,
+    "step": 3.333333333,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     -38.999999999,
+     -35.666666666,
+     -32.333333333,
+     -29.0,
+     -25.666666667,
+     -22.333333334,
+     -19.000000001
+    ],
+    "profile": [
+     {
+      "value": -38.999999999,
+      "m2lnL": 2013371.8694701286,
+      "converged": true,
+      "seconds": 12.374829292297363
+     },
+     {
+      "value": -35.666666666,
+      "m2lnL": 2013313.1167299561,
+      "converged": true,
+      "seconds": 13.275912046432495
+     },
+     {
+      "value": -32.333333333,
+      "m2lnL": 2013272.8353264295,
+      "converged": true,
+      "seconds": 13.290146112442017
+     },
+     {
+      "value": -29.0,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 14.479007720947266
+     },
+     {
+      "value": -25.666666667,
+      "m2lnL": 2013282.1739211332,
+      "converged": true,
+      "seconds": 13.890155553817749
+     },
+     {
+      "value": -22.333333334,
+      "m2lnL": 2013337.29556379,
+      "converged": true,
+      "seconds": 12.971368074417114
+     },
+     {
+      "value": -19.000000001,
+      "m2lnL": 2013427.743731223,
+      "converged": true,
+      "seconds": 14.114798069000244
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "cocoon.ratio",
+    "from": 2.222222222,
+    "to": 2.222222222,
+    "step": 0.555555556,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.0,
+     1.11111111,
+     1.666666666,
+     2.222222222,
+     2.777777778,
+     3.333333334,
+     3.88888889
+    ],
+    "profile": [
+     {
+      "value": 1.0,
+      "m2lnL": 2013406.4320336552,
+      "converged": true,
+      "seconds": 12.6270432472229
+     },
+     {
+      "value": 1.11111111,
+      "m2lnL": 2013363.1523750317,
+      "converged": true,
+      "seconds": 12.922266244888306
+     },
+     {
+      "value": 1.666666666,
+      "m2lnL": 2013270.1991357459,
+      "converged": true,
+      "seconds": 13.174335241317749
+     },
+     {
+      "value": 2.222222222,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 14.150213241577148
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013262.6095876172,
+      "converged": true,
+      "seconds": 12.556174993515015
+     },
+     {
+      "value": 3.333333334,
+      "m2lnL": 2013273.4608009893,
+      "converged": true,
+      "seconds": 12.933653116226196
+     },
+     {
+      "value": 3.88888889,
+      "m2lnL": 2013284.6936292886,
+      "converged": true,
+      "seconds": 14.771732091903687
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "inner.a",
+    "from": 2.361111111,
+    "to": 2.361111111,
+    "step": 0.138888889,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     1.944444444,
+     2.083333333,
+     2.222222222,
+     2.361111111,
+     2.5,
+     2.638888889,
+     2.777777778
+    ],
+    "profile": [
+     {
+      "value": 1.944444444,
+      "m2lnL": 2013269.8113427623,
+      "converged": true,
+      "seconds": 17.194496154785156
+     },
+     {
+      "value": 2.083333333,
+      "m2lnL": 2013264.167053733,
+      "converged": true,
+      "seconds": 17.26319670677185
+     },
+     {
+      "value": 2.222222222,
+      "m2lnL": 2013258.9621927885,
+      "converged": true,
+      "seconds": 17.05931544303894
+     },
+     {
+      "value": 2.361111111,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 17.854246854782104
+     },
+     {
+      "value": 2.5,
+      "m2lnL": 2013257.3556674703,
+      "converged": true,
+      "seconds": 16.637737274169922
+     },
+     {
+      "value": 2.638888889,
+      "m2lnL": 2013258.6437041292,
+      "converged": true,
+      "seconds": 16.60765814781189
+     },
+     {
+      "value": 2.777777778,
+      "m2lnL": 2013261.4132660753,
+      "converged": true,
+      "seconds": 16.812626361846924
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "inner.b",
+    "from": 1.672222222,
+    "to": 1.672222222,
+    "step": 0.238888889,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     0.955555555,
+     1.194444444,
+     1.433333333,
+     1.672222222,
+     1.911111111,
+     2.15,
+     2.388888889
+    ],
+    "profile": [
+     {
+      "value": 0.955555555,
+      "m2lnL": 2013298.3764563105,
+      "converged": true,
+      "seconds": 17.53990149497986
+     },
+     {
+      "value": 1.194444444,
+      "m2lnL": 2013280.062753464,
+      "converged": true,
+      "seconds": 18.545679330825806
+     },
+     {
+      "value": 1.433333333,
+      "m2lnL": 2013266.862294916,
+      "converged": true,
+      "seconds": 19.192789793014526
+     },
+     {
+      "value": 1.672222222,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 20.31821894645691
+     },
+     {
+      "value": 1.911111111,
+      "m2lnL": 2013269.894497788,
+      "converged": true,
+      "seconds": 20.02213716506958
+     },
+     {
+      "value": 2.15,
+      "m2lnL": 2013292.387357321,
+      "converged": true,
+      "seconds": 19.21806287765503
+     },
+     {
+      "value": 2.388888889,
+      "m2lnL": 2013306.847368061,
+      "converged": true,
+      "seconds": 19.215992212295532
+     }
+    ]
+   },
+   {
+    "pass": 4,
+    "param": "inner.z0",
+    "from": 8.266666665,
+    "to": 8.266666665,
+    "step": 0.344444444,
+    "steps_moved": 0,
+    "at_limit": false,
+    "grid": [
+     7.233333333,
+     7.577777777,
+     7.922222221,
+     8.266666665,
+     8.611111109,
+     8.955555553,
+     9.299999997
+    ],
+    "profile": [
+     {
+      "value": 7.233333333,
+      "m2lnL": 2013324.2868402575,
+      "converged": true,
+      "seconds": 17.59318971633911
+     },
+     {
+      "value": 7.577777777,
+      "m2lnL": 2013293.1560543028,
+      "converged": true,
+      "seconds": 16.795064687728882
+     },
+     {
+      "value": 7.922222221,
+      "m2lnL": 2013264.1952535775,
+      "converged": true,
+      "seconds": 17.261632442474365
+     },
+     {
+      "value": 8.266666665,
+      "m2lnL": 2013256.4659147316,
+      "converged": true,
+      "seconds": 18.380417585372925
+     },
+     {
+      "value": 8.611111109,
+      "m2lnL": 2013274.4606082793,
+      "converged": true,
+      "seconds": 16.955984592437744
+     },
+     {
+      "value": 8.955555553,
+      "m2lnL": 2013303.12348017,
+      "converged": true,
+      "seconds": 18.922789335250854
+     },
+     {
+      "value": 9.299999997,
+      "m2lnL": 2013316.3877080542,
+      "converged": true,
+      "seconds": 17.22222924232483
+     }
+    ]
+   }
+  ],
+  "position": [
+   4,
+   0
+  ],
+  "finished": true,
+  "passes_run": 4,
+  "converged": true,
+  "params_at_limit": [],
+  "delta_refined_minus_coarse": -55.37610577675514
+ }
+}

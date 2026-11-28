@@ -1,0 +1,346 @@
+{
+ "created": "2026-11-16T13:59:01",
+ "code": "Totani_reanalysis/robustness/common/dm_limits.py",
+ "code_md5": "c62b9f489d3e17064983c99255615a75",
+ "halo_spectrum_md5": "10be194e3f53ebddab0cac0940db85d6",
+ "all_pass": true,
+ "n_gates": 20,
+ "n_passed": 20,
+ "g5_run": true,
+ "wwzz_ratio": 1.21,
+ "fig6_n_tau": {
+  "k00": null,
+  "k01": null,
+  "k02": null,
+  "k03": null,
+  "k04": null,
+  "k05": null,
+  "k06": null,
+  "k07": null,
+  "k08": null,
+  "k09": null,
+  "k10": null,
+  "k11": null,
+  "k12": null
+ },
+ "checks": [
+  {
+   "gate": "G1 pixelwise bb",
+   "passed": true,
+   "got": {
+    "m": 716.482421875,
+    "sigmav": 9.867793196917978e-25,
+    "chi2": 82.62749437522271,
+    "R": 5.172580064590497
+   },
+   "target": {
+    "m": 716.482421875,
+    "sigmav": 9.867793024156561e-25,
+    "R": 5.172579765319824,
+    "chi2": 82.62749481201172
+   },
+   "tol": "same grid mass, 1e-5 relative"
+  },
+  {
+   "gate": "G1 pixelwise WW",
+   "passed": true,
+   "got": {
+    "m": 557.2864379882812,
+    "sigmav": 1.0398526642375166e-24,
+    "chi2": 81.85033115044135,
+    "R": 4.2314062512681
+   },
+   "target": {
+    "m": 557.2864379882812,
+    "sigmav": 1.039852680827568e-24,
+    "R": 4.231406211853027,
+    "chi2": 81.85033416748047
+   },
+   "tol": "same grid mass, 1e-5 relative"
+  },
+  {
+   "gate": "G1 pixelwise tautau",
+   "passed": true,
+   "got": {
+    "m": 69.74874114990234,
+    "sigmav": 1.2495523921686423e-25,
+    "chi2": 160.16998459061256,
+    "R": 3.349800390789437
+   },
+   "target": {
+    "m": 69.74874114990234,
+    "sigmav": 1.2495524691226552e-25,
+    "R": 3.3498003482818604,
+    "chi2": 160.16998291015625
+   },
+   "tol": "same grid mass, 1e-5 relative"
+  },
+  {
+   "gate": "G2 global anchor bb",
+   "passed": true,
+   "got": {
+    "m": 736.3818969726562,
+    "sigmav": 9.909144727063477e-25,
+    "chi2": 83.9110913526381,
+    "R": 5.176228177353928
+   },
+   "target": {
+    "m": 736.3818969726562,
+    "sigmav": 9.909145112808247e-25,
+    "R": 5.176228046417236,
+    "chi2": 83.91109466552734
+   },
+   "tol": "same grid mass, 1e-4 relative"
+  },
+  {
+   "gate": "G2 global anchor WW",
+   "passed": true,
+   "got": {
+    "m": 557.2864379882812,
+    "sigmav": 1.0118833087539151e-24,
+    "chi2": 82.7206519255747,
+    "R": 4.117592333481937
+   },
+   "target": {
+    "m": 557.2864379882812,
+    "sigmav": 1.0118833216101175e-24,
+    "R": 4.1175923347473145,
+    "chi2": 82.72064971923828
+   },
+   "tol": "same grid mass, 1e-4 relative"
+  },
+  {
+   "gate": "G2 global anchor WWZZ",
+   "passed": true,
+   "got": {
+    "m": 607.03515625,
+    "sigmav": 1.107843784003247e-24,
+    "chi2": 82.5955437082291,
+    "R": 4.150710270994927
+   },
+   "target": {
+    "m": 607.03515625,
+    "sigmav": 1.1078438133876618e-24,
+    "R": 4.150710105895996,
+    "chi2": 82.59554290771484
+   },
+   "tol": "same grid mass, 1e-4 relative",
+   "anchor": "Totani_reanalysis/robustness/ww_zz_ratio/scans/published_grid/ratio_1p21/WWZZ/mass_scan_results.npz",
+   "anchor_md5": "2dceaee07bf9345ff6abe755f8eaac9e",
+   "wwzz_ratio": 1.21
+  },
+  {
+   "gate": "G3 chi2 split bb",
+   "passed": true,
+   "got": {
+    "le7.3": 50.48504372302031,
+    "10-40": 15.743557167287996,
+    "40-200": 9.834993847198355,
+    "gt200": 6.563899637716047
+   },
+   "target": {
+    "le7.3": 50.48504372302031,
+    "10-40": 15.743557167287996,
+    "40-200": 9.834993847198355,
+    "gt200": 6.563899637716047
+   }
+  },
+  {
+   "gate": "G3 chi2 split WW",
+   "passed": true,
+   "got": {
+    "le7.3": 54.41268463724009,
+    "10-40": 17.36987808870514,
+    "40-200": 8.394428226320098,
+    "gt200": 1.6733401981760334
+   },
+   "target": {
+    "le7.3": 54.41268463724009,
+    "10-40": 17.36987808870514,
+    "40-200": 8.394428226320098,
+    "gt200": 1.6733401981760332
+   }
+  },
+  {
+   "gate": "G4 total band bb",
+   "passed": true,
+   "got": [
+    1.6371620484471336,
+    9.75683146320975
+   ],
+   "target": [
+    1.637,
+    9.757
+   ],
+   "tol": "0.01 absolute"
+  },
+  {
+   "gate": "G4 total band WW",
+   "passed": true,
+   "got": [
+    1.1987595834579754,
+    7.74501025629405
+   ],
+   "target": [
+    1.199,
+    7.745
+   ],
+   "tol": "0.01 absolute"
+  },
+  {
+   "gate": "G5 published envelope bb",
+   "passed": true,
+   "first_diffs": [],
+   "reference": "Totani_reanalysis/results/global-systematics/systematics_science_band.txt",
+   "tol": "byte-identical"
+  },
+  {
+   "gate": "G5 published envelope WW",
+   "passed": true,
+   "first_diffs": [],
+   "reference": "Totani_reanalysis/results/global-systematics/systematics_science_band_WW.txt",
+   "tol": "byte-identical"
+  },
+  {
+   "gate": "G6 boost",
+   "passed": true,
+   "got": 45.04156694119762,
+   "target": 45.0
+  },
+  {
+   "gate": "G6 CMB fixed f_eff bounds",
+   "passed": true,
+   "got": [
+    1.122105747767857e-24,
+    9.907314453125e-25
+   ],
+   "target": [
+    1.1e-24,
+    1e-24
+   ],
+   "tol": "one decimal in units of 1e-24"
+  },
+  {
+   "gate": "G6 Slatyer table f_eff",
+   "passed": true,
+   "got": [
+    0.20663253396155115,
+    0.1768302514022871
+   ],
+   "target": [
+    0.21,
+    0.18
+   ],
+   "tol": "0.02 absolute at the pixelwise masses"
+  },
+  {
+   "gate": "G7 null (x1.0 after export and re-import)",
+   "passed": true,
+   "tol": "bitwise"
+  },
+  {
+   "gate": "G8 0.5x scaling, errors scaled",
+   "passed": true,
+   "got": {
+    "bb": {
+     "m": 716.482421875,
+     "R": 2.5862900322952487,
+     "chi2": 82.62749437522271,
+     "expected_R": 2.5862900322952487,
+     "expected_chi2": 82.62749437522271
+    },
+    "WW": {
+     "m": 557.2864379882812,
+     "R": 2.11570312563405,
+     "chi2": 81.85033115044135,
+     "expected_R": 2.11570312563405,
+     "expected_chi2": 81.85033115044135
+    }
+   },
+   "tol": "mass unchanged, 1e-6 relative on sigma v, R, chi2"
+  },
+  {
+   "gate": "G8 0.5x scaling, errors fixed",
+   "passed": true,
+   "got": {
+    "bb": {
+     "m": 716.482421875,
+     "R": 2.5862900322952487,
+     "chi2": 20.656873593805678,
+     "expected_R": 2.5862900322952487,
+     "expected_chi2": 20.656873593805678
+    },
+    "WW": {
+     "m": 557.2864379882812,
+     "R": 2.11570312563405,
+     "chi2": 20.462582787610337,
+     "expected_R": 2.11570312563405,
+     "expected_chi2": 20.462582787610337
+    }
+   },
+   "tol": "mass unchanged, 1e-6 relative on sigma v, R, chi2"
+  },
+  {
+   "gate": "G9 shape test k03-k07 x0.5 (record only)",
+   "passed": true,
+   "record_only": true,
+   "got": {
+    "bb": {
+     "m": 557.2864379882812,
+     "R": 3.0683809851708572,
+     "chi2": 51.78482590874317,
+     "naive_rescale_R": 2.5862900322952487,
+     "chi2_by_range": {
+      "le7.3": 3.051395539197403,
+      "10-40": 6.069492274749851,
+      "40-200": 33.93075988889484,
+      "gt200": 8.733178205901083
+     }
+    },
+    "WW": {
+     "m": 417.9899597167969,
+     "R": 2.3342564493253017,
+     "chi2": 38.59882140833286,
+     "naive_rescale_R": 2.11570312563405,
+     "chi2_by_range": {
+      "le7.3": 3.0149687285669327,
+      "10-40": 5.7969773793918,
+      "40-200": 24.059903374286424,
+      "gt200": 5.726971926087702
+     }
+    }
+   }
+  },
+  {
+   "gate": "G10 bin-indexed loader on r2_cholis_ii_data",
+   "passed": true,
+   "note": "checks the bin mapping only, coefficients not reported here"
+  },
+  {
+   "gate": "G11 chain draws bb",
+   "passed": true,
+   "got": {
+    "n_draws": 5000,
+    "m_p16_p50_p84": [
+     666.733642578125,
+     711.5075378417969,
+     746.3316650390625
+    ],
+    "sigmav_p16_p50_p84": [
+     9.072338358594856e-25,
+     9.810368191746478e-25,
+     1.058863236559675e-24
+    ],
+    "R_p16_p50_p84": [
+     4.927466682728699,
+     5.169937845751447,
+     5.514375308437937
+    ],
+    "note": "statistical only, draws from the cleaned chains, independent across bins"
+   },
+   "target": 716.482421875,
+   "tol": "one grid step (9.9 GeV)"
+  }
+ ],
+ "labels": "statistical only, template-level, 2D GALPROP foregrounds (published fig6 model)"
+}

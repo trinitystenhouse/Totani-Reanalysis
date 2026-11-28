@@ -1,0 +1,4543 @@
+{
+ "description": "Same members, same spectra, same fit as envelope/dm_fits.py (B5): the member list, each member's halo run and the unconverged bins it dropped are read from the committed envelope/DM_FITS.json, each spectrum is reloaded with dm_fits.default_loader(), and dm_fits.fit_all is called with only `dm_fits.dnde_for` replaced for the WWZZ channel by f_WW * WW + (1 - f_WW) * ZZ, f_WW = r / (1 + r). The Hoof WW dSph limit is used for every mix, as in dm_fits. Ranges and the paper-style R band use dm_fits.ranges, split 2D / 3D as envelope/split_ranges.py does, with R0 the published fig6 spectrum through the same code at the same mix.",
+ "caveat": "statistical only, template-level; published dSph limits (dm_limits/ recomputation not used)",
+ "baseline": {
+  "d2293dd:Totani_reanalysis/robustness/envelope/DM_FITS.json": "3b04ef9bbabafd08cd4b172697ec0248",
+  "d2293dd:Totani_reanalysis/robustness/envelope/RANGES_2D_3D.json": "e3d46d10971e129f328a9ad707b674b5"
+ },
+ "inputs_md5": {
+  "Totani_reanalysis/robustness/envelope/dm_fits.py": "c277d768b166bc2d56d677ecd8eac2a0",
+  "Totani_reanalysis/robustness/envelope/split_ranges.py": "c035d78de700b6aaebfbfdf5bb2279c8",
+  "Totani_reanalysis/robustness/common/halo_spectrum.py": "10be194e3f53ebddab0cac0940db85d6",
+  "Totani_reanalysis/robustness/cascade_spectra/wp4_cascade.py": "7383c091e809695970ee8df9574c0e13",
+  "Totani_reanalysis/robustness/ww_zz_ratio/envelope_wwzz_ratio.py": "b1f53d2f59c8297375e6c8a6db1986a3"
+ },
+ "validation_2to1": {
+  "pass": true,
+  "n_members": 24,
+  "mismatches": []
+ },
+ "ratios": {
+  "2p00": {
+   "WW_over_ZZ": 2.0,
+   "f_WW": 0.6666666666666666,
+   "published_fig6_through_this_code": {
+    "m_GeV": 577.1859296482412,
+    "sigmav_cm3s": 1.064519413936543e-24,
+    "chi2": 81.57733879381766,
+    "ndof": 11,
+    "chi2_nu": 7.416121708528878,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 54.80719310356383,
+      "n": 3,
+      "fraction": 0.6718433564262996
+     },
+     "10-40": {
+      "chi2": 16.675538929106505,
+      "n": 3,
+      "fraction": 0.2044138626690561
+     },
+     "40-200": {
+      "chi2": 7.79705416986665,
+      "n": 3,
+      "fraction": 0.09557867767142153
+     },
+     "gt200": {
+      "chi2": 2.297552591280664,
+      "n": 3,
+      "fraction": 0.028164103233222704
+     }
+    },
+    "R": 4.258251388944296,
+    "at_grid_edge": false
+   },
+   "ranges_all_members": {
+    "n_members": 17,
+    "m": {
+     "min": 109.54773869346732,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 577.1859296482412,
+     "max_member": "fig6/ours"
+    },
+    "sigmav": {
+     "min": 2.3981220992676737e-25,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 1.056582191208729e-24,
+     "max_member": "fig6/ours"
+    },
+    "R": {
+     "min": 2.30035633748594,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 6.079397347296345,
+     "max_member": "sa100_r12/ours"
+    },
+    "chi2_nu": {
+     "min": 1.5686797387273685,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 12.647499140545435,
+     "max_member": "sa100_r12/ours"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.258251388944296,
+     "foreground_range": [
+      2.30035633748594,
+      6.079397347296345
+     ],
+     "J_legs_ln_sigma": 0.5817670892844171,
+     "total_quadrature": [
+      1.8252425315318757,
+      8.422702447641825
+     ],
+     "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+    }
+   },
+   "ranges_split": {
+    "headline_2d": {
+     "n_members": 4,
+     "m": {
+      "min": 139.3969849246231,
+      "min_member": "so_z6/cholis_44c35636",
+      "max": 577.1859296482412,
+      "max_member": "fig6/ours"
+     },
+     "sigmav": {
+      "min": 2.7677589298584572e-25,
+      "min_member": "so_z6/cholis_44c35636",
+      "max": 1.056582191208729e-24,
+      "max_member": "fig6/ours"
+     },
+     "R": {
+      "min": 2.30035633748594,
+      "min_member": "fig6/cholis_44c35636",
+      "max": 5.268766553392908,
+      "max_member": "so_z6/ours"
+     },
+     "chi2_nu": {
+      "min": 1.5686797387273685,
+      "min_member": "fig6/cholis_44c35636",
+      "max": 8.264564852150134,
+      "max_member": "so_z6/cholis_44c35636"
+     },
+     "R_total_band_paper_style": {
+      "R0": 4.258251388944296,
+      "foreground_range": [
+       2.30035633748594,
+       5.268766553392908
+      ],
+      "J_legs_ln_sigma": 0.5817670892844171,
+      "total_quadrature": [
+       1.8252425315318757,
+       7.9119227691164955
+      ],
+      "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+     }
+    },
+    "additional_check_3d": {
+     "n_members": 13,
+     "m": {
+      "min": 109.54773869346732,
+      "min_member": "sa50_r12/cholis_44c35636",
+      "max": 388.1407035175879,
+      "max_member": "sa0_f98/ours"
+     },
+     "sigmav": {
+      "min": 2.3981220992676737e-25,
+      "min_member": "sa50_r12/cholis_44c35636",
+      "max": 7.55806051916999e-25,
+      "max_member": "sa0_f98/ours"
+     },
+     "R": {
+      "min": 4.555164948551164,
+      "min_member": "sa0_f98/ours",
+      "max": 6.079397347296345,
+      "max_member": "sa100_r12/ours"
+     },
+     "chi2_nu": {
+      "min": 5.707776534432923,
+      "min_member": "sa0_r12/ours",
+      "max": 12.647499140545435,
+      "max_member": "sa100_r12/ours"
+     },
+     "R_total_band_paper_style": {
+      "R0": 4.258251388944296,
+      "foreground_range": [
+       4.555164948551164,
+       6.079397347296345
+      ],
+      "J_legs_ln_sigma": 0.5817670892844171,
+      "total_quadrature": [
+       2.3707346592827236,
+       8.422702447641825
+      ],
+      "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+     }
+    }
+   },
+   "members": [
+    {
+     "id": "fig6/ours",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "ours",
+     "halo_run": "r2_mask_default",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 577.1859296482412,
+       "sigmav_cm3s": 1.056582191208729e-24,
+       "chi2": 82.0931365125837,
+       "ndof": 11,
+       "chi2_nu": 7.463012410234882,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 54.90089993240349,
+         "n": 3,
+         "fraction": 0.6687635807895824
+        },
+        "10-40": {
+         "chi2": 17.09900051276462,
+         "n": 3,
+         "fraction": 0.2082878208721333
+        },
+        "40-200": {
+         "chi2": 7.723770927767097,
+         "n": 3,
+         "fraction": 0.09408546506909446
+        },
+        "gt200": {
+         "chi2": 2.3694651396484865,
+         "n": 3,
+         "fraction": 0.028863133269189704
+        }
+       },
+       "R": 4.226501202651226,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "fig6/cholis_public",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "cholis_public",
+     "halo_run": "r2_cholis_ii_data",
+     "complete": false,
+     "inadmissible": true,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 477.68844221105525,
+       "sigmav_cm3s": 4.548594868279258e-25,
+       "chi2": 4.724014234785982,
+       "ndof": 4,
+       "chi2_nu": 1.1810035586964955,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.01436685697261139,
+         "n": 1,
+         "fraction": 0.003041239136584073
+        },
+        "10-40": {
+         "chi2": 4.38629065471864,
+         "n": 3,
+         "fraction": 0.9285091950865718
+        },
+        "40-200": {
+         "chi2": 0.32335672309473035,
+         "n": 1,
+         "fraction": 0.06844956577684398
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.034356876233068,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "fig6/cholis_44c35636",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_chzb_44c35636_ii_fig6",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 557.286432160804,
+       "sigmav_cm3s": 5.653041830498007e-25,
+       "chi2": 15.686797387273685,
+       "ndof": 10,
+       "chi2_nu": 1.5686797387273685,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 6.503462336717051,
+         "n": 3,
+         "fraction": 0.4145819045252125
+        },
+        "10-40": {
+         "chi2": 6.062089128730455,
+         "n": 3,
+         "fraction": 0.3864453004058355
+        },
+        "40-200": {
+         "chi2": 2.433422945365336,
+         "n": 3,
+         "fraction": 0.15512554189929886
+        },
+        "gt200": {
+         "chi2": 0.687822976460843,
+         "n": 2,
+         "fraction": 0.04384725316965316
+        }
+       },
+       "R": 2.30035633748594,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "giem/ours",
+     "foreground": "giem",
+     "family": "2D band edge",
+     "set": "ours",
+     "halo_run": "r2_env_giem_ours_halo",
+     "complete": true,
+     "inadmissible": true,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 169.24623115577887,
+       "sigmav_cm3s": 1.6206208704991194e-25,
+       "chi2": 173.7592729242522,
+       "ndof": 12,
+       "chi2_nu": 14.47993941035435,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 76.99223196647559,
+         "n": 4,
+         "fraction": 0.44309711171523614
+        },
+        "10-40": {
+         "chi2": 27.784640643905735,
+         "n": 3,
+         "fraction": 0.15990306690577624
+        },
+        "40-200": {
+         "chi2": 33.63277862857873,
+         "n": 3,
+         "fraction": 0.19355961879076486
+        },
+        "gt200": {
+         "chi2": 35.34962168529214,
+         "n": 3,
+         "fraction": 0.20344020258822268
+        }
+       },
+       "R": 2.3041683225679654,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "giem/cholis_44c35636",
+     "foreground": "giem",
+     "family": "2D band edge",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_giem_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": true,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 99.59798994974874,
+       "sigmav_cm3s": 7.004541118164378e-26,
+       "chi2": 127.2605399597214,
+       "ndof": 12,
+       "chi2_nu": 10.60504499664345,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 39.599848539034035,
+         "n": 4,
+         "fraction": 0.31117146408122726
+        },
+        "10-40": {
+         "chi2": 31.292675980879057,
+         "n": 3,
+         "fraction": 0.24589457180350913
+        },
+        "40-200": {
+         "chi2": 24.90560833706471,
+         "n": 3,
+         "fraction": 0.19570566292542418
+        },
+        "gt200": {
+         "chi2": 31.46240710274359,
+         "n": 3,
+         "fraction": 0.24722830118983938
+        }
+       },
+       "R": 1.7176913985877416,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "so_z6/ours",
+     "foreground": "so_z6",
+     "family": "2D band edge",
+     "set": "ours",
+     "halo_run": "r2_env_so_z6_ours_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 318.49246231155774,
+       "sigmav_cm3s": 6.858291490593548e-25,
+       "chi2": 63.19684245325465,
+       "ndof": 12,
+       "chi2_nu": 5.266403537771221,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.772457328280964,
+         "n": 4,
+         "fraction": 0.550224599496429
+        },
+        "10-40": {
+         "chi2": 4.398721607016288,
+         "n": 3,
+         "fraction": 0.06960350290079648
+        },
+        "40-200": {
+         "chi2": 13.736681384444683,
+         "n": 3,
+         "fraction": 0.21736341328453887
+        },
+        "gt200": {
+         "chi2": 10.288982133512713,
+         "n": 3,
+         "fraction": 0.16280848431823555
+        }
+       },
+       "R": 5.268766553392908,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "so_z6/cholis_44c35636",
+     "foreground": "so_z6",
+     "family": "2D band edge",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_so_z6_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 139.3969849246231,
+       "sigmav_cm3s": 2.7677589298584572e-25,
+       "chi2": 99.1747782258016,
+       "ndof": 12,
+       "chi2_nu": 8.264564852150134,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 28.287217451844732,
+         "n": 4,
+         "fraction": 0.2852259209235665
+        },
+        "10-40": {
+         "chi2": 19.283928088660453,
+         "n": 3,
+         "fraction": 0.19444387407405858
+        },
+        "40-200": {
+         "chi2": 47.258928291957865,
+         "n": 3,
+         "fraction": 0.47652164327868235
+        },
+        "gt200": {
+         "chi2": 4.344704393338553,
+         "n": 3,
+         "fraction": 0.04380856172369259
+        }
+       },
+       "R": 5.002055846102319,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/ours",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 268.7437185929648,
+       "sigmav_cm3s": 5.972529797322367e-25,
+       "chi2": 91.00867856697135,
+       "ndof": 12,
+       "chi2_nu": 7.584056547247613,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 47.49505651818036,
+         "n": 4,
+         "fraction": 0.5218739274763753
+        },
+        "10-40": {
+         "chi2": 4.577581328358361,
+         "n": 3,
+         "fraction": 0.05029829462900965
+        },
+        "40-200": {
+         "chi2": 27.946734071411722,
+         "n": 3,
+         "fraction": 0.30707768216683107
+        },
+        "gt200": {
+         "chi2": 10.98930664902091,
+         "n": 3,
+         "fraction": 0.12075009572778396
+        }
+       },
+       "R": 5.680982890772798,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_public",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_public",
+     "halo_run": "r2_cholis3d_ii_sa50_r12",
+     "complete": false,
+     "inadmissible": true,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 248.84422110552762,
+       "sigmav_cm3s": 4.211736157059864e-25,
+       "chi2": 9.272640033267608,
+       "ndof": 4,
+       "chi2_nu": 2.318160008316902,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 1.854275663383997,
+         "n": 1,
+         "fraction": 0.19997278625411757
+        },
+        "10-40": {
+         "chi2": 3.5153702451180333,
+         "n": 3,
+         "fraction": 0.37911212260002325
+        },
+        "40-200": {
+         "chi2": 3.902994124765577,
+         "n": 1,
+         "fraction": 0.42091509114585907
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 4.1991278492163335,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_44c35636",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_chzb_44c35636_ii_sa50_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 109.54773869346732,
+       "sigmav_cm3s": 2.3981220992676737e-25,
+       "chi2": 151.6330586897513,
+       "ndof": 12,
+       "chi2_nu": 12.636088224145942,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 48.00881046093711,
+         "n": 4,
+         "fraction": 0.31661176577045447
+        },
+        "10-40": {
+         "chi2": 41.48522316748063,
+         "n": 3,
+         "fraction": 0.2735895689630679
+        },
+        "40-200": {
+         "chi2": 57.51196397208971,
+         "n": 3,
+         "fraction": 0.37928380835317727
+        },
+        "gt200": {
+         "chi2": 4.6270610892438535,
+         "n": 3,
+         "fraction": 0.030514856913300473
+        }
+       },
+       "R": 5.5891679141217265,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_a179500e",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_a179500e",
+     "halo_run": "r2_chzb_a179500e_ii_sa50_r12",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 398.0904522613065,
+       "sigmav_cm3s": 3.861161235950299e-25,
+       "chi2": 2.8633872631460626,
+       "ndof": 3,
+       "chi2_nu": 0.9544624210486875,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        },
+        "10-40": {
+         "chi2": 2.737486497499961,
+         "n": 3,
+         "fraction": 0.9560308284993305
+        },
+        "40-200": {
+         "chi2": 0.12590076564610186,
+         "n": 1,
+         "fraction": 0.043969171500669486
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.226763414214547,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/ours",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 358.29145728643215,
+       "sigmav_cm3s": 7.153796510577054e-25,
+       "chi2": 68.49331841319507,
+       "ndof": 12,
+       "chi2_nu": 5.707776534432923,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 45.460165970875074,
+         "n": 4,
+         "fraction": 0.6637167978434125
+        },
+        "10-40": {
+         "chi2": 5.081097333425215,
+         "n": 3,
+         "fraction": 0.07418383940420026
+        },
+        "40-200": {
+         "chi2": 9.320304544721232,
+         "n": 3,
+         "fraction": 0.13607611312530155
+        },
+        "gt200": {
+         "chi2": 8.631750564173553,
+         "n": 3,
+         "fraction": 0.12602324962708578
+        }
+       },
+       "R": 4.950123532233994,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/cholis_44c35636",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_sa0_r12_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 129.4472361809045,
+       "sigmav_cm3s": 2.660916877476542e-25,
+       "chi2": 114.11787209715015,
+       "ndof": 12,
+       "chi2_nu": 9.509822674762512,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 36.81990463263603,
+         "n": 4,
+         "fraction": 0.3226480125855372
+        },
+        "10-40": {
+         "chi2": 21.830141079215093,
+         "n": 3,
+         "fraction": 0.19129467346386186
+        },
+        "40-200": {
+         "chi2": 50.76877559119446,
+         "n": 3,
+         "fraction": 0.44488014592468295
+        },
+        "gt200": {
+         "chi2": 4.699050794104587,
+         "n": 3,
+         "fraction": 0.04117716802591814
+        }
+       },
+       "R": 5.29198546737635,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/cholis_33177cef",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_33177cef",
+     "halo_run": "r2_chzb_33177cef_ii_sa0_r12",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 318.49246231155774,
+       "sigmav_cm3s": 3.406213960977009e-25,
+       "chi2": 6.100003366406983,
+       "ndof": 4,
+       "chi2_nu": 1.5250008416017458,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 1.0372026965079961,
+         "n": 1,
+         "fraction": 0.17003313509955129
+        },
+        "10-40": {
+         "chi2": 4.107864792737814,
+         "n": 3,
+         "fraction": 0.6734200861855301
+        },
+        "40-200": {
+         "chi2": 0.954935877161173,
+         "n": 1,
+         "fraction": 0.15654677871491868
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.6167663208701653,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/ours",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 288.643216080402,
+       "sigmav_cm3s": 6.394127482366551e-25,
+       "chi2": 81.07457382500527,
+       "ndof": 12,
+       "chi2_nu": 6.7562144854171065,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 43.36833111847745,
+         "n": 4,
+         "fraction": 0.5349190143396307
+        },
+        "10-40": {
+         "chi2": 5.069812960292763,
+         "n": 3,
+         "fraction": 0.06253271181216022
+        },
+        "40-200": {
+         "chi2": 21.469893881537836,
+         "n": 3,
+         "fraction": 0.26481661103614734
+        },
+        "gt200": {
+         "chi2": 11.16653586469724,
+         "n": 3,
+         "fraction": 0.1377316628120618
+        }
+       },
+       "R": 5.7056743155651235,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/cholis_44c35636",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_sa50_f98_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 119.49748743718592,
+       "sigmav_cm3s": 2.5779818665930682e-25,
+       "chi2": 138.3760364228361,
+       "ndof": 12,
+       "chi2_nu": 11.531336368569676,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 51.312516634444684,
+         "n": 4,
+         "fraction": 0.3708193843451973
+        },
+        "10-40": {
+         "chi2": 28.48321034939145,
+         "n": 3,
+         "fraction": 0.20583918347216718
+        },
+        "40-200": {
+         "chi2": 53.9000382647788,
+         "n": 3,
+         "fraction": 0.38951858759761177
+        },
+        "gt200": {
+         "chi2": 4.680271174221153,
+         "n": 3,
+         "fraction": 0.03382284458502362
+        }
+       },
+       "R": 5.680732925365664,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/cholis_fb69381f",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_fb69381f",
+     "halo_run": "r2_chzb_fb69381f_ii_sa50_f98",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 308.54271356783914,
+       "sigmav_cm3s": 3.204980642651473e-25,
+       "chi2": 5.741997438220373,
+       "ndof": 4,
+       "chi2_nu": 1.4354993595550933,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 1.123115366811164,
+         "n": 1,
+         "fraction": 0.19559663320909682
+        },
+        "10-40": {
+         "chi2": 3.777215536993144,
+         "n": 3,
+         "fraction": 0.6578225743973551
+        },
+        "40-200": {
+         "chi2": 0.8416665344160648,
+         "n": 1,
+         "fraction": 0.14658079239354796
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.602978373155478,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0/ours",
+     "foreground": "sa0",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 358.29145728643215,
+       "sigmav_cm3s": 7.175011293318393e-25,
+       "chi2": 70.30650591288538,
+       "ndof": 12,
+       "chi2_nu": 5.858875492740449,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 44.162493957330874,
+         "n": 4,
+         "fraction": 0.6281423516061408
+        },
+        "10-40": {
+         "chi2": 4.736542923915119,
+         "n": 3,
+         "fraction": 0.06736990926250869
+        },
+        "40-200": {
+         "chi2": 9.974481951455578,
+         "n": 3,
+         "fraction": 0.14187139329345494
+        },
+        "gt200": {
+         "chi2": 11.43298708018383,
+         "n": 3,
+         "fraction": 0.16261634583789572
+        }
+       },
+       "R": 4.964803261399322,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_f98/ours",
+     "foreground": "sa0_f98",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 388.1407035175879,
+       "sigmav_cm3s": 7.55806051916999e-25,
+       "chi2": 74.6748915936035,
+       "ndof": 12,
+       "chi2_nu": 6.222907632800292,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 54.925605607991585,
+         "n": 4,
+         "fraction": 0.735529766911592
+        },
+        "10-40": {
+         "chi2": 5.783047435626038,
+         "n": 3,
+         "fraction": 0.07744299740130325
+        },
+        "40-200": {
+         "chi2": 7.794122311679056,
+         "n": 3,
+         "fraction": 0.10437406932033208
+        },
+        "gt200": {
+         "chi2": 6.17211623830683,
+         "n": 3,
+         "fraction": 0.08265316636677275
+        }
+       },
+       "R": 4.555164948551164,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100/ours",
+     "foreground": "sa100",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 228.94472361809042,
+       "sigmav_cm3s": 5.4777230698872385e-25,
+       "chi2": 150.04846329909245,
+       "ndof": 12,
+       "chi2_nu": 12.504038608257703,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 78.32250727302193,
+         "n": 4,
+         "fraction": 0.5219814022147047
+        },
+        "10-40": {
+         "chi2": 8.04999411860858,
+         "n": 3,
+         "fraction": 0.0536492939788559
+        },
+        "40-200": {
+         "chi2": 52.00928036204219,
+         "n": 3,
+         "fraction": 0.3466165478707489
+        },
+        "gt200": {
+         "chi2": 11.666681545419747,
+         "n": 3,
+         "fraction": 0.07775275593569049
+        }
+       },
+       "R": 6.0629786799452985,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100_f98/ours",
+     "foreground": "sa100_f98",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 238.89447236180902,
+       "sigmav_cm3s": 5.748127106364804e-25,
+       "chi2": 139.72970256563204,
+       "ndof": 12,
+       "chi2_nu": 11.644141880469336,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 73.94239512340302,
+         "n": 4,
+         "fraction": 0.529181654048621
+        },
+        "10-40": {
+         "chi2": 7.913690706710066,
+         "n": 3,
+         "fraction": 0.05663570852441305
+        },
+        "40-200": {
+         "chi2": 46.47132210342366,
+         "n": 3,
+         "fraction": 0.3325801261302746
+        },
+        "gt200": {
+         "chi2": 11.40229463209531,
+         "n": 3,
+         "fraction": 0.08160251129669135
+        }
+       },
+       "R": 5.976836086481403,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100_r12/ours",
+     "foreground": "sa100_r12",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 228.94472361809042,
+       "sigmav_cm3s": 5.492556853357914e-25,
+       "chi2": 151.76998968654522,
+       "ndof": 12,
+       "chi2_nu": 12.647499140545435,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 80.91354250892813,
+         "n": 4,
+         "fraction": 0.5331326876679713
+        },
+        "10-40": {
+         "chi2": 8.264284501085566,
+         "n": 3,
+         "fraction": 0.05445269198577415
+        },
+        "40-200": {
+         "chi2": 51.25678332192686,
+         "n": 3,
+         "fraction": 0.337726736542507
+        },
+        "gt200": {
+         "chi2": 11.335379354604658,
+         "n": 3,
+         "fraction": 0.07468788380374758
+        }
+       },
+       "R": 6.079397347296345,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50/ours",
+     "foreground": "sa50",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 268.7437185929648,
+       "sigmav_cm3s": 5.988686465087301e-25,
+       "chi2": 88.64115718211978,
+       "ndof": 12,
+       "chi2_nu": 7.386763098509982,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 45.48956754387289,
+         "n": 4,
+         "fraction": 0.513187880099661
+        },
+        "10-40": {
+         "chi2": 4.220759268017914,
+         "n": 3,
+         "fraction": 0.04761624737531408
+        },
+        "40-200": {
+         "chi2": 27.676110871775492,
+         "n": 3,
+         "fraction": 0.31222641661720285
+        },
+        "gt200": {
+         "chi2": 11.254719498453476,
+         "n": 3,
+         "fraction": 0.126969455907822
+        }
+       },
+       "R": 5.696350876577681,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50std/ours",
+     "foreground": "sa50std",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50std",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 298.5929648241206,
+       "sigmav_cm3s": 6.621925441777663e-25,
+       "chi2": 70.93295684730052,
+       "ndof": 12,
+       "chi2_nu": 5.911079737275043,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.16839711007419,
+         "n": 4,
+         "fraction": 0.4816998843517762
+        },
+        "10-40": {
+         "chi2": 3.4491526411451354,
+         "n": 3,
+         "fraction": 0.0486255302816465
+        },
+        "40-200": {
+         "chi2": 22.186402834122944,
+         "n": 3,
+         "fraction": 0.3127798955552392
+        },
+        "gt200": {
+         "chi2": 11.129004261958253,
+         "n": 3,
+         "fraction": 0.1568946898113382
+        }
+       },
+       "R": 5.696043773415324,
+       "at_grid_edge": false
+      }
+     }
+    }
+   ]
+  },
+  "1p21": {
+   "WW_over_ZZ": 1.21,
+   "f_WW": 0.5475113122171945,
+   "published_fig6_through_this_code": {
+    "m_GeV": 587.1356783919598,
+    "sigmav_cm3s": 1.0834339889209568e-24,
+    "chi2": 81.4900540891574,
+    "ndof": 11,
+    "chi2_nu": 7.408186735377945,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 54.62511970690444,
+      "n": 3,
+      "fraction": 0.670328671608681
+     },
+     "10-40": {
+      "chi2": 16.55942126985652,
+      "n": 3,
+      "fraction": 0.20320788168503406
+     },
+     "40-200": {
+      "chi2": 7.793916322085173,
+      "n": 3,
+      "fraction": 0.09564254692429008
+     },
+     "gt200": {
+      "chi2": 2.511596790311264,
+      "n": 3,
+      "fraction": 0.0308208997819949
+     }
+    },
+    "R": 4.297918278576559,
+    "at_grid_edge": false
+   },
+   "ranges_all_members": {
+    "n_members": 17,
+    "m": {
+     "min": 109.54773869346732,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 587.1356783919598,
+     "max_member": "fig6/ours"
+    },
+    "sigmav": {
+     "min": 2.388416538096351e-25,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 1.0753702028274592e-24,
+     "max_member": "fig6/ours"
+    },
+    "R": {
+     "min": 2.294222211624307,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 6.057982600907199,
+     "max_member": "sa100_r12/ours"
+    },
+    "chi2_nu": {
+     "min": 1.5755827373716782,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 12.614350686034548,
+     "max_member": "sa100_r12/ours"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.297918278576559,
+     "foreground_range": [
+      2.294222211624307,
+      6.057982600907199
+     ],
+     "J_legs_ln_sigma": 0.5817670892844171,
+     "total_quadrature": [
+      1.8262502292190241,
+      8.445290816414053
+     ],
+     "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+    }
+   },
+   "ranges_split": {
+    "headline_2d": {
+     "n_members": 4,
+     "m": {
+      "min": 149.3467336683417,
+      "min_member": "so_z6/cholis_44c35636",
+      "max": 587.1356783919598,
+      "max_member": "fig6/ours"
+     },
+     "sigmav": {
+      "min": 2.9986629491578915e-25,
+      "min_member": "so_z6/cholis_44c35636",
+      "max": 1.0753702028274592e-24,
+      "max_member": "fig6/ours"
+     },
+     "R": {
+      "min": 2.294222211624307,
+      "min_member": "fig6/cholis_44c35636",
+      "max": 5.249748584948863,
+      "max_member": "so_z6/ours"
+     },
+     "chi2_nu": {
+      "min": 1.5755827373716782,
+      "min_member": "fig6/cholis_44c35636",
+      "max": 8.188814193508003,
+      "max_member": "so_z6/cholis_44c35636"
+     },
+     "R_total_band_paper_style": {
+      "R0": 4.297918278576559,
+      "foreground_range": [
+       2.294222211624307,
+       5.249748584948863
+      ],
+      "J_legs_ln_sigma": 0.5817670892844171,
+      "total_quadrature": [
+       1.8262502292190241,
+       7.951273791951447
+      ],
+      "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+     }
+    },
+    "additional_check_3d": {
+     "n_members": 13,
+     "m": {
+      "min": 109.54773869346732,
+      "min_member": "sa50_r12/cholis_44c35636",
+      "max": 398.0904522613065,
+      "max_member": "sa0_f98/ours"
+     },
+     "sigmav": {
+      "min": 2.388416538096351e-25,
+      "min_member": "sa50_r12/cholis_44c35636",
+      "max": 7.766570690718371e-25,
+      "max_member": "sa0_f98/ours"
+     },
+     "R": {
+      "min": 4.479045139835048,
+      "min_member": "sa0_f98/ours",
+      "max": 6.057982600907199,
+      "max_member": "sa100_r12/ours"
+     },
+     "chi2_nu": {
+      "min": 5.724252904601922,
+      "min_member": "sa0_r12/ours",
+      "max": 12.614350686034548,
+      "max_member": "sa100_r12/ours"
+     },
+     "R_total_band_paper_style": {
+      "R0": 4.297918278576559,
+      "foreground_range": [
+       4.479045139835048,
+       6.057982600907199
+      ],
+      "J_legs_ln_sigma": 0.5817670892844171,
+      "total_quadrature": [
+       2.3986379627285097,
+       8.445290816414053
+      ],
+      "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+     }
+    }
+   },
+   "members": [
+    {
+     "id": "fig6/ours",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "ours",
+     "halo_run": "r2_mask_default",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 587.1356783919598,
+       "sigmav_cm3s": 1.0753702028274592e-24,
+       "chi2": 82.01416063775213,
+       "ndof": 11,
+       "chi2_nu": 7.455832785250194,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 54.722368197442236,
+         "n": 3,
+         "fraction": 0.6672307290828122
+        },
+        "10-40": {
+         "chi2": 16.98027363911247,
+         "n": 3,
+         "fraction": 0.20704075378046655
+        },
+        "40-200": {
+         "chi2": 7.725491703682435,
+         "n": 3,
+         "fraction": 0.09419704650523847
+        },
+        "gt200": {
+         "chi2": 2.586027097514989,
+         "n": 3,
+         "fraction": 0.03153147063148274
+        }
+       },
+       "R": 4.265929718128782,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "fig6/cholis_public",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "cholis_public",
+     "halo_run": "r2_cholis_ii_data",
+     "complete": false,
+     "inadmissible": true,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 487.63819095477385,
+       "sigmav_cm3s": 4.64577930046551e-25,
+       "chi2": 4.702627367158434,
+       "ndof": 4,
+       "chi2_nu": 1.1756568417896085,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.01560947362277264,
+         "n": 1,
+         "fraction": 0.0033193090593960192
+        },
+        "10-40": {
+         "chi2": 4.37419319183121,
+         "n": 3,
+         "fraction": 0.9301594301047754
+        },
+        "40-200": {
+         "chi2": 0.3128247017044516,
+         "n": 1,
+         "fraction": 0.06652126083582849
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.0127340514472642,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "fig6/cholis_44c35636",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_chzb_44c35636_ii_fig6",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 557.286432160804,
+       "sigmav_cm3s": 5.637967439837625e-25,
+       "chi2": 15.755827373716782,
+       "ndof": 10,
+       "chi2_nu": 1.5755827373716782,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 6.549586867035911,
+         "n": 3,
+         "fraction": 0.415692982138257
+        },
+        "10-40": {
+         "chi2": 5.934940643424893,
+         "n": 3,
+         "fraction": 0.37668225873845984
+        },
+        "40-200": {
+         "chi2": 2.478491804276093,
+         "n": 3,
+         "fraction": 0.1573063569108792
+        },
+        "gt200": {
+         "chi2": 0.7928080589798863,
+         "n": 2,
+         "fraction": 0.050318402212404016
+        }
+       },
+       "R": 2.294222211624307,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "giem/ours",
+     "foreground": "giem",
+     "family": "2D band edge",
+     "set": "ours",
+     "halo_run": "r2_env_giem_ours_halo",
+     "complete": true,
+     "inadmissible": true,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 169.24623115577887,
+       "sigmav_cm3s": 1.6133577604678235e-25,
+       "chi2": 173.34135118237796,
+       "ndof": 12,
+       "chi2_nu": 14.445112598531496,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 75.17088756440563,
+         "n": 4,
+         "fraction": 0.43365813783991997
+        },
+        "10-40": {
+         "chi2": 28.629988644734716,
+         "n": 3,
+         "fraction": 0.16516537138684348
+        },
+        "40-200": {
+         "chi2": 34.19085328794548,
+         "n": 3,
+         "fraction": 0.19724579885137847
+        },
+        "gt200": {
+         "chi2": 35.34962168529214,
+         "n": 3,
+         "fraction": 0.20393069192185814
+        }
+       },
+       "R": 2.293841769108066,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "giem/cholis_44c35636",
+     "foreground": "giem",
+     "family": "2D band edge",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_giem_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": true,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 99.59798994974874,
+       "sigmav_cm3s": 7.012423268685079e-26,
+       "chi2": 126.34619464524923,
+       "ndof": 12,
+       "chi2_nu": 10.528849553770769,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 38.098205911949506,
+         "n": 4,
+         "fraction": 0.3015382142605911
+        },
+        "10-40": {
+         "chi2": 31.82372683039334,
+         "n": 3,
+         "fraction": 0.25187720864682134
+        },
+        "40-200": {
+         "chi2": 24.9618548001628,
+         "n": 3,
+         "fraction": 0.19756712792379613
+        },
+        "gt200": {
+         "chi2": 31.46240710274359,
+         "n": 3,
+         "fraction": 0.24901744916879154
+        }
+       },
+       "R": 1.719624302103244,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "so_z6/ours",
+     "foreground": "so_z6",
+     "family": "2D band edge",
+     "set": "ours",
+     "halo_run": "r2_env_so_z6_ours_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 318.49246231155774,
+       "sigmav_cm3s": 6.833536024617517e-25,
+       "chi2": 63.384397291889236,
+       "ndof": 12,
+       "chi2_nu": 5.282033107657436,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.21188281725483,
+         "n": 4,
+         "fraction": 0.5397524355987311
+        },
+        "10-40": {
+         "chi2": 3.4795451770378554,
+         "n": 3,
+         "fraction": 0.05489592590135906
+        },
+        "40-200": {
+         "chi2": 15.367169241209801,
+         "n": 3,
+         "fraction": 0.2424440382456111
+        },
+        "gt200": {
+         "chi2": 10.325800056386742,
+         "n": 3,
+         "fraction": 0.16290760025429865
+        }
+       },
+       "R": 5.249748584948863,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "so_z6/cholis_44c35636",
+     "foreground": "so_z6",
+     "family": "2D band edge",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_so_z6_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 149.3467336683417,
+       "sigmav_cm3s": 2.9986629491578915e-25,
+       "chi2": 98.26577032209603,
+       "ndof": 12,
+       "chi2_nu": 8.188814193508003,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.10399092718845,
+         "n": 4,
+         "fraction": 0.3470587043219853
+        },
+        "10-40": {
+         "chi2": 16.066254726560167,
+         "n": 3,
+         "fraction": 0.16349797771795935
+        },
+        "40-200": {
+         "chi2": 43.75082027500886,
+         "n": 3,
+         "fraction": 0.44522950495988795
+        },
+        "gt200": {
+         "chi2": 4.344704393338553,
+         "n": 3,
+         "fraction": 0.0442138130001674
+        }
+       },
+       "R": 5.136770330764714,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/ours",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 278.6934673366834,
+       "sigmav_cm3s": 6.2181053605191155e-25,
+       "chi2": 91.42457935777644,
+       "ndof": 12,
+       "chi2_nu": 7.6187149464813695,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 49.08117937648614,
+         "n": 4,
+         "fraction": 0.536848840008487
+        },
+        "10-40": {
+         "chi2": 5.25631503829435,
+         "n": 3,
+         "fraction": 0.05749345608388906
+        },
+        "40-200": {
+         "chi2": 26.097778293975036,
+         "n": 3,
+         "fraction": 0.2854569140738978
+        },
+        "gt200": {
+         "chi2": 10.98930664902091,
+         "n": 3,
+         "fraction": 0.12020078983372623
+        }
+       },
+       "R": 5.725414206523224,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_public",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_public",
+     "halo_run": "r2_cholis3d_ii_sa50_r12",
+     "complete": false,
+     "inadmissible": true,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 248.84422110552762,
+       "sigmav_cm3s": 4.220890527407333e-25,
+       "chi2": 9.22384653704664,
+       "ndof": 4,
+       "chi2_nu": 2.30596163426166,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 1.5536334800951481,
+         "n": 1,
+         "fraction": 0.1684366141452091
+        },
+        "10-40": {
+         "chi2": 3.396087681602243,
+         "n": 3,
+         "fraction": 0.3681856227726906
+        },
+        "40-200": {
+         "chi2": 4.274125375349249,
+         "n": 1,
+         "fraction": 0.46337776308210027
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 4.2082548149223085,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_44c35636",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_chzb_44c35636_ii_sa50_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 109.54773869346732,
+       "sigmav_cm3s": 2.388416538096351e-25,
+       "chi2": 150.64936283133937,
+       "ndof": 12,
+       "chi2_nu": 12.55411356927828,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 43.72032889206076,
+         "n": 4,
+         "fraction": 0.29021250452289127
+        },
+        "10-40": {
+         "chi2": 44.40760088769058,
+         "n": 3,
+         "fraction": 0.2947745682629102
+        },
+        "40-200": {
+         "chi2": 57.89437196234417,
+         "n": 3,
+         "fraction": 0.3842988172951003
+        },
+        "gt200": {
+         "chi2": 4.6270610892438535,
+         "n": 3,
+         "fraction": 0.030714109919098127
+        }
+       },
+       "R": 5.566547710127998,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_a179500e",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_a179500e",
+     "halo_run": "r2_chzb_a179500e_ii_sa50_r12",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 398.0904522613065,
+       "sigmav_cm3s": 3.8686427163507396e-25,
+       "chi2": 2.860781080194711,
+       "ndof": 3,
+       "chi2_nu": 0.9535936933982371,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        },
+        "10-40": {
+         "chi2": 2.693670798461113,
+         "n": 3,
+         "fraction": 0.9415857847737777
+        },
+        "40-200": {
+         "chi2": 0.16711028173359818,
+         "n": 1,
+         "fraction": 0.058414215226222165
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.231078045441224,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/ours",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 368.24120603015075,
+       "sigmav_cm3s": 7.3692238723135455e-25,
+       "chi2": 68.69103485522307,
+       "ndof": 12,
+       "chi2_nu": 5.724252904601922,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 45.49978834972019,
+         "n": 4,
+         "fraction": 0.6623832126800535
+        },
+        "10-40": {
+         "chi2": 5.470681461392766,
+         "n": 3,
+         "fraction": 0.07964185534434107
+        },
+        "40-200": {
+         "chi2": 9.41780752245981,
+         "n": 3,
+         "fraction": 0.13710388178470873
+        },
+        "gt200": {
+         "chi2": 8.302757521650308,
+         "n": 3,
+         "fraction": 0.12087105019089679
+        }
+       },
+       "R": 4.886212751520458,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/cholis_44c35636",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_sa0_r12_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 129.4472361809045,
+       "sigmav_cm3s": 2.650557814819526e-25,
+       "chi2": 112.8120871494117,
+       "ndof": 12,
+       "chi2_nu": 9.401007262450975,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 33.78686632562409,
+         "n": 4,
+         "fraction": 0.29949686402730724
+        },
+        "10-40": {
+         "chi2": 23.011129700104235,
+         "n": 3,
+         "fraction": 0.20397751944459291
+        },
+        "40-200": {
+         "chi2": 51.3150403295788,
+         "n": 3,
+         "fraction": 0.454871828243153
+        },
+        "gt200": {
+         "chi2": 4.699050794104587,
+         "n": 3,
+         "fraction": 0.04165378828494702
+        }
+       },
+       "R": 5.271383542716246,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/cholis_33177cef",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_33177cef",
+     "halo_run": "r2_chzb_33177cef_ii_sa0_r12",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 318.49246231155774,
+       "sigmav_cm3s": 3.4085570263043976e-25,
+       "chi2": 6.099979073281093,
+       "ndof": 4,
+       "chi2_nu": 1.5249947683202731,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.9069324133333034,
+         "n": 1,
+         "fraction": 0.148677954864766
+        },
+        "10-40": {
+         "chi2": 4.104602203072872,
+         "n": 3,
+         "fraction": 0.6728879154769075
+        },
+        "40-200": {
+         "chi2": 1.088444456874917,
+         "n": 1,
+         "fraction": 0.17843412965832653
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.618566341217258,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/ours",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 288.643216080402,
+       "sigmav_cm3s": 6.371431971562589e-25,
+       "chi2": 81.18268930171006,
+       "ndof": 12,
+       "chi2_nu": 6.765224108475838,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 42.03577030624424,
+         "n": 4,
+         "fraction": 0.5177922863582543
+        },
+        "10-40": {
+         "chi2": 4.07635865025489,
+         "n": 3,
+         "fraction": 0.0502121657377643
+        },
+        "40-200": {
+         "chi2": 23.886087826806502,
+         "n": 3,
+         "fraction": 0.29422636811199304
+        },
+        "gt200": {
+         "chi2": 11.184472518404425,
+         "n": 3,
+         "fraction": 0.13776917979198838
+        }
+       },
+       "R": 5.685422421396622,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/cholis_44c35636",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_sa50_f98_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 119.49748743718592,
+       "sigmav_cm3s": 2.567817151315025e-25,
+       "chi2": 136.52175077293901,
+       "ndof": 12,
+       "chi2_nu": 11.376812564411585,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 47.24547920467299,
+         "n": 4,
+         "fraction": 0.34606558249645497
+        },
+        "10-40": {
+         "chi2": 30.241577328556005,
+         "n": 3,
+         "fraction": 0.22151471950321935
+        },
+        "40-200": {
+         "chi2": 54.354423065488845,
+         "n": 3,
+         "fraction": 0.3981374598388379
+        },
+        "gt200": {
+         "chi2": 4.680271174221153,
+         "n": 3,
+         "fraction": 0.03428223816148763
+        }
+       },
+       "R": 5.658334384280013,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/cholis_fb69381f",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_fb69381f",
+     "halo_run": "r2_chzb_fb69381f_ii_sa50_f98",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 308.54271356783914,
+       "sigmav_cm3s": 3.2074297895621123e-25,
+       "chi2": 5.731919340157136,
+       "ndof": 4,
+       "chi2_nu": 1.432979835039284,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.9914996992026793,
+         "n": 1,
+         "fraction": 0.1729786552047849
+        },
+        "10-40": {
+         "chi2": 3.7810331823620142,
+         "n": 3,
+         "fraction": 0.6596452179416677
+        },
+        "40-200": {
+         "chi2": 0.9593864585924415,
+         "n": 1,
+         "fraction": 0.16737612685354725
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.604967488582958,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0/ours",
+     "foreground": "sa0",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 368.24120603015075,
+       "sigmav_cm3s": 7.390938270023456e-25,
+       "chi2": 70.4522233395848,
+       "ndof": 12,
+       "chi2_nu": 5.871018611632067,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 44.1678697346128,
+         "n": 4,
+         "fraction": 0.626919458903667
+        },
+        "10-40": {
+         "chi2": 5.107585140199847,
+         "n": 3,
+         "fraction": 0.07249714626578806
+        },
+        "40-200": {
+         "chi2": 10.0713272834855,
+         "n": 3,
+         "fraction": 0.142952582701911
+        },
+        "gt200": {
+         "chi2": 11.105441181286672,
+         "n": 3,
+         "fraction": 0.15763081212863422
+        }
+       },
+       "R": 4.900610626903288,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_f98/ours",
+     "foreground": "sa0_f98",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 398.0904522613065,
+       "sigmav_cm3s": 7.766570690718371e-25,
+       "chi2": 74.75234364249424,
+       "ndof": 12,
+       "chi2_nu": 6.2293619702078535,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 54.65803076623879,
+         "n": 4,
+         "fraction": 0.7311881889301395
+        },
+        "10-40": {
+         "chi2": 5.980534311986216,
+         "n": 3,
+         "fraction": 0.08000463959482441
+        },
+        "40-200": {
+         "chi2": 7.944104751436223,
+         "n": 3,
+         "fraction": 0.10627231688452723
+        },
+        "gt200": {
+         "chi2": 6.169673812833017,
+         "n": 3,
+         "fraction": 0.08253485459050894
+        }
+       },
+       "R": 4.479045139835048,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100/ours",
+     "foreground": "sa100",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 228.94472361809042,
+       "sigmav_cm3s": 5.457537224820013e-25,
+       "chi2": 149.8995602631107,
+       "ndof": 12,
+       "chi2_nu": 12.491630021925891,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 75.30436420638836,
+         "n": 4,
+         "fraction": 0.5023654777519736
+        },
+        "10-40": {
+         "chi2": 7.687547590521264,
+         "n": 3,
+         "fraction": 0.051284657386771
+        },
+        "40-200": {
+         "chi2": 55.24096692078133,
+         "n": 3,
+         "fraction": 0.36851987306580364
+        },
+        "gt200": {
+         "chi2": 11.666681545419747,
+         "n": 3,
+         "fraction": 0.07782999179545187
+        }
+       },
+       "R": 6.040636121419099,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100_f98/ours",
+     "foreground": "sa100_f98",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 238.89447236180902,
+       "sigmav_cm3s": 5.727144632167328e-25,
+       "chi2": 139.22944335740206,
+       "ndof": 12,
+       "chi2_nu": 11.602453613116838,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 70.96782519790312,
+         "n": 4,
+         "fraction": 0.5097185156140335
+        },
+        "10-40": {
+         "chi2": 7.131210490966226,
+         "n": 3,
+         "fraction": 0.051219126637319125
+        },
+        "40-200": {
+         "chi2": 49.728113036437406,
+         "n": 3,
+         "fraction": 0.3571666440465851
+        },
+        "gt200": {
+         "chi2": 11.40229463209531,
+         "n": 3,
+         "fraction": 0.08189571370206239
+        }
+       },
+       "R": 5.955018752479119,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100_r12/ours",
+     "foreground": "sa100_r12",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 228.94472361809042,
+       "sigmav_cm3s": 5.473209259291713e-25,
+       "chi2": 151.37220823241458,
+       "ndof": 12,
+       "chi2_nu": 12.614350686034548,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 77.76392569170108,
+         "n": 4,
+         "fraction": 0.5137265723989672
+        },
+        "10-40": {
+         "chi2": 7.831497836678231,
+         "n": 3,
+         "fraction": 0.05173669544843971
+        },
+        "40-200": {
+         "chi2": 54.441405349430596,
+         "n": 3,
+         "fraction": 0.35965258078181755
+        },
+        "gt200": {
+         "chi2": 11.335379354604658,
+         "n": 3,
+         "fraction": 0.07488415137077534
+        }
+       },
+       "R": 6.057982600907199,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50/ours",
+     "foreground": "sa50",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 278.6934673366834,
+       "sigmav_cm3s": 6.235373983684296e-25,
+       "chi2": 88.90925159156771,
+       "ndof": 12,
+       "chi2_nu": 7.409104299297309,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 46.99264369954091,
+         "n": 4,
+         "fraction": 0.5285461620508992
+        },
+        "10-40": {
+         "chi2": 4.858379621101262,
+         "n": 3,
+         "fraction": 0.054644252809817134
+        },
+        "40-200": {
+         "chi2": 25.80350877247207,
+         "n": 3,
+         "fraction": 0.2902229892903442
+        },
+        "gt200": {
+         "chi2": 11.254719498453476,
+         "n": 3,
+         "fraction": 0.12658659584893964
+        }
+       },
+       "R": 5.741314551510103,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50std/ours",
+     "foreground": "sa50std",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50std",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 308.54271356783914,
+       "sigmav_cm3s": 6.864974175587212e-25,
+       "chi2": 71.15176744428193,
+       "ndof": 12,
+       "chi2_nu": 5.929313953690161,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.84304315557658,
+         "n": 4,
+         "fraction": 0.4897003181665408
+        },
+        "10-40": {
+         "chi2": 3.934317609821896,
+         "n": 3,
+         "fraction": 0.0552947277508294
+        },
+        "40-200": {
+         "chi2": 21.31796533293341,
+         "n": 3,
+         "fraction": 0.29961259008256186
+        },
+        "gt200": {
+         "chi2": 11.056441345950047,
+         "n": 3,
+         "fraction": 0.155392364000068
+        }
+       },
+       "R": 5.575503038464866,
+       "at_grid_edge": false
+      }
+     }
+    }
+   ]
+  },
+  "1p18": {
+   "WW_over_ZZ": 1.18,
+   "f_WW": 0.5412844036697249,
+   "published_fig6_through_this_code": {
+    "m_GeV": 587.1356783919598,
+    "sigmav_cm3s": 1.0832986754281502e-24,
+    "chi2": 81.48491365931989,
+    "ndof": 11,
+    "chi2_nu": 7.407719423574535,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 54.66919028844858,
+      "n": 3,
+      "fraction": 0.6709118023615377
+     },
+     "10-40": {
+      "chi2": 16.524163901948654,
+      "n": 3,
+      "fraction": 0.20278801510466707
+     },
+     "40-200": {
+      "chi2": 7.758433289569662,
+      "n": 3,
+      "fraction": 0.095213125241893
+     },
+     "gt200": {
+      "chi2": 2.5331261793529816,
+      "n": 3,
+      "fraction": 0.0310870572919022
+     }
+    },
+    "R": 4.297381497988154,
+    "at_grid_edge": false
+   },
+   "ranges_all_members": {
+    "n_members": 17,
+    "m": {
+     "min": 109.54773869346732,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 587.1356783919598,
+     "max_member": "fig6/ours"
+    },
+    "sigmav": {
+     "min": 2.3878984633700087e-25,
+     "min_member": "sa50_r12/cholis_44c35636",
+     "max": 1.0752420070529592e-24,
+     "max_member": "fig6/ours"
+    },
+    "R": {
+     "min": 2.2938910391775162,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 6.056838919749588,
+     "max_member": "sa100_r12/ours"
+    },
+    "chi2_nu": {
+     "min": 1.5760675346135171,
+     "min_member": "fig6/cholis_44c35636",
+     "max": 12.61442198347387,
+     "max_member": "sa100_r12/ours"
+    },
+    "R_total_band_paper_style": {
+     "R0": 4.297381497988154,
+     "foreground_range": [
+      2.2938910391775162,
+      6.056838919749588
+     ],
+     "J_legs_ln_sigma": 0.5817670892844171,
+     "total_quadrature": [
+      1.8259960801399135,
+      8.443961862693698
+     ],
+     "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+    }
+   },
+   "ranges_split": {
+    "headline_2d": {
+     "n_members": 4,
+     "m": {
+      "min": 149.3467336683417,
+      "min_member": "so_z6/cholis_44c35636",
+      "max": 587.1356783919598,
+      "max_member": "fig6/ours"
+     },
+     "sigmav": {
+      "min": 2.9980684238880974e-25,
+      "min_member": "so_z6/cholis_44c35636",
+      "max": 1.0752420070529592e-24,
+      "max_member": "fig6/ours"
+     },
+     "R": {
+      "min": 2.2938910391775162,
+      "min_member": "fig6/cholis_44c35636",
+      "max": 5.248734796791827,
+      "max_member": "so_z6/ours"
+     },
+     "chi2_nu": {
+      "min": 1.5760675346135171,
+      "min_member": "fig6/cholis_44c35636",
+      "max": 8.18304747733683,
+      "max_member": "so_z6/cholis_44c35636"
+     },
+     "R_total_band_paper_style": {
+      "R0": 4.297381497988154,
+      "foreground_range": [
+       2.2938910391775162,
+       5.248734796791827
+      ],
+      "J_legs_ln_sigma": 0.5817670892844171,
+      "total_quadrature": [
+       1.8259960801399135,
+       7.950104370984036
+      ],
+      "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+     }
+    },
+    "additional_check_3d": {
+     "n_members": 13,
+     "m": {
+      "min": 109.54773869346732,
+      "min_member": "sa50_r12/cholis_44c35636",
+      "max": 398.0904522613065,
+      "max_member": "sa0_f98/ours"
+     },
+     "sigmav": {
+      "min": 2.3878984633700087e-25,
+      "min_member": "sa50_r12/cholis_44c35636",
+      "max": 7.765239757951514e-25,
+      "max_member": "sa0_f98/ours"
+     },
+     "R": {
+      "min": 4.478277579971341,
+      "min_member": "sa0_f98/ours",
+      "max": 6.056838919749588,
+      "max_member": "sa100_r12/ours"
+     },
+     "chi2_nu": {
+      "min": 5.724682567864956,
+      "min_member": "sa0_r12/ours",
+      "max": 12.61442198347387,
+      "max_member": "sa100_r12/ours"
+     },
+     "R_total_band_paper_style": {
+      "R0": 4.297381497988154,
+      "foreground_range": [
+       4.478277579971341,
+       6.056838919749588
+      ],
+      "J_legs_ln_sigma": 0.5817670892844171,
+      "total_quadrature": [
+       2.398346274769953,
+       8.443961862693698
+      ],
+      "note": "quadrature only between the foreground envelope and the J legs (halo 0.48, dwarf 0.537)"
+     }
+    }
+   },
+   "members": [
+    {
+     "id": "fig6/ours",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "ours",
+     "halo_run": "r2_mask_default",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 587.1356783919598,
+       "sigmav_cm3s": 1.0752420070529592e-24,
+       "chi2": 82.01017301480101,
+       "ndof": 11,
+       "chi2_nu": 7.45547027407282,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 54.7679305968878,
+         "n": 3,
+         "fraction": 0.6678187422797341
+        },
+        "10-40": {
+         "chi2": 16.944570700271207,
+         "n": 3,
+         "fraction": 0.20661547314639964
+        },
+        "40-200": {
+         "chi2": 7.690989686096424,
+         "n": 3,
+         "fraction": 0.0937809225778413
+        },
+        "gt200": {
+         "chi2": 2.6066820315455925,
+         "n": 3,
+         "fraction": 0.03178486199602511
+        }
+       },
+       "R": 4.26542117310611,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "fig6/cholis_public",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "cholis_public",
+     "halo_run": "r2_cholis_ii_data",
+     "complete": false,
+     "inadmissible": true,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 487.63819095477385,
+       "sigmav_cm3s": 4.645414811182403e-25,
+       "chi2": 4.701872245527558,
+       "ndof": 4,
+       "chi2_nu": 1.1754680613818895,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.015036261506381461,
+         "n": 1,
+         "fraction": 0.003197930679780596
+        },
+        "10-40": {
+         "chi2": 4.370698404559365,
+         "n": 3,
+         "fraction": 0.929565538220821
+        },
+        "40-200": {
+         "chi2": 0.3161375794618122,
+         "n": 1,
+         "fraction": 0.06723653109939848
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.0125761403748585,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "fig6/cholis_44c35636",
+     "foreground": "fig6",
+     "family": "fig6",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_chzb_44c35636_ii_fig6",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 557.286432160804,
+       "sigmav_cm3s": 5.637153595623879e-25,
+       "chi2": 15.760675346135171,
+       "ndof": 10,
+       "chi2_nu": 1.5760675346135171,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 6.552276159195453,
+         "n": 3,
+         "fraction": 0.41573574832897
+        },
+        "10-40": {
+         "chi2": 5.928406414134089,
+         "n": 3,
+         "fraction": 0.3761518008546411
+        },
+        "40-200": {
+         "chi2": 2.4814303200546477,
+         "n": 3,
+         "fraction": 0.1574444156457511
+        },
+        "gt200": {
+         "chi2": 0.7985624527509801,
+         "n": 2,
+         "fraction": 0.05066803517063775
+        }
+       },
+       "R": 2.2938910391775162,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "giem/ours",
+     "foreground": "giem",
+     "family": "2D band edge",
+     "set": "ours",
+     "halo_run": "r2_env_giem_ours_halo",
+     "complete": true,
+     "inadmissible": true,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 169.24623115577887,
+       "sigmav_cm3s": 1.6129728269010005e-25,
+       "chi2": 173.32322864141017,
+       "ndof": 12,
+       "chi2_nu": 14.44360238678418,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 75.07744157644795,
+         "n": 4,
+         "fraction": 0.43316433789596825
+        },
+        "10-40": {
+         "chi2": 28.676065804513293,
+         "n": 3,
+         "fraction": 0.16544848621439795
+        },
+        "40-200": {
+         "chi2": 34.22009957515681,
+         "n": 3,
+         "fraction": 0.19743516113443196
+        },
+        "gt200": {
+         "chi2": 35.34962168529214,
+         "n": 3,
+         "fraction": 0.20395201475520203
+        }
+       },
+       "R": 2.2932944777908233,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "giem/cholis_44c35636",
+     "foreground": "giem",
+     "family": "2D band edge",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_giem_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": true,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 99.59798994974874,
+       "sigmav_cm3s": 7.012803838429754e-26,
+       "chi2": 126.30056205804749,
+       "ndof": 12,
+       "chi2_nu": 10.525046838170624,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 38.02084906152518,
+         "n": 4,
+         "fraction": 0.30103467824672764
+        },
+        "10-40": {
+         "chi2": 31.852502048344356,
+         "n": 3,
+         "fraction": 0.25219604354337716
+        },
+        "40-200": {
+         "chi2": 24.96480384543436,
+         "n": 3,
+         "fraction": 0.19766185865396693
+        },
+        "gt200": {
+         "chi2": 31.46240710274359,
+         "n": 3,
+         "fraction": 0.24910741955592827
+        }
+       },
+       "R": 1.719717627471168,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "so_z6/ours",
+     "foreground": "so_z6",
+     "family": "2D band edge",
+     "set": "ours",
+     "halo_run": "r2_env_so_z6_ours_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 318.49246231155774,
+       "sigmav_cm3s": 6.832216388490123e-25,
+       "chi2": 63.40810197228361,
+       "ndof": 12,
+       "chi2_nu": 5.284008497690301,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.18772305189028,
+         "n": 4,
+         "fraction": 0.5391696327203441
+        },
+        "10-40": {
+         "chi2": 3.4357114364816637,
+         "n": 3,
+         "fraction": 0.05418410786027709
+        },
+        "40-200": {
+         "chi2": 15.456945528798416,
+         "n": 3,
+         "fraction": 0.2437692510580875
+        },
+        "gt200": {
+         "chi2": 10.32772195511324,
+         "n": 3,
+         "fraction": 0.16287700836129115
+        }
+       },
+       "R": 5.248734796791827,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "so_z6/cholis_44c35636",
+     "foreground": "so_z6",
+     "family": "2D band edge",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_so_z6_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 149.3467336683417,
+       "sigmav_cm3s": 2.9980684238880974e-25,
+       "chi2": 98.19656972804195,
+       "ndof": 12,
+       "chi2_nu": 8.18304747733683,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 33.96366813065226,
+         "n": 4,
+         "fraction": 0.3458742828259231
+        },
+        "10-40": {
+         "chi2": 16.094445535029855,
+         "n": 3,
+         "fraction": 0.16390028266368017
+        },
+        "40-200": {
+         "chi2": 43.79375166902131,
+         "n": 3,
+         "fraction": 0.44598046337371344
+        },
+        "gt200": {
+         "chi2": 4.344704393338553,
+         "n": 3,
+         "fraction": 0.04424497113668358
+        }
+       },
+       "R": 5.135751896943191,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/ours",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 278.6934673366834,
+       "sigmav_cm3s": 6.216947053271347e-25,
+       "chi2": 91.4202197645879,
+       "ndof": 12,
+       "chi2_nu": 7.618351647048992,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 48.992213847302665,
+         "n": 4,
+         "fraction": 0.5359012915683239
+        },
+        "10-40": {
+         "chi2": 5.20436884035285,
+         "n": 3,
+         "fraction": 0.056927984353509396
+        },
+        "40-200": {
+         "chi2": 26.234330427911488,
+         "n": 3,
+         "fraction": 0.28696420218050595
+        },
+        "gt200": {
+         "chi2": 10.98930664902091,
+         "n": 3,
+         "fraction": 0.12020652189766094
+        }
+       },
+       "R": 5.724347677671204,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_public",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_public",
+     "halo_run": "r2_cholis3d_ii_sa50_r12",
+     "complete": false,
+     "inadmissible": true,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 248.84422110552762,
+       "sigmav_cm3s": 4.221357515247581e-25,
+       "chi2": 9.223497898316541,
+       "ndof": 4,
+       "chi2_nu": 2.3058744745791353,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 1.5387409392449471,
+         "n": 1,
+         "fraction": 0.16682835039468008
+        },
+        "10-40": {
+         "chi2": 3.3906748778837827,
+         "n": 3,
+         "fraction": 0.3676126904634134
+        },
+        "40-200": {
+         "chi2": 4.294082081187811,
+         "n": 1,
+         "fraction": 0.4655589591419064
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 4.208720404781717,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_44c35636",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_chzb_44c35636_ii_sa50_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 109.54773869346732,
+       "sigmav_cm3s": 2.3878984633700087e-25,
+       "chi2": 150.6156122150966,
+       "ndof": 12,
+       "chi2_nu": 12.551301017924716,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 43.50500703415706,
+         "n": 4,
+         "fraction": 0.288847924822208
+        },
+        "10-40": {
+         "chi2": 44.56918162507411,
+         "n": 3,
+         "fraction": 0.29591342470808496
+        },
+        "40-200": {
+         "chi2": 57.91436246662158,
+         "n": 3,
+         "fraction": 0.3845176579962583
+        },
+        "gt200": {
+         "chi2": 4.6270610892438535,
+         "n": 3,
+         "fraction": 0.030720992473448717
+        }
+       },
+       "R": 5.5653402625845745,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_r12/cholis_a179500e",
+     "foreground": "sa50_r12",
+     "family": "v57 SA50 R12",
+     "set": "cholis_a179500e",
+     "halo_run": "r2_chzb_a179500e_ii_sa50_r12",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 398.0904522613065,
+       "sigmav_cm3s": 3.8690266690276155e-25,
+       "chi2": 2.861007357241016,
+       "ndof": 3,
+       "chi2_nu": 0.9536691190803387,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        },
+        "10-40": {
+         "chi2": 2.691571795227437,
+         "n": 3,
+         "fraction": 0.9407776559592728
+        },
+        "40-200": {
+         "chi2": 0.1694355620135791,
+         "n": 1,
+         "fraction": 0.059222344040727175
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.231299474105144,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/ours",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 368.24120603015075,
+       "sigmav_cm3s": 7.367925335042497e-25,
+       "chi2": 68.69619081437948,
+       "ndof": 12,
+       "chi2_nu": 5.724682567864956,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 45.48734792387229,
+         "n": 4,
+         "fraction": 0.6621524044438122
+        },
+        "10-40": {
+         "chi2": 5.423859219429405,
+         "n": 3,
+         "fraction": 0.07895429360974238
+        },
+        "40-200": {
+         "chi2": 9.46234690361156,
+         "n": 3,
+         "fraction": 0.13774194451595276
+        },
+        "gt200": {
+         "chi2": 8.322636767466237,
+         "n": 3,
+         "fraction": 0.12115135743049299
+        }
+       },
+       "R": 4.885351747772701,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/cholis_44c35636",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_sa0_r12_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 129.4472361809045,
+       "sigmav_cm3s": 2.650004320126018e-25,
+       "chi2": 112.75727666907648,
+       "ndof": 12,
+       "chi2_nu": 9.39643972242304,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 33.634452938290465,
+         "n": 4,
+         "fraction": 0.2982907527733389
+        },
+        "10-40": {
+         "chi2": 23.080107192853397,
+         "n": 3,
+         "fraction": 0.2046884057034262
+        },
+        "40-200": {
+         "chi2": 51.343665743828026,
+         "n": 3,
+         "fraction": 0.4553468056390985
+        },
+        "gt200": {
+         "chi2": 4.699050794104587,
+         "n": 3,
+         "fraction": 0.04167403588413638
+        }
+       },
+       "R": 5.270282762042071,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_r12/cholis_33177cef",
+     "foreground": "sa0_r12",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_33177cef",
+     "halo_run": "r2_chzb_33177cef_ii_sa0_r12",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 318.49246231155774,
+       "sigmav_cm3s": 3.408670138307794e-25,
+       "chi2": 6.100756941041492,
+       "ndof": 4,
+       "chi2_nu": 1.525189235260373,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.9004085845907546,
+         "n": 1,
+         "fraction": 0.1475896504798372
+        },
+        "10-40": {
+         "chi2": 4.104660484949283,
+         "n": 3,
+         "fraction": 0.6728116731443746
+        },
+        "40-200": {
+         "chi2": 1.0956878715014553,
+         "n": 1,
+         "fraction": 0.17959867637578833
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.618653237602618,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/ours",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 288.643216080402,
+       "sigmav_cm3s": 6.370220505617549e-25,
+       "chi2": 81.20390403911271,
+       "ndof": 12,
+       "chi2_nu": 6.766992003259393,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 41.97197326099861,
+         "n": 4,
+         "fraction": 0.5168713716126551
+        },
+        "10-40": {
+         "chi2": 4.029691415582247,
+         "n": 3,
+         "fraction": 0.04962435566695542
+        },
+        "40-200": {
+         "chi2": 24.01683045952465,
+         "n": 3,
+         "fraction": 0.29575955421991396
+        },
+        "gt200": {
+         "chi2": 11.185408903007211,
+         "n": 3,
+         "fraction": 0.13774471850047557
+        }
+       },
+       "R": 5.684341393508788,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/cholis_44c35636",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_44c35636",
+     "halo_run": "r2_env_sa50_f98_chzb44c35636_halo",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 119.49748743718592,
+       "sigmav_cm3s": 2.5672743026363428e-25,
+       "chi2": 136.4407478055007,
+       "ndof": 12,
+       "chi2_nu": 11.37006231712506,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 47.04057431331431,
+         "n": 4,
+         "fraction": 0.3447692501683711
+        },
+        "10-40": {
+         "chi2": 30.341697530215228,
+         "n": 3,
+         "fraction": 0.22238002956028932
+        },
+        "40-200": {
+         "chi2": 54.37820478775001,
+         "n": 3,
+         "fraction": 0.39854812922359045
+        },
+        "gt200": {
+         "chi2": 4.680271174221153,
+         "n": 3,
+         "fraction": 0.03430259104774904
+        }
+       },
+       "R": 5.657138185655639,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50_f98/cholis_fb69381f",
+     "foreground": "sa50_f98",
+     "family": "v57 SA50 F98 and SA0 R12",
+     "set": "cholis_fb69381f",
+     "halo_run": "r2_chzb_fb69381f_ii_sa50_f98",
+     "complete": false,
+     "inadmissible": false,
+     "bins_in_fit": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 308.54271356783914,
+       "sigmav_cm3s": 3.2075491081687986e-25,
+       "chi2": 5.732114959840582,
+       "ndof": 4,
+       "chi2_nu": 1.4330287399601456,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 0.984891201219301,
+         "n": 1,
+         "fraction": 0.17181986197406832
+        },
+        "10-40": {
+         "chi2": 3.781450538212168,
+         "n": 3,
+         "fraction": 0.6596955163504493
+        },
+        "40-200": {
+         "chi2": 0.9657732204091128,
+         "n": 1,
+         "fraction": 0.16848462167548228
+        },
+        "gt200": {
+         "chi2": 0.0,
+         "n": 0,
+         "fraction": 0.0
+        }
+       },
+       "R": 2.605064395175337,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0/ours",
+     "foreground": "sa0",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 368.24120603015075,
+       "sigmav_cm3s": 7.389647777685713e-25,
+       "chi2": 70.46615216200763,
+       "ndof": 12,
+       "chi2_nu": 5.87217934683397,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 44.15838533338982,
+         "n": 4,
+         "fraction": 0.6266609425737618
+        },
+        "10-40": {
+         "chi2": 5.062856742088319,
+         "n": 3,
+         "fraction": 0.07184806586924718
+        },
+        "40-200": {
+         "chi2": 10.119678654179454,
+         "n": 3,
+         "fraction": 0.1436104901955404
+        },
+        "gt200": {
+         "chi2": 11.125231432350049,
+         "n": 3,
+         "fraction": 0.15788050136145085
+        }
+       },
+       "R": 4.899754957401902,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa0_f98/ours",
+     "foreground": "sa0_f98",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa0_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 398.0904522613065,
+       "sigmav_cm3s": 7.765239757951514e-25,
+       "chi2": 74.76249464404707,
+       "ndof": 12,
+       "chi2_nu": 6.230207887003922,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 54.658037925394616,
+         "n": 4,
+         "fraction": 0.731089006401243
+        },
+        "10-40": {
+         "chi2": 5.93864778390662,
+         "n": 3,
+         "fraction": 0.07943351559068772
+        },
+        "40-200": {
+         "chi2": 7.966531075940547,
+         "n": 3,
+         "fraction": 0.10655785516347639
+        },
+        "gt200": {
+         "chi2": 6.1992778588052895,
+         "n": 3,
+         "fraction": 0.08291962284459303
+        }
+       },
+       "R": 4.478277579971341,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100/ours",
+     "foreground": "sa100",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 228.94472361809042,
+       "sigmav_cm3s": 5.456460769009442e-25,
+       "chi2": 149.91285913114706,
+       "ndof": 12,
+       "chi2_nu": 12.492738260928922,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 75.15477099351072,
+         "n": 4,
+         "fraction": 0.5013230447947342
+        },
+        "10-40": {
+         "chi2": 7.67838174850872,
+         "n": 3,
+         "fraction": 0.05121896675849203
+        },
+        "40-200": {
+         "chi2": 55.41302484370788,
+         "n": 3,
+         "fraction": 0.3696349010009298
+        },
+        "gt200": {
+         "chi2": 11.666681545419747,
+         "n": 3,
+         "fraction": 0.07782308744584397
+        }
+       },
+       "R": 6.039444653988904,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100_f98/ours",
+     "foreground": "sa100_f98",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100_f98",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 238.89447236180902,
+       "sigmav_cm3s": 5.726025591299247e-25,
+       "chi2": 139.22422625838698,
+       "ndof": 12,
+       "chi2_nu": 11.602018854865582,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 70.82058804696752,
+         "n": 4,
+         "fraction": 0.5086800620140004
+        },
+        "10-40": {
+         "chi2": 7.099477336224103,
+         "n": 3,
+         "fraction": 0.05099311755590687
+        },
+        "40-200": {
+         "chi2": 49.901866243100045,
+         "n": 3,
+         "fraction": 0.3584280378796066
+        },
+        "gt200": {
+         "chi2": 11.40229463209531,
+         "n": 3,
+         "fraction": 0.08189878255048609
+        }
+       },
+       "R": 5.953855186726513,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa100_r12/ours",
+     "foreground": "sa100_r12",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa100_r12",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 228.94472361809042,
+       "sigmav_cm3s": 5.472175976974169e-25,
+       "chi2": 151.37306380168644,
+       "ndof": 12,
+       "chi2_nu": 12.61442198347387,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 77.60781876984967,
+         "n": 4,
+         "fraction": 0.5126923959967113
+        },
+        "10-40": {
+         "chi2": 7.818881166028165,
+         "n": 3,
+         "fraction": 0.05165305484119464
+        },
+        "40-200": {
+         "chi2": 54.61098451120393,
+         "n": 3,
+         "fraction": 0.36077082104085356
+        },
+        "gt200": {
+         "chi2": 11.335379354604658,
+         "n": 3,
+         "fraction": 0.07488372812124036
+        }
+       },
+       "R": 6.056838919749588,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50/ours",
+     "foreground": "sa50",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 278.6934673366834,
+       "sigmav_cm3s": 6.234179902268964e-25,
+       "chi2": 88.9117741962177,
+       "ndof": 12,
+       "chi2_nu": 7.4093145163514755,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 46.90830435714252,
+         "n": 4,
+         "fraction": 0.5275825927578666
+        },
+        "10-40": {
+         "chi2": 4.809577404979863,
+         "n": 3,
+         "fraction": 0.054093818827253386
+        },
+        "40-200": {
+         "chi2": 25.939172935641857,
+         "n": 3,
+         "fraction": 0.29174058408054243
+        },
+        "gt200": {
+         "chi2": 11.254719498453476,
+         "n": 3,
+         "fraction": 0.12658300433433764
+        }
+       },
+       "R": 5.740215083054246,
+       "at_grid_edge": false
+      }
+     }
+    },
+    {
+     "id": "sa50std/ours",
+     "foreground": "sa50std",
+     "family": "v57 other",
+     "set": "ours",
+     "halo_run": "r2_g3d_own_sa50std",
+     "complete": true,
+     "inadmissible": false,
+     "bins_in_fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "admissibility": "admissible (decided 30 Oct 2026)",
+     "fits": {
+      "WWZZ": {
+       "m_GeV": 308.54271356783914,
+       "sigmav_cm3s": 6.863690034031108e-25,
+       "chi2": 71.1752760949421,
+       "ndof": 12,
+       "chi2_nu": 5.931273007911842,
+       "chi2_by_range": {
+        "le7.3": {
+         "chi2": 34.79341804741921,
+         "n": 4,
+         "fraction": 0.488841349923358
+        },
+        "10-40": {
+         "chi2": 3.885406577185581,
+         "n": 3,
+         "fraction": 0.054589272994217265
+        },
+        "40-200": {
+         "chi2": 21.43857928050992,
+         "n": 3,
+         "fraction": 0.30120823489202314
+        },
+        "gt200": {
+         "chi2": 11.0578721898274,
+         "n": 3,
+         "fraction": 0.1553611421904017
+        }
+       },
+       "R": 5.574460101526613,
+       "at_grid_edge": false
+      }
+     }
+    }
+   ]
+  }
+ }
+}

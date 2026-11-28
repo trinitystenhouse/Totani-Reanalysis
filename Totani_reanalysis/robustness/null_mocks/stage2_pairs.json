@@ -1,0 +1,17 @@
+{
+ "rule": "for each fitter, the pair with the largest signed mean k04-k06 induced halo coefficient (Stage 1)",
+ "pairs": [
+  [
+   "fig6_chz",
+   "ours"
+  ],
+  [
+   "giem",
+   "chz"
+  ]
+ ],
+ "mean_halo": [
+  0.3285199701786041,
+  0.18351315458615622
+ ]
+}

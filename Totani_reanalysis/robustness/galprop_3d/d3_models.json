@@ -1,0 +1,58 @@
+{
+ "sa0": {
+  "fb_neg": "fb_neg_v57_sa0",
+  "fb_pos": "fb_pos_v57_sa0",
+  "gas": "gas_v57_sa0_psf",
+  "ics": "ics_v57_sa0_psf",
+  "own_fit_run": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa0",
+  "own_fit_seed": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa0",
+  "templates": {
+   "fb_neg_v57_sa0": "a8c2797fe12a7f58b30250265705c750",
+   "fb_pos_v57_sa0": "4699927eb43c93d717286c99e99d2152",
+   "gas_v57_sa0_psf": "bd333420ead52eff9cf3057f4c8678c8",
+   "ics_v57_sa0_psf": "90ecd772e9b31fc7cc1516d51cfd725b"
+  }
+ },
+ "sa0_r12": {
+  "fb_neg": "fb_neg_v57_sa0_r12",
+  "fb_pos": "fb_pos_v57_sa0_r12",
+  "gas": "gas_v57_sa0_r12_psf",
+  "ics": "ics_v57_sa0_r12_psf",
+  "own_fit_run": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa0_r12",
+  "own_fit_seed": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa0_r12",
+  "templates": {
+   "fb_neg_v57_sa0_r12": "a6597fa0fc1959fc294bd1bc00f79975",
+   "fb_pos_v57_sa0_r12": "4cc31e4837e4416d760a1e89e8295fd2",
+   "gas_v57_sa0_r12_psf": "e1900906e8a287417e6c3066b6a3b439",
+   "ics_v57_sa0_r12_psf": "aec1e785c03cde4ad62820f16cdff4d1"
+  }
+ },
+ "sa50_f98": {
+  "fb_neg": "fb_neg_v57_sa50_f98",
+  "fb_pos": "fb_pos_v57_sa50_f98",
+  "gas": "gas_v57_sa50_f98_psf",
+  "ics": "ics_v57_sa50_f98_psf",
+  "own_fit_run": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa50_f98",
+  "own_fit_seed": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa50_f98",
+  "templates": {
+   "fb_neg_v57_sa50_f98": "1ffeeb916a456385a44ffdba06aa2a00",
+   "fb_pos_v57_sa50_f98": "19ed9172033c31ace8f420ea61658960",
+   "gas_v57_sa50_f98_psf": "3de34ff391bcf1839fea29f3174a06aa",
+   "ics_v57_sa50_f98_psf": "3186c8b2dacfc18db0ae8a1cf72895ed"
+  }
+ },
+ "sa50_r12": {
+  "fb_neg": "fb_neg_v57_sa50_r12",
+  "fb_pos": "fb_pos_v57_sa50_r12",
+  "gas": "gas_v57_sa50_r12_psf",
+  "ics": "ics_v57_sa50_r12_psf",
+  "own_fit_run": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa50_r12",
+  "own_fit_seed": "Totani_reanalysis/mcmc/pixelwise_r2/r2_g3d_own_sa50_r12",
+  "templates": {
+   "fb_neg_v57_sa50_r12": "324aa7bcee689bec811a6e3bb3aa3162",
+   "fb_pos_v57_sa50_r12": "1f9217f1e1586a87849e656aed662dff",
+   "gas_v57_sa50_r12_psf": "91df03a593a3c9ddc20f22daca179850",
+   "ics_v57_sa50_r12_psf": "735a3f2f87c90e6686ecbc32640f7e14"
+  }
+ }
+}

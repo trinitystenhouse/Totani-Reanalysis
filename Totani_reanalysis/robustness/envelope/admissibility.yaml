@@ -1,0 +1,13 @@
+# Admissibility labels for the envelope table (the scope note Sec. 1, PROPOSED rule, the decision log).
+# the authors edits this file. Lookup order for a member: `members` (id "<foreground>/<set>"), then `sets`, then
+# `foregrounds`, then `default`. A label starting "not admissible" drops the member from the quoted range (it stays
+# in the table). Nothing is excluded for giving a small halo.
+default: "admissible (decided 30 Oct 2026)"
+members: {}
+sets:
+  cholis_public: "not admissible for the range (decided 30 Oct 2026): the preliminary public maps are superseded by the production-grade rendering of the same set; kept as a cross-check row"
+foregrounds:
+  giem: "not admissible (decided 29 Oct 2026): GIEM's non-template components were fitted to LAT residuals, so it may already contain part of the excess and would double count it; shown in the table, outside the quoted range"
+# Examples of what can go here once decided (not active):
+#   sets:        {cholis_public: "cross-check row, PROPOSED"}
+#   foregrounds: {giem: "admissible, PROPOSED (GIEM non-template patches were fitted to LAT residuals)"}

@@ -1,0 +1,772 @@
+{
+ "spectrum": "cholis_ii_k03_07",
+ "spectrum_file": "robustness/cholis_bubbles/dm_limits/spectra/cholis_ii_k03_07.halo.npz",
+ "provenance": {
+  "schema": "halo_spectrum/1",
+  "spectrum_id": "cholis_ii_k03_07",
+  "created": "2026-10-28T02:03:24",
+  "git_commit": "a8b9290",
+  "exporter": "halo_spectrum.py",
+  "parts": [
+   {
+    "run": "r2_cholis_ii_data",
+    "bins": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "template_set": "fig6 with fb_pos / fb_neg replaced by the Cholis, Hu & Zhong (2026) Flat Bubbles (edges E), Inner Bubbles and Cocoons (public 0.25 deg maps)",
+    "foreground": "2D GALPROP v54 foregrounds (Ackermann et al. 2012 baseline, published fig6 model)",
+    "kind": "pixelwise MCMC"
+   }
+  ],
+  "bins_present": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "bins_absent": [
+   0,
+   1,
+   2,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "splice": false,
+  "splice_note": "",
+  "mask": "mask_sources_combined_edep.fits",
+  "foreground": "2D GALPROP v54 foregrounds (Ackermann et al. 2012 baseline, published fig6 model)",
+  "galprop": "2D",
+  "n_tau": {
+   "k03": 60.2,
+   "k04": 52.5,
+   "k05": 50.7,
+   "k06": 59.8,
+   "k07": 59.3
+  },
+  "n_tau_source": {
+   "k03": "laptop log r2_cholis_ii_data_k03.log",
+   "k04": "log r2_latband.o9999590.22",
+   "k05": "log r2_latband.o9999590.23",
+   "k06": "log r2_latband.o9999590.24",
+   "k07": "log r2_latband.o9999590.25"
+  },
+  "n_tau_chain_estimate_info_only": {
+   "k03": 170.7,
+   "k04": 95.4,
+   "k05": 90.1,
+   "k06": 176.1,
+   "k07": 112.6
+  },
+  "provisional": false,
+  "unconverged_bins": [],
+  "convention": "pole E2dN/dE = f * iso_target_e2 [MeV cm-2 s-1 sr-1], J_pole = 8.93e14 Msun2 kpc-5, point fit from stored f_p16/f_p50/f_p84, draws from cleaned chains",
+  "labels": "statistical only, template-level, 2D GALPROP v54 foregrounds (Ackermann et al. 2012 baseline, published fig6 model)",
+  "notes": ""
+ },
+ "bins_requested": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "row_tags": [
+  "bins k03-k07 only"
+ ],
+ "labels": "statistical only, template-level, 2D GALPROP v54 foregrounds (Ackermann et al. 2012 baseline, published fig6 model). bins k03-k07 only",
+ "method": "the scope note, approved 28 Oct 2026: J-only band, published foreground leg quoted beside, pixelwise fig6 baseline, no re-anchoring",
+ "wwzz_ratio": 1.21,
+ "results": {
+  "bb": {
+   "channel": "bb",
+   "m": 616.9849243164062,
+   "sigmav": 4.310187421419187e-25,
+   "chi2": 4.932165445313577,
+   "ndof": 4,
+   "chi2_nu": 1.2330413613283941,
+   "ul_dsph": 1.5853143109006548e-25,
+   "R": 2.7188219974942807,
+   "chi2_by_range": {
+    "le7.3": {
+     "chi2": 0.07877340398442872,
+     "n": 1
+    },
+    "10-40": {
+     "chi2": 4.274977566713743,
+     "n": 3
+    },
+    "40-200": {
+     "chi2": 0.5784144746154045,
+     "n": 1
+    },
+    "gt200": {
+     "chi2": 0.0,
+     "n": 0
+    }
+   },
+   "pulls": [
+    -0.2806660007632359,
+    0.5347297126151794,
+    -1.2044242854062148,
+    1.5932369070178984,
+    -0.7605356497991429
+   ],
+   "bins_used": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "m_interval_dchi2_1": [
+    507.5376892089844,
+    736.3818969726562
+   ],
+   "boost": 19.59176100645085,
+   "cmb": {
+    "f_eff_table": 0.2070302498994472,
+    "sigmav_bound_table": 9.536537577341598e-25,
+    "f_eff_critical": 0.458066335584641,
+    "f_eff_fixed": 0.21,
+    "sigmav_bound_fixed": 9.40167503720238e-25,
+    "ratio_to_bound_table": 0.4519656517329735
+   },
+   "band_J_only": [
+    1.5195763942997365,
+    4.864509005133123
+   ],
+   "published_foreground_leg": {
+    "frac_lo": 0.375,
+    "frac_hi": 1.32,
+    "file": "Totani_reanalysis/results/global-systematics/systematics_science_band.txt",
+    "published_total_band": [
+     1.6,
+     9.8
+    ],
+    "note": "15-model envelope with our bubble templates, quoted beside, not multiplied into the band of a new spectrum"
+   },
+   "stat": {
+    "n_draws": 5000,
+    "m_p16_p50_p84": [
+     497.58795166015625,
+     616.9849243164062,
+     756.2814331054688
+    ],
+    "sigmav_p16_p50_p84": [
+     3.344151273635793e-25,
+     4.248629748672175e-25,
+     5.466255670767479e-25
+    ],
+    "R_p16_p50_p84": [
+     2.59541290399105,
+     2.8681986575507077,
+     3.1696651748296842
+    ],
+    "note": "statistical only, draws from the cleaned chains, independent across bins"
+   }
+  },
+  "WW": {
+   "channel": "WW",
+   "m": 447.8392028808594,
+   "sigmav": 4.298842365885829e-25,
+   "chi2": 4.717913695501719,
+   "ndof": 4,
+   "chi2_nu": 1.1794784238754297,
+   "ul_dsph": 1.9240627907716208e-25,
+   "R": 2.2342526379619,
+   "chi2_by_range": {
+    "le7.3": {
+     "chi2": 0.008708877186831245,
+     "n": 1
+    },
+    "10-40": {
+     "chi2": 4.354871371309329,
+     "n": 3
+    },
+    "40-200": {
+     "chi2": 0.3543334470055571,
+     "n": 1
+    },
+    "gt200": {
+     "chi2": 0.0,
+     "n": 0
+    }
+   },
+   "pulls": [
+    -0.09332136511448622,
+    0.5964137816848126,
+    -1.3888270756402137,
+    1.4388611212672342,
+    -0.5952591427315981
+   ],
+   "bins_used": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "m_interval_dchi2_1": [
+    368.2412109375,
+    557.2864379882812
+   ],
+   "boost": 19.540192572208312,
+   "cmb": {
+    "f_eff_table": 0.1764918267738788,
+    "sigmav_bound_table": 8.119840308836612e-25,
+    "f_eff_critical": 0.33336543358538456,
+    "f_eff_fixed": 0.18,
+    "sigmav_bound_fixed": 7.961585828993055e-25,
+    "ratio_to_bound_table": 0.5294244963423124
+   },
+   "band_J_only": [
+    1.2487458063373862,
+    3.997518810398312
+   ],
+   "published_foreground_leg": {
+    "frac_lo": 0.341,
+    "frac_hi": 1.314,
+    "file": "Totani_reanalysis/results/global-systematics/systematics_science_band_WW.txt",
+    "published_total_band": [
+     1.2,
+     7.7
+    ],
+    "note": "15-model envelope with our bubble templates, quoted beside, not multiplied into the band of a new spectrum"
+   },
+   "stat": {
+    "n_draws": 5000,
+    "m_p16_p50_p84": [
+     348.3417053222656,
+     447.8392028808594,
+     557.2864379882812
+    ],
+    "sigmav_p16_p50_p84": [
+     3.3463573124188457e-25,
+     4.332995802272322e-25,
+     5.771533367468688e-25
+    ],
+    "R_p16_p50_p84": [
+     2.058771006133355,
+     2.248338162618002,
+     2.4517275689436957
+    ],
+    "note": "statistical only, draws from the cleaned chains, independent across bins"
+   }
+  },
+  "WWZZ": {
+   "channel": "WWZZ",
+   "m": 487.63818359375,
+   "sigmav": 4.696247455267183e-25,
+   "chi2": 4.702627371688126,
+   "ndof": 4,
+   "chi2_nu": 1.1756568429220315,
+   "ul_dsph": 2.3081933079310955e-25,
+   "R": 2.034598852327743,
+   "chi2_by_range": {
+    "le7.3": {
+     "chi2": 0.01560946462659259,
+     "n": 1
+    },
+    "10-40": {
+     "chi2": 4.37419315241526,
+     "n": 3
+    },
+    "40-200": {
+     "chi2": 0.3128247546462744,
+     "n": 1
+    },
+    "gt200": {
+     "chi2": 0.0,
+     "n": 0
+    }
+   },
+   "pulls": [
+    -0.12493784305242583,
+    0.5895737329277477,
+    -1.3847508147352288,
+    1.4522607021285885,
+    -0.5593073883351394
+   ],
+   "bins_used": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "m_interval_dchi2_1": [
+    398.0904541015625,
+    607.03515625
+   ],
+   "boost": 21.34657934212356,
+   "cmb": {
+    "f_eff_table": 0.17218359204099953,
+    "sigmav_bound_table": 9.062664850948369e-25,
+    "f_eff_critical": 0.3322742684161267,
+    "ratio_to_bound_table": 0.5181971895138262
+   },
+   "band_J_only": [
+    1.1371573389931269,
+    3.640298794148124
+   ],
+   "stat": {
+    "n_draws": 5000,
+    "m_p16_p50_p84": [
+     388.1407165527344,
+     487.63818359375,
+     616.9849243164062
+    ],
+    "sigmav_p16_p50_p84": [
+     3.628381632696341e-25,
+     4.654661942725688e-25,
+     6.214458867851523e-25
+    ],
+    "R_p16_p50_p84": [
+     2.0400325539236555,
+     2.22966180058625,
+     2.4288053610779126
+    ],
+    "note": "statistical only, draws from the cleaned chains, independent across bins"
+   }
+  },
+  "tautau": {
+   "channel": "tautau",
+   "m": 79.69849395751953,
+   "sigmav": 7.015625100360459e-26,
+   "chi2": 15.470429021599989,
+   "ndof": 4,
+   "chi2_nu": 3.867607255399997,
+   "ul_dsph": 4.333793393774113e-26,
+   "R": 1.6188185413820235,
+   "chi2_by_range": {
+    "le7.3": {
+     "chi2": 3.6332264868181703,
+     "n": 1
+    },
+    "10-40": {
+     "chi2": 3.566493699819926,
+     "n": 3
+    },
+    "40-200": {
+     "chi2": 8.270708834961892,
+     "n": 1
+    },
+    "gt200": {
+     "chi2": 0.0,
+     "n": 0
+    }
+   },
+   "pulls": [
+    -1.906102433453714,
+    0.5189542196839569,
+    -0.07301610712851264,
+    1.8143452994928884,
+    -2.875884009302512
+   ],
+   "bins_used": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "m_interval_dchi2_1": [
+    79.69849395751953,
+    89.64823913574219
+   ],
+   "boost": 3.188920500163845,
+   "cmb": {
+    "f_eff_table": 0.14403958862050578,
+    "sigmav_bound_table": 1.770590870930571e-25,
+    "f_eff_critical": 0.3635245284856497,
+    "ratio_to_bound_table": 0.3962307281451898
+   },
+   "band_J_only": [
+    0.9047736278454283,
+    2.8963857801234694
+   ],
+   "stat": {
+    "n_draws": 5000,
+    "m_p16_p50_p84": [
+     59.79899597167969,
+     79.69849395751953,
+     89.64823913574219
+    ],
+    "sigmav_p16_p50_p84": [
+     5.518181655057001e-26,
+     7.075093689100771e-26,
+     8.633831672743564e-26
+    ],
+    "R_p16_p50_p84": [
+     1.5277109898126366,
+     1.6552337976747618,
+     1.7913365209899264
+    ],
+    "note": "statistical only, draws from the cleaned chains, independent across bins"
+   }
+  }
+ },
+ "reference": {
+  "spectrum": "fig6_published",
+  "results": {
+   "bb": {
+    "channel": "bb",
+    "m": 497.58795166015625,
+    "sigmav": 7.0724547877709375e-25,
+    "chi2": 5.331095219092716,
+    "ndof": 4,
+    "chi2_nu": 1.332773804773179,
+    "ul_dsph": 1.101244390501517e-25,
+    "R": 6.422239104028558,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 0.6954365157270339,
+      "n": 1
+     },
+     "10-40": {
+      "chi2": 2.885188290759237,
+      "n": 3
+     },
+     "40-200": {
+      "chi2": 1.7504704126064452,
+      "n": 1
+     },
+     "gt200": {
+      "chi2": 0.0,
+      "n": 0
+     }
+    },
+    "pulls": [
+     -0.8339283636662288,
+     0.4689320765572691,
+     -0.2674784517966376,
+     1.6105111847358895,
+     -1.323053442838363
+    ],
+    "bins_used": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "m_interval_dchi2_1": [
+     467.73870849609375,
+     527.4371948242188
+    ],
+    "boost": 32.14752176259517,
+    "cmb": {
+     "f_eff_table": 0.2076137692099221,
+     "sigmav_bound_table": 7.669440477729176e-25,
+     "f_eff_critical": 0.22513844104959596,
+     "f_eff_fixed": 0.21,
+     "sigmav_bound_fixed": 7.582292596726191e-25,
+     "ratio_to_bound_table": 0.9221604637663218
+    },
+    "band_J_only": [
+     3.589452693123951,
+     11.49065293110669
+    ],
+    "published_foreground_leg": {
+     "frac_lo": 0.375,
+     "frac_hi": 1.32,
+     "file": "Totani_reanalysis/results/global-systematics/systematics_science_band.txt",
+     "published_total_band": [
+      1.6,
+      9.8
+     ],
+     "note": "15-model envelope with our bubble templates, quoted beside, not multiplied into the band of a new spectrum"
+    },
+    "stat": {
+     "n_draws": 5000,
+     "m_p16_p50_p84": [
+      457.7889404296875,
+      497.58795166015625,
+      537.386962890625
+     ],
+     "sigmav_p16_p50_p84": [
+      6.399858222803825e-25,
+      7.019138473169988e-25,
+      7.671286499273182e-25
+     ],
+     "R_p16_p50_p84": [
+      6.065306723088226,
+      6.301058778252948,
+      6.5258955096804385
+     ],
+     "note": "statistical only, draws from the cleaned chains, independent across bins"
+    }
+   },
+   "WW": {
+    "channel": "WW",
+    "m": 348.3417053222656,
+    "sigmav": 6.841190417704448e-25,
+    "chi2": 3.3067010042746317,
+    "ndof": 4,
+    "chi2_nu": 0.8266752510686579,
+    "ul_dsph": 1.4191808375828834e-25,
+    "R": 4.8205205682992505,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 0.0011248896683432375,
+      "n": 1
+     },
+     "10-40": {
+      "chi2": 2.6077676805141072,
+      "n": 3
+     },
+     "40-200": {
+      "chi2": 0.6978084340921811,
+      "n": 1
+     },
+     "gt200": {
+      "chi2": 0.0,
+      "n": 0
+     }
+    },
+    "pulls": [
+     0.0335393748949386,
+     0.4252044153812851,
+     -0.984716502174602,
+     1.2071877633572103,
+     -0.8353492886764081
+    ],
+    "bins_used": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "m_interval_dchi2_1": [
+     338.3919677734375,
+     378.1909484863281
+    ],
+    "boost": 31.09632008047476,
+    "cmb": {
+     "f_eff_table": 0.1759864971821072,
+     "sigmav_bound_table": 6.333971497130192e-25,
+     "f_eff_critical": 0.16293852224117505,
+     "f_eff_fixed": 0.18,
+     "sigmav_bound_fixed": 6.192741427951388e-25,
+     "ratio_to_bound_table": 1.0800791289957759
+    },
+    "band_J_only": [
+     2.694236426869759,
+     8.624862435103376
+    ],
+    "published_foreground_leg": {
+     "frac_lo": 0.341,
+     "frac_hi": 1.314,
+     "file": "Totani_reanalysis/results/global-systematics/systematics_science_band_WW.txt",
+     "published_total_band": [
+      1.2,
+      7.7
+     ],
+     "note": "15-model envelope with our bubble templates, quoted beside, not multiplied into the band of a new spectrum"
+    },
+    "stat": {
+     "n_draws": 5000,
+     "m_p16_p50_p84": [
+      328.44219970703125,
+      348.3417053222656,
+      388.1407165527344
+     ],
+     "sigmav_p16_p50_p84": [
+      6.361037769793523e-25,
+      6.927504145660728e-25,
+      7.605194384858885e-25
+     ],
+     "R_p16_p50_p84": [
+      4.592165448574931,
+      4.769664970289709,
+      4.942546189160932
+     ],
+     "note": "statistical only, draws from the cleaned chains, independent across bins"
+    }
+   },
+   "WWZZ": {
+    "channel": "WWZZ",
+    "m": 388.1407165527344,
+    "sigmav": 7.645202546912951e-25,
+    "chi2": 3.19347318606685,
+    "ndof": 4,
+    "chi2_nu": 0.7983682965167125,
+    "ul_dsph": 1.6592288237456265e-25,
+    "R": 4.607684267233429,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 0.0398849158527282,
+      "n": 1
+     },
+     "10-40": {
+      "chi2": 2.917983256878693,
+      "n": 3
+     },
+     "40-200": {
+      "chi2": 0.23560501333542863,
+      "n": 1
+     },
+     "gt200": {
+      "chi2": 0.0,
+      "n": 0
+     }
+    },
+    "pulls": [
+     -0.19971208239044577,
+     0.324867525141904,
+     -0.9559534428641528,
+     1.3778959913807138,
+     -0.48539160822518207
+    ],
+    "bins_used": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "m_interval_dchi2_1": [
+     358.29144287109375,
+     408.0401916503906
+    ],
+    "boost": 34.75092066778614,
+    "cmb": {
+     "f_eff_table": 0.17186665452382527,
+     "sigmav_bound_table": 7.226825333919377e-25,
+     "f_eff_critical": 0.16246139789589698,
+     "ratio_to_bound_table": 1.0578922547124399
+    },
+    "band_J_only": [
+     2.5752801218053727,
+     8.24405629769971
+    ],
+    "stat": {
+     "n_draws": 5000,
+     "m_p16_p50_p84": [
+      348.3417053222656,
+      378.1909484863281,
+      408.0401916503906
+     ],
+     "sigmav_p16_p50_p84": [
+      6.847993485325284e-25,
+      7.514404824829205e-25,
+      8.180926499877584e-25
+     ],
+     "R_p16_p50_p84": [
+      4.5124409424784515,
+      4.697129528978586,
+      4.879617957561632
+     ],
+     "note": "statistical only, draws from the cleaned chains, independent across bins"
+    }
+   },
+   "tautau": {
+    "channel": "tautau",
+    "m": 69.74874114990234,
+    "sigmav": 1.255619933619584e-25,
+    "chi2": 86.07055807282839,
+    "ndof": 4,
+    "chi2_nu": 21.517639518207098,
+    "ul_dsph": 3.730229405920405e-26,
+    "R": 3.3660662575517106,
+    "chi2_by_range": {
+     "le7.3": {
+      "chi2": 22.87173907438015,
+      "n": 1
+     },
+     "10-40": {
+      "chi2": 9.354265392356956,
+      "n": 3
+     },
+     "40-200": {
+      "chi2": 53.84455360609129,
+      "n": 1
+     },
+     "gt200": {
+      "chi2": 0.0,
+      "n": 0
+     }
+    },
+    "pulls": [
+     -4.782440702651749,
+     1.0589889221923425,
+     2.74300314229197,
+     0.8418679328773808,
+     -7.337884818262773
+    ],
+    "bins_used": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "m_interval_dchi2_1": [
+     69.74874114990234,
+     69.74874114990234
+    ],
+    "boost": 5.707363334634472,
+    "cmb": {
+     "f_eff_table": 0.14543265776941625,
+     "sigmav_bound_table": 1.534703244119798e-25,
+     "f_eff_critical": 0.17775758866481114,
+     "ratio_to_bound_table": 0.8181516123266701
+    },
+    "band_J_only": [
+     1.8813275864836005,
+     6.0225566943425815
+    ],
+    "stat": {
+     "n_draws": 5000,
+     "m_p16_p50_p84": [
+      69.74874114990234,
+      69.74874114990234,
+      79.69849395751953
+     ],
+     "sigmav_p16_p50_p84": [
+      1.1841495115071203e-25,
+      1.2676814711416802e-25,
+      1.4545137983121988e-25
+     ],
+     "R_p16_p50_p84": [
+      3.2735413062519445,
+      3.373881268158863,
+      3.472882894811561
+     ],
+     "note": "statistical only, draws from the cleaned chains, independent across bins"
+    }
+   }
+  }
+ },
+ "ratio_to_reference": {
+  "bb": {
+   "R": 0.42334487294140316,
+   "sigmav": 0.6094330116994147,
+   "m": 1.2399514945205024
+  },
+  "WW": {
+   "R": 0.4634878342091955,
+   "sigmav": 0.6283763648444535,
+   "m": 1.2856318839759495
+  },
+  "WWZZ": {
+   "R": 0.44156646469819166,
+   "sigmav": 0.6142737784185295,
+   "m": 1.2563438021259423
+  },
+  "tautau": {
+   "R": 0.48092295799294876,
+   "sigmav": 0.5587379518686415,
+   "m": 1.142651360348331
+  }
+ }
+}

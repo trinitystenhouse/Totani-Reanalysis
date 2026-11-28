@@ -1,0 +1,198 @@
+{
+ "what": "key-by-key diff, ours (v57 galdef as run) vs Porter et al. 2017 published v56 galdef",
+ "pairs": {
+  "sa0std": {
+   "ours": "galdef/galdef_57_3Dgas_0_arms_std_final_nf",
+   "ours_md5": "135d6ff7f8f4684bd567735d4711e8e0",
+   "published": "published/galdef_56_3Dgas_0_arms_std_final_nf",
+   "published_md5": "c7b005ba212dcc422a97906aa74c1506",
+   "n_differing_keys": 12,
+   "differences": [
+    {
+     "key": "B_field_name",
+     "ours_v57": "galprop_original",
+     "published_v56": null,
+     "flag": true
+    },
+    {
+     "key": "B_field_parameters",
+     "ours_v57": "5e-6 10 2 0 0 0 0 0",
+     "published_v56": null,
+     "flag": true
+    },
+    {
+     "key": "E_gamma_max",
+     "ours_v57": "1.e6",
+     "published_v56": "3.162e5",
+     "flag": true
+    },
+    {
+     "key": "H2_xmlFilename",
+     "ours_v57": "galprop/downloads/PJM_ApJ_846_67_2017_and_JPM_ApJ_856_61_2018_data_files/spl_ehb_fw2_r2_4a_t2_CO_model.xml",
+     "published_v56": "/where/they/are/installed/spl_ehb_fw2_r2_4a_t2_CO_model.xml",
+     "flag": false
+    },
+    {
+     "key": "HI_xmlFilename",
+     "ours_v57": "galprop/downloads/PJM_ApJ_846_67_2017_and_JPM_ApJ_856_61_2018_data_files/spl_ehb_fw2_r2_4a_t2_HI_model.xml",
+     "published_v56": "/where/they/are/installed/spl_ehb_fw2_r2_4a_t2_HI_model.xml",
+     "flag": false
+    },
+    {
+     "key": "IC_isotropic",
+     "ours_v57": "1",
+     "published_v56": "0",
+     "flag": true
+    },
+    {
+     "key": "bremss",
+     "ours_v57": "1",
+     "published_v56": "0",
+     "flag": true
+    },
+    {
+     "key": "gamma_rays",
+     "ours_v57": "2",
+     "published_v56": "0",
+     "flag": false
+    },
+    {
+     "key": "healpix_order",
+     "ours_v57": "7",
+     "published_v56": "8",
+     "flag": false
+    },
+    {
+     "key": "output_gcr_full",
+     "ours_v57": "0",
+     "published_v56": "1",
+     "flag": false
+    },
+    {
+     "key": "pi0_decay",
+     "ours_v57": "3",
+     "published_v56": "0",
+     "flag": false
+    },
+    {
+     "key": "source_class_files",
+     "ours_v57": "galprop/runs/pjm_fixed/sourceClass_3Disrf_std.pars",
+     "published_v56": "/where/they/are/installed/sourceClass_3Disrf_std.pars",
+     "flag": false
+    }
+   ]
+  },
+  "sa50std": {
+   "ours": "galdef/galdef_57_3Dgas_50_arms_std_final_nf",
+   "ours_md5": "de0c53801805cffaeddb5245e0525ee9",
+   "published": "published/galdef_56_3Dgas_50_arms_std_final_nf",
+   "published_md5": "4db433706a707de482f37c19a373b360",
+   "n_differing_keys": 12,
+   "differences": [
+    {
+     "key": "B_field_name",
+     "ours_v57": "galprop_original",
+     "published_v56": null,
+     "flag": true
+    },
+    {
+     "key": "B_field_parameters",
+     "ours_v57": "5e-6 10 2 0 0 0 0 0",
+     "published_v56": null,
+     "flag": true
+    },
+    {
+     "key": "E_gamma_max",
+     "ours_v57": "1.e6",
+     "published_v56": "3.162e5",
+     "flag": true
+    },
+    {
+     "key": "H2_xmlFilename",
+     "ours_v57": "galprop/downloads/PJM_ApJ_846_67_2017_and_JPM_ApJ_856_61_2018_data_files/spl_ehb_fw2_r2_4a_t2_CO_model.xml",
+     "published_v56": "/where/they/are/installed/spl_ehb_fw2_r2_4a_t2_CO_model.xml",
+     "flag": false
+    },
+    {
+     "key": "HI_xmlFilename",
+     "ours_v57": "galprop/downloads/PJM_ApJ_846_67_2017_and_JPM_ApJ_856_61_2018_data_files/spl_ehb_fw2_r2_4a_t2_HI_model.xml",
+     "published_v56": "/where/they/are/installed/spl_ehb_fw2_r2_4a_t2_HI_model.xml",
+     "flag": false
+    },
+    {
+     "key": "IC_isotropic",
+     "ours_v57": "1",
+     "published_v56": "0",
+     "flag": true
+    },
+    {
+     "key": "bremss",
+     "ours_v57": "1",
+     "published_v56": "0",
+     "flag": true
+    },
+    {
+     "key": "gamma_rays",
+     "ours_v57": "2",
+     "published_v56": "0",
+     "flag": false
+    },
+    {
+     "key": "healpix_order",
+     "ours_v57": "7",
+     "published_v56": "8",
+     "flag": false
+    },
+    {
+     "key": "output_gcr_full",
+     "ours_v57": "0",
+     "published_v56": "1",
+     "flag": false
+    },
+    {
+     "key": "pi0_decay",
+     "ours_v57": "3",
+     "published_v56": "0",
+     "flag": false
+    },
+    {
+     "key": "source_class_files",
+     "ours_v57": "galprop/runs/pjm_fixed/sourceClass_3Disrf_std_50_arms.pars",
+     "published_v56": "/where/they/are/installed/sourceClass_3Disrf_std_50_arms.pars",
+     "flag": false
+    }
+   ]
+  }
+ },
+ "source_class_files": {
+  "sourceClass_3Disrf_std.pars": {
+   "ours_md5": "51348160004483155d83560ea62cc23f",
+   "published_md5": "1ba7c93cde7c59429a0928ba3af9c1bf",
+   "n_differing_keys": 1,
+   "differences": [
+    {
+     "key": "galstructXMLfile",
+     "ours_v57": "galprop/downloads/PJM_ApJ_846_67_2017_and_JPM_ApJ_856_61_2018_data_files/3Disrf_0_arms.xml",
+     "published_v56": "/where/they/are/installed/3Disrf_0_arms.xml",
+     "flag": false
+    }
+   ]
+  },
+  "sourceClass_3Disrf_std_50_arms.pars": {
+   "ours_md5": "21d5a1fc19e2ba40fd904e52004f323b",
+   "published_md5": "41e4b9c1ce20c0b9d4a64185e754785e",
+   "n_differing_keys": 1,
+   "differences": [
+    {
+     "key": "galstructXMLfile",
+     "ours_v57": "galprop/downloads/PJM_ApJ_846_67_2017_and_JPM_ApJ_856_61_2018_data_files/3Disrf_50_arms.xml",
+     "published_v56": "/where/they/are/installed/3Disrf_50_arms.xml",
+     "flag": false
+    }
+   ]
+  }
+ },
+ "script": "reftest_trace.py",
+ "script_md5": "bf0cb2b601bf6fa51bd1393bb15b6d14",
+ "command": "reftest_trace.py galdef --pull-dir ../../../cluster/cluster_pull_2026-11-23_reftest --out reftest_galdef_diff_2026-11-23.json"
+}

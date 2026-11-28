@@ -1,0 +1,57 @@
+{
+ "model": "sa50_r12",
+ "cholis_template_set": "PRELIMINARY Cholis template set: their public Zenodo maps (0.25 deg, Cocoons and Inner made on 1 deg pixels, one spectral shape) of their full set, Flat Bubbles (edges E), Inner Bubbles, Cocoons",
+ "runs": {
+  "1_nohalo_cholis": "r2_cholis3d_ii_nohalo_sa50_r12",
+  "2_nohalo_ours": "r2_g3d_nohalo_sa50_r12",
+  "3_halo_cholis": "r2_cholis3d_ii_sa50_r12",
+  "4_halo_ours": "r2_g3d_own_sa50_r12"
+ },
+ "statistic": "2 Delta lnL from loglike_ml (positive = the first fit is better); a diagnostic, never a significance. Our bubbles: 2 templates per bin, Cholis: 3 per bin; halo: 1 per bin",
+ "comparisons": {
+  "halo_pref_prelim_cholis_set (3 vs 1)": {
+   "per_bin": {
+    "k03": 315.5625,
+    "k04": 189.3125,
+    "k05": 161.4375,
+    "k06": 56.734375,
+    "k07": 40.1171875
+   },
+   "sum_10_40_GeV": 407.484375,
+   "missing": []
+  },
+  "halo_pref_our_bubbles (4 vs 2)": {
+   "per_bin": {
+    "k03": 729.875,
+    "k04": 566.125,
+    "k05": 446.6875,
+    "k06": 208.078125,
+    "k07": 118.078125
+   },
+   "sum_10_40_GeV": 1220.890625,
+   "missing": []
+  },
+  "ours_minus_prelim_cholis_nohalo (2 vs 1)": {
+   "per_bin": {
+    "k03": 232.4375,
+    "k04": -202.625,
+    "k05": -186.21875,
+    "k06": -149.125,
+    "k07": -63.0390625
+   },
+   "sum_10_40_GeV": -537.96875,
+   "missing": []
+  },
+  "ours_minus_prelim_cholis_halo (4 vs 3)": {
+   "per_bin": {
+    "k03": 646.75,
+    "k04": 174.1875,
+    "k05": 99.03125,
+    "k06": 2.21875,
+    "k07": 14.921875
+   },
+   "sum_10_40_GeV": 275.4375,
+   "missing": []
+  }
+ }
+}

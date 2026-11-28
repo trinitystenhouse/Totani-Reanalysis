@@ -1,0 +1,766 @@
+{
+ "statistic": "induced halo coefficient (truth 0) from the deterministic fit `ours`, no interior template, and 2 Delta lnL = 2 (lnL halo fit - lnL no-halo twin) on the Asimov mock; statistical only, template-level, noiseless mocks, consistency not detection. 2 Delta lnL is a diagnostic, never a significance",
+ "prereg": "the pre-registration note",
+ "date": "2026-11-26",
+ "script_md5": "5b1018d65e070696fd487ee00a720fa2",
+ "input_md5": {
+  "date": "2026-11-26",
+  "script_md5": "5b1018d65e070696fd487ee00a720fa2",
+  "files": {
+   "fermi_data/totani/processed/counts_ccube_1000to1000000.fits": "275e0ada40c0b3a8a13a268cc560559b",
+   "fermi_data/totani/processed/expcube_1000to1000000.fits": "e89d6d880664dc0df620594e7cfe1adc",
+   "fermi_data/totani/processed/templates/mask_sources_combined_edep.fits": "da5ea5a8ca99c06432a8fa61c1517b12",
+   "fermi_data/totani/processed/templates/mu_gas_psf_counts.fits": "5fd570c638c29fa09f36f7345ff5494f",
+   "fermi_data/totani/processed/templates/mu_iso_counts.fits": "ce5606759c19a32e0502c980d57ebe76",
+   "fermi_data/totani/processed/templates/mu_ps_counts.fits": "756f7e2ecea3e9f5d94584c0e7766ffc",
+   "fermi_data/totani/processed/templates/mu_loopA_psf_counts.fits": "27e503c9dd9b279d2f7fb68506dfd67c",
+   "fermi_data/totani/processed/templates/mu_loopB_psf_counts.fits": "fdca36e05f3d2b6833052cecda04d011",
+   "fermi_data/totani/processed/templates/mu_ics_psf_counts.fits": "0574a47229465731eda2443a2497c3ce",
+   "fermi_data/totani/processed/templates/mu_nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf_counts.fits": "81d06b6e092efd15f760401a05ea24a3",
+   "fermi_data/totani/processed/templates/mu_fb_pos_counts.fits": "99484ab24470fe64e12579afa2afd2c5",
+   "fermi_data/totani/processed/templates/mu_fb_neg_counts.fits": "57de04fa8a382c134a7d650f1413dc63",
+   "fermi_data/totani/processed/templates/mu_fb_flat_counts.fits": "2d49746ed35ae2d4b69cf8c510263423",
+   "fermi_data/totani/processed/templates/mu_chz_flat_44c35636_psf_counts.fits": "b8b5cd98e90234c93862382e710a6f54",
+   "fermi_data/totani/processed/templates/mu_chz_inner_44c35636_psf_counts.fits": "cc95b3a3af77dc38e7c6240c04e97c26",
+   "fermi_data/totani/processed/templates/mu_chz_cocoons_44c35636_psf_counts.fits": "a8b68ce50c8bae9dd46fe931ed3a2311",
+   "cluster/cluster_run_tree/Totani_reanalysis/mcmc/configs/base_pixelwise.json": "46e1741fc8a16b7ec84e7e8049be9930",
+   "cluster/cluster_run_tree/Totani_reanalysis/mcmc/configs/r2_mask_default.json": "ce1c15ceeb9dfb4e83998964f04a1c27",
+   "cluster/cluster_run_tree/Totani_reanalysis/mcmc/configs/r2_bint_fbflat_nohalo.json": "f87b607a0fc31d64276955c8fb628d7b",
+   "cluster/cluster_run_tree/Totani_reanalysis/mcmc/configs/r2_bint_chzflatE_nohalo.json": "210e9b552a9ffdc6d08e205fba094000",
+   "cluster/cluster_run_tree/Totani_reanalysis/mcmc/configs/r2_fig4_edep.json": "03d0067cf96eeabc780beb9cfbc58ffe",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k00.npz": "80b2f8a2e256e628a07f8370bfd37505",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k01.npz": "95faa36b5e3970621b5620bb4bd89c77",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k02.npz": "b9aa59a27a6f118d51ec125b46ef241d",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k03.npz": "6186f76a8faad9378cf955cd1e8af53f",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k04.npz": "ffb55961657b4f23c1e78dce9338c178",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k05.npz": "c269231078dbad9000f86f1ac92f4948",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k06.npz": "c62dd0f403b15e13781f68ac13dd8434",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k07.npz": "a48a39566a03eb1d7a9d849278bef0a1",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k08.npz": "7789f86f95f91b6ce693fa30943d3f23",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k09.npz": "164e57db0fcac88a111439e71242ee1b",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k10.npz": "40990a9f047a58ff7478c330aa650173",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k11.npz": "738149913ad40e7e89bf97d503c51066",
+   "r2cache/r2_bint_fbflat_nohalo/mcmc_results_k12.npz": "e16fc564f168588a6aa1c56bce56415c",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k00.npz": "2294b366608276242e10c0e5e37e8dcd",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k01.npz": "901dab06eb9aa7a6274f53d8ee3aa042",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k02.npz": "71fc47edccf39d30d0fe7fa335d1b4d0",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k03.npz": "13f27339c5c15983aa38219406f408ab",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k04.npz": "f357af7b8b55717663b9a21712f51f24",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k05.npz": "b4d28431ca9566e0331433155b5b3ada",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k06.npz": "e5b68f4395c8695786b742fc32d277cc",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k07.npz": "b9c1d6108265e82e367e9cf9fa650eee",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k08.npz": "f319f43f1dd66575dcf24b81f08f5c1b",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k09.npz": "6ac0288ba053639e5a32ac199b6a3a24",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k10.npz": "0b1c63e62de0eca5c2393027eb06b340",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k11.npz": "bfd87c0d905cc397bd089322bccee5d7",
+   "r2cache/r2_bint_chzflatE_nohalo/mcmc_results_k12.npz": "5b438c2386e53d44ee41c6174821411a",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k00.npz": "9ced6b50568c519b526984af247d6d72",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k01.npz": "67107ab6a7ba239f75024f8ca41a5572",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k02.npz": "92ea8f10a7595c2788a20e68fe47c378",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k03.npz": "aa6a79d181840f94f2f27c9531e40353",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k04.npz": "22efa6f6279316e055a086cd77576fb2",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k05.npz": "c48a43830e6e933f4eba5a6180808a12",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k06.npz": "5fa2d5de26a36cd83d50e196b9f96d1d",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k07.npz": "f5b04d5eff763f2cb907c0a4376dc5fa",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k08.npz": "23e931ffc65709c7d7a3e32672f28e7a",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k09.npz": "697ea50a2604c41107553f6792f33a3c",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k10.npz": "1867c719739a9b48abba95090970b829",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k11.npz": "4c808573a75746dedb67110bb1fd1cbd",
+   "r2cache/r2_chzb_44c35636_ii_nohalo_fig6/mcmc_results_k12.npz": "bd0985f787ce62e67e423179d274e253",
+   "r2cache/r2_fig4_edep/mcmc_results_k04.npz": "8e737beca6e6f9db25c1798c28973bc2",
+   "r2cache/r2_fig4_edep/mcmc_results_k05.npz": "ff9c401c12fb5a01926eda060de74923",
+   "r2cache/r2_fig4_edep/mcmc_results_k06.npz": "ef4a0a38b559dfa08fe3f808201b0d4e",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k00.npz": "0e112ab0f326288ba1d92f37f6a48637",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k01.npz": "8aab3ea570ee6af3e6dfc9211e5070ca",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k02.npz": "d3528faeab4f3213d74ffafacc4ba40d",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k03.npz": "bdae12f48d29c4fa04a4cebfd5360592",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k04.npz": "ed9ce53ed4c9e66b56a23510c6f26e09",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k05.npz": "af139a13a8e90e95ce4670b33297fcd0",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k06.npz": "b59dc88bef3b2b2d8f3e9d66f6fc1f2e",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k07.npz": "cfa826394d169aaaf3f2466e6599608d",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k08.npz": "cb306934207b85f9076fc90507b68f27",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k09.npz": "de9a59ac78fc5456f3334a24f9e2444d",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k10.npz": "ac7443c068af8d90c1cf08da31ed0e3a",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k11.npz": "6ee507da581dc8f42fe98d4f5440d37d",
+   "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6/global_fit_k12.npz": "f7bc194d0c6a7a8444b4d78f4ec5db78",
+   "Totani_reanalysis/mcmc/run_global_fit.py": "131362d71fa648516d40ff1f3dec6ba5",
+   "Totani_reanalysis/mcmc/mcmc_helper.py": "ed4c49ad4228d5e4d2d884925284f992",
+   "shared/totani_helpers/__init__.py": "63fe6c0b58e6cbee944ed334c9b46f8a",
+   "shared/totani_helpers/totani_io.py": "ce3ae448eebc3dd75d945850583164c4",
+   "shared/totani_helpers/fit_utils.py": "f20466c614f577a1cd64281316473992"
+  }
+ },
+ "data_deterministic": {
+  "source_dir": "Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6",
+  "bins": {
+   "k00": {
+    "E_GeV": 1.5099999589052975,
+    "theta_halo": -0.10385276757680009,
+    "sigma_halo": 0.01065756996756786,
+    "loglike_ml": 300503.64986395114,
+    "npix": 750384,
+    "md5": "0e112ab0f326288ba1d92f37f6a48637"
+   },
+   "k01": {
+    "E_GeV": 2.5504348847728036,
+    "theta_halo": 0.050551221693153646,
+    "sigma_halo": 0.012161715743267324,
+    "loglike_ml": -484308.5214437989,
+    "npix": 750384,
+    "md5": "8aab3ea570ee6af3e6dfc9211e5070ca"
+   },
+   "k02": {
+    "E_GeV": 4.307760328150435,
+    "theta_halo": 0.10258723242182288,
+    "sigma_halo": 0.01416367058435071,
+    "loglike_ml": -573410.1494063461,
+    "npix": 750384,
+    "md5": "d3528faeab4f3213d74ffafacc4ba40d"
+   },
+   "k03": {
+    "E_GeV": 7.275935101964557,
+    "theta_halo": 0.3033988836861158,
+    "sigma_halo": 0.016442506670987695,
+    "loglike_ml": -431801.27765678265,
+    "npix": 750384,
+    "md5": "bdae12f48d29c4fa04a4cebfd5360592"
+   },
+   "k04": {
+    "E_GeV": 12.28927064719465,
+    "theta_halo": 0.3461101803202287,
+    "sigma_halo": 0.018700854664784338,
+    "loglike_ml": -276194.4158101096,
+    "npix": 750384,
+    "md5": "ed9ce53ed4c9e66b56a23510c6f26e09"
+   },
+   "k05": {
+    "E_GeV": 20.75694293260137,
+    "theta_halo": 0.38853525358613883,
+    "sigma_halo": 0.021150235517706416,
+    "loglike_ml": -159934.20599413107,
+    "npix": 750384,
+    "md5": "af139a13a8e90e95ce4670b33297fcd0"
+   },
+   "k06": {
+    "E_GeV": 35.059093100857694,
+    "theta_halo": 0.29715161340052915,
+    "sigma_halo": 0.023538721942211398,
+    "loglike_ml": -90843.09235768534,
+    "npix": 750384,
+    "md5": "b59dc88bef3b2b2d8f3e9d66f6fc1f2e"
+   },
+   "k07": {
+    "E_GeV": 59.215850574073016,
+    "theta_halo": 0.2609583441054552,
+    "sigma_halo": 0.025897600567319535,
+    "loglike_ml": -46737.025418808356,
+    "npix": 750384,
+    "md5": "cfa826394d169aaaf3f2466e6599608d"
+   },
+   "k08": {
+    "E_GeV": 100.01733116885694,
+    "theta_halo": 0.1730036874953824,
+    "sigma_halo": 0.028406725211421846,
+    "loglike_ml": -22955.630567634216,
+    "npix": 750384,
+    "md5": "cb306934207b85f9076fc90507b68f27"
+   },
+   "k09": {
+    "E_GeV": 168.93224380446972,
+    "theta_halo": 0.1486366239036286,
+    "sigma_halo": 0.031404373355328585,
+    "loglike_ml": -10305.512047039958,
+    "npix": 750384,
+    "md5": "de9a59ac78fc5456f3334a24f9e2444d"
+   },
+   "k10": {
+    "E_GeV": 285.3315744507047,
+    "theta_halo": 0.10860041998899207,
+    "sigma_halo": 0.037792529695562134,
+    "loglike_ml": -4527.883403958754,
+    "npix": 750384,
+    "md5": "ac7443c068af8d90c1cf08da31ed0e3a"
+   },
+   "k11": {
+    "E_GeV": 481.9335091182544,
+    "theta_halo": 0.02390748607317539,
+    "sigma_halo": 0.03775039818098112,
+    "loglike_ml": -1757.7049949722739,
+    "npix": 750384,
+    "md5": "6ee507da581dc8f42fe98d4f5440d37d"
+   },
+   "k12": {
+    "E_GeV": 814.0000196066864,
+    "theta_halo": 0.057163277909216506,
+    "sigma_halo": 0.056795676628435425,
+    "loglike_ml": -787.923424060167,
+    "npix": 750384,
+    "md5": "f7bc194d0c6a7a8444b4d78f4ec5db78"
+   }
+  }
+ },
+ "gate": {
+  "date": "2026-11-26",
+  "script_md5": "5b1018d65e070696fd487ee00a720fa2",
+  "V0": {
+   "rule": "|halo coefficient| <= 0.01 in each of k04-k06",
+   "rows": [
+    {
+     "k": 4,
+     "halo": 1.5299383104799661e-07,
+     "pass": true
+    },
+    {
+     "k": 5,
+     "halo": -1.8586405318148227e-07,
+     "pass": true
+    },
+    {
+     "k": 6,
+     "halo": 1.2856574216722672e-06,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  "V1": {
+   "rule": "recovered within 10% of the injected coefficient in each of k04-k06",
+   "rows": [
+    {
+     "k": 4,
+     "injected": 0.3461101803202287,
+     "recovered": 0.34611011445072876,
+     "rel_diff": 1.903136738267023e-07,
+     "pass": true
+    },
+    {
+     "k": 5,
+     "injected": 0.38853525358613883,
+     "recovered": 0.38853474193786314,
+     "rel_diff": 1.3168644826158348e-06,
+     "pass": true
+    },
+    {
+     "k": 6,
+     "injected": 0.29715161340052915,
+     "recovered": 0.29715156724585906,
+     "rel_diff": 1.5532363953087132e-07,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  "converged": {
+   "V0": true,
+   "V1": true
+  },
+  "pass": true
+ },
+ "generators": {
+  "G1": {
+   "run": "r2_bint_fbflat_nohalo",
+   "per_bin": {
+    "k00": {
+     "E_GeV": 1.5099999589052975,
+     "induced_halo": -0.013740523225125312,
+     "induced_sigma": 0.010742570817787487,
+     "data_halo": -0.10385276757680009,
+     "data_sigma": 0.01065756996756786,
+     "two_dlnl": 1.6351324105635285,
+     "converged": true
+    },
+    "k01": {
+     "E_GeV": 2.5504348847728036,
+     "induced_halo": 0.04765148998083721,
+     "induced_sigma": 0.012189170004988986,
+     "data_halo": 0.050551221693153646,
+     "data_sigma": 0.012161715743267324,
+     "two_dlnl": 15.319213002338074,
+     "converged": true
+    },
+    "k02": {
+     "E_GeV": 4.307760328150435,
+     "induced_halo": 0.003926874369599333,
+     "induced_sigma": 0.014114068544385511,
+     "data_halo": 0.10258723242182288,
+     "data_sigma": 0.01416367058435071,
+     "two_dlnl": 0.07745203096419573,
+     "converged": true
+    },
+    "k03": {
+     "E_GeV": 7.275935101964557,
+     "induced_halo": 0.14390824314811787,
+     "induced_sigma": 0.016181256770038316,
+     "data_halo": 0.3033988836861158,
+     "data_sigma": 0.016442506670987695,
+     "two_dlnl": 80.01580833084881,
+     "converged": true
+    },
+    "k04": {
+     "E_GeV": 12.28927064719465,
+     "induced_halo": 0.1682331255857096,
+     "induced_sigma": 0.018398916294859353,
+     "data_halo": 0.3461101803202287,
+     "data_sigma": 0.018700854664784338,
+     "two_dlnl": 85.06985734193586,
+     "converged": true
+    },
+    "k05": {
+     "E_GeV": 20.75694293260137,
+     "induced_halo": 0.17273841780470617,
+     "induced_sigma": 0.02059468628587926,
+     "data_halo": 0.38853525358613883,
+     "data_sigma": 0.021150235517706416,
+     "two_dlnl": 72.02807596302591,
+     "converged": true
+    },
+    "k06": {
+     "E_GeV": 35.059093100857694,
+     "induced_halo": 0.1667687464693457,
+     "induced_sigma": 0.023369257998944397,
+     "data_halo": 0.29715161340052915,
+     "data_sigma": 0.023538721942211398,
+     "two_dlnl": 52.43725091021042,
+     "converged": true
+    },
+    "k07": {
+     "E_GeV": 59.215850574073016,
+     "induced_halo": 0.12585911105309075,
+     "induced_sigma": 0.025195368218777152,
+     "data_halo": 0.2609583441054552,
+     "data_sigma": 0.025897600567319535,
+     "two_dlnl": 25.79951357463142,
+     "converged": true
+    },
+    "k08": {
+     "E_GeV": 100.01733116885694,
+     "induced_halo": 0.10813810614076022,
+     "induced_sigma": 0.02808904320732856,
+     "data_halo": 0.1730036874953824,
+     "data_sigma": 0.028406725211421846,
+     "two_dlnl": 15.619194642116781,
+     "converged": true
+    },
+    "k09": {
+     "E_GeV": 168.93224380446972,
+     "induced_halo": 0.08006746065623326,
+     "induced_sigma": 0.0303810225723378,
+     "data_halo": 0.1486366239036286,
+     "data_sigma": 0.031404373355328585,
+     "two_dlnl": 7.238247999062878,
+     "converged": true
+    },
+    "k10": {
+     "E_GeV": 285.3315744507047,
+     "induced_halo": 0.014593605839256337,
+     "induced_sigma": 0.03301470370833836,
+     "data_halo": 0.10860041998899207,
+     "data_sigma": 0.037792529695562134,
+     "two_dlnl": 0.19794730579997122,
+     "converged": true
+    },
+    "k11": {
+     "E_GeV": 481.9335091182544,
+     "induced_halo": 0.007576123821178502,
+     "induced_sigma": 3.509387891988714e-23,
+     "data_halo": 0.02390748607317539,
+     "data_sigma": 0.03775039818098112,
+     "two_dlnl": -0.15769851325194395,
+     "converged": false
+    },
+    "k12": {
+     "E_GeV": 814.0000196066864,
+     "induced_halo": 0.03506365073518096,
+     "induced_sigma": 0.052559164220029625,
+     "data_halo": 0.057163277909216506,
+     "data_sigma": 0.056795676628435425,
+     "two_dlnl": 0.4612327229706352,
+     "converged": true
+    }
+   },
+   "summary": {
+    "induced_sum_10_40": 0.5077402898597615,
+    "data_sum_10_40": 1.0317970473068967,
+    "fraction_of_data_10_40": 0.49209317974403904,
+    "peak_bin": 5,
+    "data_peak_bin": 5,
+    "outcome_class": "peak_k05_lt_half",
+    "statement": "the induced spectrum peaks in the 20.8 GeV bin with 49% of the data's amplitude (less than half), stated as found; statistical only, template-level, noiseless mocks, consistency not detection. 2 Delta lnL is a diagnostic, never a significance",
+    "two_dlnl_10_40": 209.5351842151722,
+    "peak_E_GeV": 20.75694293260137
+   }
+  },
+  "G2": {
+   "run": "r2_bint_chzflatE_nohalo",
+   "per_bin": {
+    "k00": {
+     "E_GeV": 1.5099999589052975,
+     "induced_halo": -0.03747172483728153,
+     "induced_sigma": 0.010730192176382885,
+     "data_halo": -0.10385276757680009,
+     "data_sigma": 0.01065756996756786,
+     "two_dlnl": 12.17625715804752,
+     "converged": true
+    },
+    "k01": {
+     "E_GeV": 2.5504348847728036,
+     "induced_halo": 0.04744666779668138,
+     "induced_sigma": 0.012195606802332101,
+     "data_halo": 0.050551221693153646,
+     "data_sigma": 0.012161715743267324,
+     "two_dlnl": 15.171477093710564,
+     "converged": true
+    },
+    "k02": {
+     "E_GeV": 4.307760328150435,
+     "induced_halo": 0.0020802495378415523,
+     "induced_sigma": 0.014114718808275284,
+     "data_halo": 0.10258723242182288,
+     "data_sigma": 0.01416367058435071,
+     "two_dlnl": 0.0217261107172817,
+     "converged": true
+    },
+    "k03": {
+     "E_GeV": 7.275935101964557,
+     "induced_halo": 0.17313651617398562,
+     "induced_sigma": 0.016257305267622153,
+     "data_halo": 0.3033988836861158,
+     "data_sigma": 0.016442506670987695,
+     "two_dlnl": 114.97745643428061,
+     "converged": true
+    },
+    "k04": {
+     "E_GeV": 12.28927064719465,
+     "induced_halo": 0.198736179006456,
+     "induced_sigma": 0.018507019084692305,
+     "data_halo": 0.3461101803202287,
+     "data_sigma": 0.018700854664784338,
+     "two_dlnl": 117.64268582360819,
+     "converged": true
+    },
+    "k05": {
+     "E_GeV": 20.75694293260137,
+     "induced_halo": 0.19796792331903243,
+     "induced_sigma": 0.02074734442929352,
+     "data_halo": 0.38853525358613883,
+     "data_sigma": 0.021150235517706416,
+     "two_dlnl": 93.47285591106629,
+     "converged": true
+    },
+    "k06": {
+     "E_GeV": 35.059093100857694,
+     "induced_halo": 0.18445706756083102,
+     "induced_sigma": 0.02353071715062764,
+     "data_halo": 0.29715161340052915,
+     "data_sigma": 0.023538721942211398,
+     "two_dlnl": 63.40861514242715,
+     "converged": true
+    },
+    "k07": {
+     "E_GeV": 59.215850574073016,
+     "induced_halo": 0.14446355817340795,
+     "induced_sigma": 0.02544205384020302,
+     "data_halo": 0.2609583441054552,
+     "data_sigma": 0.025897600567319535,
+     "two_dlnl": 33.45224587401026,
+     "converged": true
+    },
+    "k08": {
+     "E_GeV": 100.01733116885694,
+     "induced_halo": 0.11798875873372668,
+     "induced_sigma": 0.02837553577541314,
+     "data_halo": 0.1730036874953824,
+     "data_sigma": 0.028406725211421846,
+     "two_dlnl": 18.049395718400774,
+     "converged": true
+    },
+    "k09": {
+     "E_GeV": 168.93224380446972,
+     "induced_halo": 0.08194199031257908,
+     "induced_sigma": 0.030863137572539816,
+     "data_halo": 0.1486366239036286,
+     "data_sigma": 0.031404373355328585,
+     "two_dlnl": 7.34122955251587,
+     "converged": true
+    },
+    "k10": {
+     "E_GeV": 285.3315744507047,
+     "induced_halo": 0.048866977782117356,
+     "induced_sigma": 0.03378773050302028,
+     "data_halo": 0.10860041998899207,
+     "data_sigma": 0.037792529695562134,
+     "two_dlnl": 2.174702164813425,
+     "converged": true
+    },
+    "k11": {
+     "E_GeV": 481.9335091182544,
+     "induced_halo": 0.03187239068887892,
+     "induced_sigma": 1.2091327103389384e-22,
+     "data_halo": 0.02390748607317539,
+     "data_sigma": 0.03775039818098112,
+     "two_dlnl": 0.5232865913603746,
+     "converged": false
+    },
+    "k12": {
+     "E_GeV": 814.0000196066864,
+     "induced_halo": 0.012858534133385531,
+     "induced_sigma": 0.0512698396533373,
+     "data_halo": 0.057163277909216506,
+     "data_sigma": 0.056795676628435425,
+     "two_dlnl": 0.06384214570653057,
+     "converged": true
+    }
+   },
+   "summary": {
+    "induced_sum_10_40": 0.5811611698863195,
+    "data_sum_10_40": 1.0317970473068967,
+    "fraction_of_data_10_40": 0.5632514372891586,
+    "peak_bin": 4,
+    "data_peak_bin": 5,
+    "outcome_class": "no_k05_peak",
+    "statement": "a flat-spectrum interior with no halo does not reproduce the 20.8 GeV peak of the halo spectrum (induced peak in k04, 56% of the data's 10-40 GeV amplitude); statistical only, template-level, noiseless mocks, consistency not detection. 2 Delta lnL is a diagnostic, never a significance",
+    "two_dlnl_10_40": 274.52415687710163,
+    "peak_E_GeV": 12.28927064719465
+   }
+  },
+  "G3": {
+   "run": "r2_chzb_44c35636_ii_nohalo_fig6",
+   "per_bin": {
+    "k00": {
+     "E_GeV": 1.5099999589052975,
+     "induced_halo": 0.09520404037387326,
+     "induced_sigma": 0.010844543867355765,
+     "data_halo": -0.10385276757680009,
+     "data_sigma": 0.01065756996756786,
+     "two_dlnl": 77.36679768632166,
+     "converged": true
+    },
+    "k01": {
+     "E_GeV": 2.5504348847728036,
+     "induced_halo": 0.18536827297056113,
+     "induced_sigma": 0.012339061734149373,
+     "data_halo": 0.050551221693153646,
+     "data_sigma": 0.012161715743267324,
+     "two_dlnl": 227.70020245516207,
+     "converged": true
+    },
+    "k02": {
+     "E_GeV": 4.307760328150435,
+     "induced_halo": 0.26620711039584505,
+     "induced_sigma": 0.014423350045666259,
+     "data_halo": 0.10258723242182288,
+     "data_sigma": 0.01416367058435071,
+     "two_dlnl": 345.8793952455744,
+     "converged": true
+    },
+    "k03": {
+     "E_GeV": 7.275935101964557,
+     "induced_halo": 0.3278159235823739,
+     "induced_sigma": 0.0165024030680558,
+     "data_halo": 0.3033988836861158,
+     "data_sigma": 0.016442506670987695,
+     "two_dlnl": 404.1541722677648,
+     "converged": true
+    },
+    "k04": {
+     "E_GeV": 12.28927064719465,
+     "induced_halo": 0.34843261317847024,
+     "induced_sigma": 0.018839607986498558,
+     "data_halo": 0.3461101803202287,
+     "data_sigma": 0.018700854664784338,
+     "two_dlnl": 353.1087593220873,
+     "converged": true
+    },
+    "k05": {
+     "E_GeV": 20.75694293260137,
+     "induced_halo": 0.3415256536363963,
+     "induced_sigma": 0.021150557586378575,
+     "data_halo": 0.38853525358613883,
+     "data_sigma": 0.021150235517706416,
+     "two_dlnl": 271.41533586237347,
+     "converged": true
+    },
+    "k06": {
+     "E_GeV": 35.059093100857694,
+     "induced_halo": 0.29719687386106797,
+     "induced_sigma": 0.024019642089261346,
+     "data_halo": 0.29715161340052915,
+     "data_sigma": 0.023538721942211398,
+     "two_dlnl": 159.77865331119392,
+     "converged": true
+    },
+    "k07": {
+     "E_GeV": 59.215850574073016,
+     "induced_halo": 0.23807950950549245,
+     "induced_sigma": 0.025983893097664475,
+     "data_halo": 0.2609583441054552,
+     "data_sigma": 0.025897600567319535,
+     "two_dlnl": 88.63104018190643,
+     "converged": true
+    },
+    "k08": {
+     "E_GeV": 100.01733116885694,
+     "induced_halo": 0.17396284355119546,
+     "induced_sigma": 0.029021379244799927,
+     "data_halo": 0.1730036874953824,
+     "data_sigma": 0.028406725211421846,
+     "two_dlnl": 37.954096118985035,
+     "converged": true
+    },
+    "k09": {
+     "E_GeV": 168.93224380446972,
+     "induced_halo": 0.11983717827391346,
+     "induced_sigma": 0.03154149087679777,
+     "data_halo": 0.1486366239036286,
+     "data_sigma": 0.031404373355328585,
+     "two_dlnl": 15.219636004381755,
+     "converged": true
+    },
+    "k10": {
+     "E_GeV": 285.3315744507047,
+     "induced_halo": 0.06704682677067755,
+     "induced_sigma": 0.03449528615607487,
+     "data_halo": 0.10860041998899207,
+     "data_sigma": 0.037792529695562134,
+     "two_dlnl": 3.9679219488771196,
+     "converged": true
+    },
+    "k11": {
+     "E_GeV": 481.9335091182544,
+     "induced_halo": 0.02573643375472514,
+     "induced_sigma": 0.03847200757980967,
+     "data_halo": 0.02390748607317539,
+     "data_sigma": 0.03775039818098112,
+     "two_dlnl": 0.46097906568593316,
+     "converged": true
+    },
+    "k12": {
+     "E_GeV": 814.0000196066864,
+     "induced_halo": 0.01636196729465828,
+     "induced_sigma": 0.05130933120801911,
+     "data_halo": 0.057163277909216506,
+     "data_sigma": 0.056795676628435425,
+     "two_dlnl": 0.10367009518540726,
+     "converged": true
+    }
+   },
+   "summary": {
+    "induced_sum_10_40": 0.9871551406759345,
+    "data_sum_10_40": 1.0317970473068967,
+    "fraction_of_data_10_40": 0.9567338298287609,
+    "peak_bin": 4,
+    "data_peak_bin": 5,
+    "outcome_class": "no_k05_peak",
+    "statement": "a flat-spectrum interior with no halo does not reproduce the 20.8 GeV peak of the halo spectrum (induced peak in k04, 96% of the data's 10-40 GeV amplitude); statistical only, template-level, noiseless mocks, consistency not detection. 2 Delta lnL is a diagnostic, never a significance",
+    "two_dlnl_10_40": 784.3027484956547,
+    "peak_E_GeV": 12.28927064719465
+   }
+  }
+ },
+ "mcmc_followup_G1_k03_k07": true,
+ "same_build_reading": {
+  "note": "declared deviation 26 Nov 2026 (prereg Log): the Reading is judged on the same-build deterministic data refit, quick_global beside it",
+  "data_refit_theta_halo": {
+   "k00": -0.11162009766613944,
+   "k01": 0.057429744902906865,
+   "k02": 0.11100971502056306,
+   "k03": 0.3104228539751134,
+   "k04": 0.35609581575340854,
+   "k05": 0.39716928091675363,
+   "k06": 0.30660223385951285,
+   "k07": 0.26890749661555013,
+   "k08": 0.17412482150403397,
+   "k09": 0.15760084763744084,
+   "k10": 0.11206138318845235,
+   "k11": 0.03787192505582281,
+   "k12": 0.05996850927349647
+  },
+  "generators": {
+   "G1": {
+    "induced_sum_10_40": 0.5077402898597615,
+    "data_sum_10_40_same_build": 1.059867330529675,
+    "fraction_same_build": 0.47906023257270813,
+    "peak_bin": 5,
+    "outcome_class_same_build": "peak_k05_lt_half"
+   },
+   "G2": {
+    "induced_sum_10_40": 0.5811611698863195,
+    "data_sum_10_40_same_build": 1.059867330529675,
+    "fraction_same_build": 0.5483338840115779,
+    "peak_bin": 4,
+    "outcome_class_same_build": "no_k05_peak"
+   },
+   "G3": {
+    "induced_sum_10_40": 0.9871551406759345,
+    "data_sum_10_40_same_build": 1.059867330529675,
+    "fraction_same_build": 0.9313950078851829,
+    "peak_bin": 4,
+    "outcome_class_same_build": "no_k05_peak"
+   }
+  }
+ },
+ "mcmc_G1_k03_k07": {
+  "date": "2026-11-27",
+  "slurm": "the cluster 199367_[1-5], check 199324",
+  "fitter": "r2_ri_G1_ours (r2_mask_default, counts = G1 Asimov cube md5 97e981ff)",
+  "min_N_tau": [
+   68.1,
+   57.9,
+   120.7,
+   75.7,
+   62.5
+  ],
+  "per_bin": {
+   "k03": {
+    "E_GeV": 7.27593505859375,
+    "induced_p50": 0.1436997801065445,
+    "induced_p16": 0.127761572599411,
+    "induced_p84": 0.160027876496315,
+    "induced_ml": 0.14428207278251648,
+    "data_mcmc_p50_fig6": 0.3102496266365051,
+    "npz_md5": "27cf681447b32dec02f78536c60477c2"
+   },
+   "k04": {
+    "E_GeV": 12.2892705078125,
+    "induced_p50": 0.1681828796863556,
+    "induced_p16": 0.14964504539966583,
+    "induced_p84": 0.18650364875793457,
+    "induced_ml": 0.1622159481048584,
+    "data_mcmc_p50_fig6": 0.35603758692741394,
+    "npz_md5": "bdcf4d48c3e8afbeb306e266e1f88ec1"
+   },
+   "k05": {
+    "E_GeV": 20.756943359375,
+    "induced_p50": 0.17320838570594788,
+    "induced_p16": 0.1530485600233078,
+    "induced_p84": 0.19364294409751892,
+    "induced_ml": 0.1749795824289322,
+    "data_mcmc_p50_fig6": 0.39778974652290344,
+    "npz_md5": "d495f12f2eaab6ee77f5a8210f82bf41"
+   },
+   "k06": {
+    "E_GeV": 35.05909375,
+    "induced_p50": 0.16585354506969452,
+    "induced_p16": 0.14260555803775787,
+    "induced_p84": 0.1890062391757965,
+    "induced_ml": 0.1728840172290802,
+    "data_mcmc_p50_fig6": 0.3062053322792053,
+    "npz_md5": "c882f66924b64e1ba0ba6f3d697a700b"
+   },
+   "k07": {
+    "E_GeV": 59.2158515625,
+    "induced_p50": 0.12647682428359985,
+    "induced_p16": 0.10179848223924637,
+    "induced_p84": 0.15082748234272003,
+    "induced_ml": 0.12213530391454697,
+    "data_mcmc_p50_fig6": 0.2600161135196686,
+    "npz_md5": "5113f00415b25cff58b76d928b97ff6a"
+   }
+  },
+  "argmax_k03_k07": "k05",
+  "sum_10_40_induced": 0.507244810461998,
+  "sum_10_40_data_mcmc_fig6": 1.0600326657295227,
+  "fraction_10_40": 0.47851809369752596,
+  "reading": "MCMC confirms the deterministic G1: flat induced coefficient about 0.17 over 12-35 GeV, argmax k05 by 0.005 against sigma about 0.02, 10-40 GeV sum 48% of the data's. Pre-registered class: peaks in k05 with less than half the data's amplitude, stated as found. Statistical only, template-level, noiseless mock."
+ }
+}

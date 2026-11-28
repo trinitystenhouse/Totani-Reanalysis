@@ -1,0 +1,414 @@
+{
+ "fig6_ours": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": null,
+   "pass": true,
+   "problems": [],
+   "basis": "baseline: published fig6 setup with the edep mask; no new Asimov (first-version recovery)"
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 147.218,
+   "halo_k01": 138.255,
+   "halo_k02": 148.165,
+   "halo_k03": 166.116,
+   "halo_k04": 129.825,
+   "halo_k05": 73.974,
+   "halo_k06": 131.814,
+   "halo_k07": 101.648,
+   "halo_k08": 94.452,
+   "halo_k09": 72.428,
+   "halo_k10": 61.327,
+   "halo_k11": 55.361,
+   "halo_k12": 51.826,
+   "nohalo_k00": 113.671,
+   "nohalo_k01": 153.435,
+   "nohalo_k02": 68.625,
+   "nohalo_k03": 57.896,
+   "nohalo_k04": 59.523,
+   "nohalo_k05": 53.623,
+   "nohalo_k06": 54.521,
+   "nohalo_k07": 50.551,
+   "nohalo_k08": 59.681,
+   "nohalo_k09": 52.484,
+   "nohalo_k10": 70.986,
+   "nohalo_k11": 62.93,
+   "nohalo_k12": 61.85
+  },
+  "runs": {
+   "halo": "r2_mask_default",
+   "nohalo": "r2_fig4_edep"
+  },
+  "caveats": []
+ },
+ "sa50_r12_ours": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": "r2_g3d_asimov_sa50_r12",
+   "pass": true,
+   "problems": [],
+   "rows": [
+    {
+     "run": "r2_g3d_asimov_sa50_r12",
+     "k": 4,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.35349446535110474,
+     "sigma": 0.01685956120491028,
+     "pull": 0.006196208183302499
+    },
+    {
+     "run": "r2_g3d_asimov_sa50_r12",
+     "k": 5,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.39666610956192017,
+     "sigma": 0.01952366530895233,
+     "pull": -0.008906649203831862
+    },
+    {
+     "run": "r2_g3d_asimov_sa50_r12",
+     "k": 6,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.2996077537536621,
+     "sigma": 0.022361844778060913,
+     "pull": -0.03140377072230114
+    }
+   ],
+   "min_N_tau": 75.111
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 65.186,
+   "halo_k01": 53.938,
+   "halo_k02": 63.463,
+   "halo_k03": 65.407,
+   "halo_k04": 65.617,
+   "halo_k05": 72.184,
+   "halo_k06": 115.042,
+   "halo_k07": 95.486,
+   "halo_k08": 94.984,
+   "halo_k09": 80.572,
+   "halo_k10": 57.743,
+   "halo_k11": 54.584,
+   "halo_k12": 52.679,
+   "nohalo_k00": 51.537,
+   "nohalo_k01": 55.147,
+   "nohalo_k02": 61.893,
+   "nohalo_k03": 67.088,
+   "nohalo_k04": 67.559,
+   "nohalo_k05": 51.724,
+   "nohalo_k06": 64.67,
+   "nohalo_k07": 53.392,
+   "nohalo_k08": 66.022,
+   "nohalo_k09": 68.31,
+   "nohalo_k10": 60.78,
+   "nohalo_k11": 61.39,
+   "nohalo_k12": 50.68
+  },
+  "runs": {
+   "halo": "r2_g3d_own_sa50_r12",
+   "nohalo": "r2_g3d_nohalo_sa50_r12"
+  },
+  "caveats": [
+   "GALPROP v57 validation (D2) not passed"
+  ]
+ },
+ "fig6_chz44c35636": {
+  "verdict": "not ready",
+  "asimov_gate": {
+   "run": "r2_chzb_44c35636_ii_asimov_fig6",
+   "pass": false,
+   "problems": [
+    "r2_chzb_44c35636_ii_asimov_fig6 k04: N/tau unknown (not a pass)",
+    "r2_chzb_44c35636_ii_asimov_fig6 k05: N/tau unknown (not a pass)",
+    "r2_chzb_44c35636_ii_asimov_fig6 k06: N/tau unknown (not a pass)"
+   ],
+   "rows": [
+    {
+     "run": "r2_chzb_44c35636_ii_asimov_fig6",
+     "k": 4,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.3536246418952942,
+     "sigma": 0.025787129998207092,
+     "pull": 0.009099186117668835
+    },
+    {
+     "run": "r2_chzb_44c35636_ii_asimov_fig6",
+     "k": 5,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.3974228799343109,
+     "sigma": 0.02947854995727539,
+     "pull": 0.019773019200594384
+    },
+    {
+     "run": "r2_chzb_44c35636_ii_asimov_fig6",
+     "k": 6,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.2997790277004242,
+     "sigma": 0.032846540212631226,
+     "pull": -0.016165242857804556
+    }
+   ],
+   "min_N_tau": null
+  },
+  "data_task_problems": [
+   "r2_chzb_44c35636_ii_fig6 k00: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k01: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k02: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k03: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k08: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k09: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k10: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k11: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_fig6 k12: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_fig6 k00: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_fig6 k01: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_fig6 k02: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_fig6 k03: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_fig6 k09: N/tau unknown (not a pass)"
+  ],
+  "N_tau_data": {
+   "halo_k00": null,
+   "halo_k01": null,
+   "halo_k02": null,
+   "halo_k03": null,
+   "halo_k04": 125.231,
+   "halo_k05": 92.699,
+   "halo_k06": 77.476,
+   "halo_k07": 94.476,
+   "halo_k08": null,
+   "halo_k09": null,
+   "halo_k10": null,
+   "halo_k11": null,
+   "halo_k12": null,
+   "nohalo_k00": null,
+   "nohalo_k01": null,
+   "nohalo_k02": null,
+   "nohalo_k03": null,
+   "nohalo_k04": 64.536,
+   "nohalo_k05": 54.917,
+   "nohalo_k06": 57.219,
+   "nohalo_k07": 50.406,
+   "nohalo_k08": 52.539,
+   "nohalo_k09": null,
+   "nohalo_k10": 60.951,
+   "nohalo_k11": 56.5,
+   "nohalo_k12": 53.225
+  },
+  "runs": {
+   "halo": "r2_chzb_44c35636_ii_fig6",
+   "nohalo": "r2_chzb_44c35636_ii_nohalo_fig6"
+  },
+  "caveats": [
+   "Stage C1 failed on our setup (+292 vs their -572); C2D pending"
+  ]
+ },
+ "sa50_r12_chz44c35636": {
+  "verdict": "not ready",
+  "asimov_gate": {
+   "run": "r2_chzb_44c35636_ii_asimov_sa50_r12",
+   "pass": false,
+   "problems": [
+    "r2_chzb_44c35636_ii_asimov_sa50_r12 k04: N/tau unknown (not a pass)",
+    "r2_chzb_44c35636_ii_asimov_sa50_r12 k05: N/tau unknown (not a pass)",
+    "r2_chzb_44c35636_ii_asimov_sa50_r12 k06: N/tau unknown (not a pass)"
+   ],
+   "rows": [
+    {
+     "run": "r2_chzb_44c35636_ii_asimov_sa50_r12",
+     "k": 4,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.3536759912967682,
+     "sigma": 0.023085609078407288,
+     "pull": 0.012388293321474607
+    },
+    {
+     "run": "r2_chzb_44c35636_ii_asimov_sa50_r12",
+     "k": 5,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.39655137062072754,
+     "sigma": 0.0260174423456192,
+     "pull": -0.011093687666846553
+    },
+    {
+     "run": "r2_chzb_44c35636_ii_asimov_sa50_r12",
+     "k": 6,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.301395058631897,
+     "sigma": 0.030040279030799866,
+     "pull": 0.03612012494239672
+    }
+   ],
+   "min_N_tau": null
+  },
+  "data_task_problems": [
+   "r2_chzb_44c35636_ii_sa50_r12 k00: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k01: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k02: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k08: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k09: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k10: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k11: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_sa50_r12 k12: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k00: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k01: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k02: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k03: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k04: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k05: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k06: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k07: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k08: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k09: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k10: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k11: N/tau unknown (not a pass)",
+   "r2_chzb_44c35636_ii_nohalo_sa50_r12 k12: N/tau unknown (not a pass)"
+  ],
+  "N_tau_data": {
+   "halo_k00": null,
+   "halo_k01": null,
+   "halo_k02": null,
+   "halo_k03": 130.514,
+   "halo_k04": 116.565,
+   "halo_k05": 125.086,
+   "halo_k06": 100.072,
+   "halo_k07": 63.774,
+   "halo_k08": null,
+   "halo_k09": null,
+   "halo_k10": null,
+   "halo_k11": null,
+   "halo_k12": null,
+   "nohalo_k00": null,
+   "nohalo_k01": null,
+   "nohalo_k02": null,
+   "nohalo_k03": null,
+   "nohalo_k04": null,
+   "nohalo_k05": null,
+   "nohalo_k06": null,
+   "nohalo_k07": null,
+   "nohalo_k08": null,
+   "nohalo_k09": null,
+   "nohalo_k10": null,
+   "nohalo_k11": null,
+   "nohalo_k12": null
+  },
+  "runs": {
+   "halo": "r2_chzb_44c35636_ii_sa50_r12",
+   "nohalo": "r2_chzb_44c35636_ii_nohalo_sa50_r12"
+  },
+  "caveats": [
+   "GALPROP v57 validation (D2) not passed",
+   "Stage C1 failed on our setup (+292 vs their -572); C2D pending"
+  ]
+ },
+ "sa50_r12_chza179500e": {
+  "verdict": "not ready",
+  "asimov_gate": {
+   "run": "r2_chzb_a179500e_ii_asimov_sa50_r12",
+   "pass": false,
+   "problems": [
+    "r2_chzb_a179500e_ii_asimov_sa50_r12 k04: N/tau unknown (not a pass)",
+    "r2_chzb_a179500e_ii_asimov_sa50_r12 k05: N/tau unknown (not a pass)",
+    "r2_chzb_a179500e_ii_asimov_sa50_r12 k06: N/tau unknown (not a pass)"
+   ],
+   "rows": [
+    {
+     "run": "r2_chzb_a179500e_ii_asimov_sa50_r12",
+     "k": 4,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.3532957136631012,
+     "sigma": 0.022978663444519043,
+     "pull": -0.004103212405126859
+    },
+    {
+     "run": "r2_chzb_a179500e_ii_asimov_sa50_r12",
+     "k": 5,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.39660951495170593,
+     "sigma": 0.02613644301891327,
+     "pull": -0.008818531585468848
+    },
+    {
+     "run": "r2_chzb_a179500e_ii_asimov_sa50_r12",
+     "k": 6,
+     "label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+     "p50": 0.2996494174003601,
+     "sigma": 0.03013654053211212,
+     "pull": -0.02191965593847865
+    }
+   ],
+   "min_N_tau": null
+  },
+  "data_task_problems": [
+   "r2_chzb_a179500e_ii_sa50_r12 k04: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_sa50_r12 k05: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_sa50_r12 k06: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_sa50_r12 k07: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_nohalo_sa50_r12 k04: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_nohalo_sa50_r12 k05: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_nohalo_sa50_r12 k06: N/tau unknown (not a pass)",
+   "r2_chzb_a179500e_ii_nohalo_sa50_r12 k07: N/tau unknown (not a pass)"
+  ],
+  "N_tau_data": {
+   "halo_k04": null,
+   "halo_k05": null,
+   "halo_k06": null,
+   "halo_k07": null,
+   "nohalo_k04": null,
+   "nohalo_k05": null,
+   "nohalo_k06": null,
+   "nohalo_k07": null
+  },
+  "runs": {
+   "halo": "r2_chzb_a179500e_ii_sa50_r12",
+   "nohalo": "r2_chzb_a179500e_ii_nohalo_sa50_r12"
+  },
+  "caveats": [
+   "GALPROP v57 validation (D2) not passed",
+   "Stage C1 failed on our setup (+292 vs their -572); C2D pending"
+  ]
+ },
+ "fig6_psi": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": null,
+   "pass": true,
+   "problems": [],
+   "basis": "spherical halo, free radial profile (A4 psi shells); A4 Asimov gate passed in round 2 (NOTES sec. 13)"
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 53.874,
+   "halo_k01": 61.586,
+   "halo_k02": 52.524,
+   "halo_k03": 51.081,
+   "halo_k04": 52.859,
+   "halo_k05": 79.569,
+   "halo_k06": 82.074,
+   "halo_k07": 60.162,
+   "halo_k08": 72.659,
+   "halo_k09": 54.889,
+   "halo_k10": 59.976,
+   "halo_k11": 52.728,
+   "halo_k12": 56.419,
+   "nohalo_k00": 113.671,
+   "nohalo_k01": 153.435,
+   "nohalo_k02": 68.625,
+   "nohalo_k03": 57.896,
+   "nohalo_k04": 59.523,
+   "nohalo_k05": 53.623,
+   "nohalo_k06": 54.521,
+   "nohalo_k07": 50.551,
+   "nohalo_k08": 59.681,
+   "nohalo_k09": 52.484,
+   "nohalo_k10": 70.986,
+   "nohalo_k11": 62.93,
+   "nohalo_k12": 61.85
+  },
+  "runs": {
+   "halo": "r2_psi_data",
+   "nohalo": "r2_fig4_edep"
+  },
+  "caveats": []
+ }
+}

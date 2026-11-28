@@ -1,0 +1,30 @@
+{
+  "_comment": "Cholis et al. components at production grade (cholis_geometry.py, geometry tag 44c35636), replacing the public maps in r2_cholis3d_ii_sa50_r12 and nothing else; our rho^2 halo free. the scope note, 28 Oct 2026. Compare with our bubbles on the same pixels (fig6 / D3 own fit).",
+  "base_config": "base_pixelwise.json",
+  "name": "pixelwise_r2_chzb_44c35636_ii_sa50_r12",
+  "mcmc_dir": "../pixelwise_r2/r2_chzb_44c35636_ii_sa50_r12",
+  "init_from_dir": "../global_systematics/r2_chzb_44c35636_seed_ii_sa50_r12",
+  "ext_mask": "../../../fermi_data/totani/processed/templates/mask_sources_combined_edep.fits",
+  "include_disk": false,
+  "disk_cut": 10.0,
+  "roi_lat": 60.0,
+  "negative_keys": [
+    "nfw",
+    "fb_neg"
+  ],
+  "energy_bin_workers": 1,
+  "mcmc_workers": 1,
+  "progress": false,
+  "labels": [
+    "gas_v57_sa50_r12_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_v57_sa50_r12_psf",
+    "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+    "chz_flat_44c35636_psf",
+    "chz_inner_44c35636_psf",
+    "chz_cocoons_44c35636_psf"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+ "fig6_bint_fbflat": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": null,
+   "pass": true,
+   "problems": [],
+   "basis": "rho^2 halo plus a free flat interior (our outline); bubble_interior gate.json passed 8 Nov 2026"
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 91.919,
+   "halo_k01": 56.8,
+   "halo_k02": 65.102,
+   "halo_k03": 59.829,
+   "halo_k04": 59.598,
+   "halo_k05": 59.916,
+   "halo_k06": 58.138,
+   "halo_k07": 63.423,
+   "halo_k08": 63.438,
+   "halo_k09": 64.834,
+   "halo_k10": 66.547,
+   "halo_k11": 56.9,
+   "halo_k12": 57.438,
+   "nohalo_k00": 61.58,
+   "nohalo_k01": 54.782,
+   "nohalo_k02": 139.298,
+   "nohalo_k03": 56.427,
+   "nohalo_k04": 55.12,
+   "nohalo_k05": 54.43,
+   "nohalo_k06": 54.427,
+   "nohalo_k07": 58.95,
+   "nohalo_k08": 60.755,
+   "nohalo_k09": 62.158,
+   "nohalo_k10": 66.8,
+   "nohalo_k11": 52.618,
+   "nohalo_k12": 55.435
+  },
+  "runs": {
+   "halo": "r2_bint_fbflat_halo",
+   "nohalo": "r2_bint_fbflat_nohalo"
+  },
+  "caveats": []
+ },
+ "fig6_bint_chzflatE": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": null,
+   "pass": true,
+   "problems": [],
+   "basis": "rho^2 halo plus a free flat interior (Cholis outline E); bubble_interior gate.json passed 8 Nov 2026"
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 81.272,
+   "halo_k01": 51.835,
+   "halo_k02": 63.539,
+   "halo_k03": 58.406,
+   "halo_k04": 52.588,
+   "halo_k05": 56.851,
+   "halo_k06": 52.834,
+   "halo_k07": 56.782,
+   "halo_k08": 59.954,
+   "halo_k09": 67.418,
+   "halo_k10": 58.376,
+   "halo_k11": 50.909,
+   "halo_k12": 52.854,
+   "nohalo_k00": 60.782,
+   "nohalo_k01": 53.628,
+   "nohalo_k02": 137.739,
+   "nohalo_k03": 51.959,
+   "nohalo_k04": 57.294,
+   "nohalo_k05": 51.891,
+   "nohalo_k06": 51.606,
+   "nohalo_k07": 56.692,
+   "nohalo_k08": 57.992,
+   "nohalo_k09": 54.844,
+   "nohalo_k10": 62.178,
+   "nohalo_k11": 55.11,
+   "nohalo_k12": 62.997
+  },
+  "runs": {
+   "halo": "r2_bint_chzflatE_halo",
+   "nohalo": "r2_bint_chzflatE_nohalo"
+  },
+  "caveats": []
+ },
+ "fig6_bint_fbflat_psi": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": null,
+   "pass": true,
+   "problems": [],
+   "basis": "psi-shell halo plus a free flat interior (our outline); bubble_interior gate_psi.json passed 8 Nov 2026"
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 60.517,
+   "halo_k01": 54.395,
+   "halo_k02": 61.683,
+   "halo_k03": 52.608,
+   "halo_k04": 54.136,
+   "halo_k05": 55.407,
+   "halo_k06": 53.227,
+   "halo_k07": 50.175,
+   "halo_k08": 56.764,
+   "halo_k09": 58.18,
+   "halo_k10": 63.513,
+   "halo_k11": 52.995,
+   "halo_k12": 57.51,
+   "nohalo_k00": 61.58,
+   "nohalo_k01": 54.782,
+   "nohalo_k02": 139.298,
+   "nohalo_k03": 56.427,
+   "nohalo_k04": 55.12,
+   "nohalo_k05": 54.43,
+   "nohalo_k06": 54.427,
+   "nohalo_k07": 58.95,
+   "nohalo_k08": 60.755,
+   "nohalo_k09": 62.158,
+   "nohalo_k10": 66.8,
+   "nohalo_k11": 52.618,
+   "nohalo_k12": 55.435
+  },
+  "runs": {
+   "halo": "r2_bint_fbflat_psi_halo",
+   "nohalo": "r2_bint_fbflat_nohalo"
+  },
+  "caveats": []
+ },
+ "fig6_bint_chzflatE_psi": {
+  "verdict": "pass",
+  "asimov_gate": {
+   "run": null,
+   "pass": true,
+   "problems": [],
+   "basis": "psi-shell halo plus a free flat interior (Cholis outline E); bubble_interior gate_psi.json passed 8 Nov 2026"
+  },
+  "data_task_problems": [],
+  "N_tau_data": {
+   "halo_k00": 61.43,
+   "halo_k01": 62.962,
+   "halo_k02": 63.401,
+   "halo_k03": 50.666,
+   "halo_k04": 50.12,
+   "halo_k05": 50.97,
+   "halo_k06": 51.037,
+   "halo_k07": 51.143,
+   "halo_k08": 55.465,
+   "halo_k09": 58.986,
+   "halo_k10": 61.192,
+   "halo_k11": 58.232,
+   "halo_k12": 50.512,
+   "nohalo_k00": 60.782,
+   "nohalo_k01": 53.628,
+   "nohalo_k02": 137.739,
+   "nohalo_k03": 51.959,
+   "nohalo_k04": 57.294,
+   "nohalo_k05": 51.891,
+   "nohalo_k06": 51.606,
+   "nohalo_k07": 56.692,
+   "nohalo_k08": 57.992,
+   "nohalo_k09": 54.844,
+   "nohalo_k10": 62.178,
+   "nohalo_k11": 55.11,
+   "nohalo_k12": 62.997
+  },
+  "runs": {
+   "halo": "r2_bint_chzflatE_psi_halo",
+   "nohalo": "r2_bint_chzflatE_nohalo"
+  },
+  "caveats": []
+ }
+}

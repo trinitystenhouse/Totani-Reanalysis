@@ -1,0 +1,660 @@
+{
+ "title": "D2: GALPROP v57 validation",
+ "criteria_source": "galprop_3d/the scope note, D2 validation (fixed 17 Oct 2026)",
+ "v54_leg": {
+  "leg": "v54",
+  "status": "SKIPPED",
+  "reason": "no WebRun run id is on record anywhere in the repo, so the WebRun maps cannot be named. Not invented. Pass --webrun-dir and --webrun-id once a WebRun run of SL_Z6_R30_T150_C2 exists."
+ },
+ "v57_leg": {
+  "label": "v57 baseline2012 / 2012 maps (SL_Z6_R30_T150_C2)",
+  "band_GeV": [
+   10.0,
+   40.0
+  ],
+  "planes_in_band_MeV": [
+   12284.880967903657,
+   15966.126630150377,
+   20750.481851310695,
+   26968.50069123621,
+   35049.78991546971
+  ],
+  "energy_grid_interpolated": false,
+  "tolerance": 0.2,
+  "quantities": {
+   "pi0": {
+    "all_b10": {
+     "n_pixels": 162304,
+     "integrated_ratio": 0.9841651133894739,
+     "median_pixel_ratio": 0.9858329092128724,
+     "p16_p84_pixel_ratio": [
+      0.9853151689946709,
+      0.9861940514326143
+     ],
+     "frac_pixels_within_20pct": 0.9994208399053628,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": true,
+     "median_within_20pct": true,
+     "pass": true
+    },
+    "roi_l60_b10_60": {
+     "n_pixels": 45214,
+     "integrated_ratio": 0.9820349303736592,
+     "median_pixel_ratio": 0.9860473757685329,
+     "p16_p84_pixel_ratio": [
+      0.9858186242407257,
+      0.9862622864428751
+     ],
+     "frac_pixels_within_20pct": 0.997920997920998,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": true,
+     "median_within_20pct": true,
+     "pass": true
+    },
+    "by_latitude_band": {
+     "b10_20": {
+      "n_pixels": 32768,
+      "integrated_ratio": 0.9840102700913028,
+      "median_pixel_ratio": 0.9858233431995522,
+      "p16_p84_pixel_ratio": [
+       0.9849886963459477,
+       0.9861631105770142
+      ],
+      "frac_pixels_within_20pct": 0.9990234375,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     },
+     "b20_40": {
+      "n_pixels": 59392,
+      "integrated_ratio": 0.9836227006445547,
+      "median_pixel_ratio": 0.9856325338524637,
+      "p16_p84_pixel_ratio": [
+       0.985215089431186,
+       0.9860519911118087
+      ],
+      "frac_pixels_within_20pct": 0.9990234375,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     },
+     "b40_60": {
+      "n_pixels": 43576,
+      "integrated_ratio": 0.9855547154351048,
+      "median_pixel_ratio": 0.9858681978765491,
+      "p16_p84_pixel_ratio": [
+       0.9854686419553924,
+       0.9862684593165396
+      ],
+      "frac_pixels_within_20pct": 0.9999082063521204,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     },
+     "b60_90": {
+      "n_pixels": 26568,
+      "integrated_ratio": 0.9860248398855198,
+      "median_pixel_ratio": 0.9860691943941143,
+      "p16_p84_pixel_ratio": [
+       0.9857858927879842,
+       0.9864276314189931
+      ],
+      "frac_pixels_within_20pct": 1.0,
+      "mean_ln_ratio": -0.014004327403158457,
+      "rms_ln_ratio": 0.0004340339521420532,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     }
+    },
+    "integrated_ratio_by_plane_b10": {
+     "1.16GeV": 0.9755556178755327,
+     "1.51GeV": 0.9774147130550948,
+     "1.96GeV": 0.9808336904268612,
+     "2.55GeV": 0.9830258238870995,
+     "3.31GeV": 0.9846467153494954,
+     "4.31GeV": 0.9855836233310311,
+     "5.6GeV": 0.9852338464248044,
+     "7.27GeV": 0.9849043423079399,
+     "9.45GeV": 0.9844844206266598,
+     "12.3GeV": 0.9843001860388219,
+     "16GeV": 0.98413039563188,
+     "20.8GeV": 0.9840678305692778,
+     "27GeV": 0.9839407601492329,
+     "35GeV": 0.9840761718973241,
+     "45.6GeV": 0.9839591809111162,
+     "59.2GeV": 0.9840294574886669,
+     "76.9GeV": 0.9845321923079643,
+     "100GeV": 0.9840062317176148
+    }
+   },
+   "bremss": {
+    "all_b10": {
+     "n_pixels": 162304,
+     "integrated_ratio": 0.6429496830257516,
+     "median_pixel_ratio": 0.6152006837963497,
+     "p16_p84_pixel_ratio": [
+      0.5609645593718647,
+      0.6718571365131549
+     ],
+     "frac_pixels_within_20pct": 0.0029758970820189276,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": false,
+     "median_within_20pct": false,
+     "pass": false
+    },
+    "roi_l60_b10_60": {
+     "n_pixels": 45214,
+     "integrated_ratio": 0.6010681179016308,
+     "median_pixel_ratio": 0.5733787325606876,
+     "p16_p84_pixel_ratio": [
+      0.5237469775374133,
+      0.624725489734638
+     ],
+     "frac_pixels_within_20pct": 0.0007740965187773699,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": false,
+     "median_within_20pct": false,
+     "pass": false
+    },
+    "by_latitude_band": {
+     "b10_20": {
+      "n_pixels": 32768,
+      "integrated_ratio": 0.6691918600611741,
+      "median_pixel_ratio": 0.6622821512852748,
+      "p16_p84_pixel_ratio": [
+       0.5878028765932825,
+       0.703745167756849
+      ],
+      "frac_pixels_within_20pct": 0.01141357421875,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     },
+     "b20_40": {
+      "n_pixels": 59392,
+      "integrated_ratio": 0.6257572806677998,
+      "median_pixel_ratio": 0.6252502372915536,
+      "p16_p84_pixel_ratio": [
+       0.5486105204395004,
+       0.6744759537696531
+      ],
+      "frac_pixels_within_20pct": 0.0018352640086206897,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     },
+     "b40_60": {
+      "n_pixels": 43576,
+      "integrated_ratio": 0.6150812983537537,
+      "median_pixel_ratio": 0.6025352948435161,
+      "p16_p84_pixel_ratio": [
+       0.5577586677742171,
+       0.6445865789772037
+      ],
+      "frac_pixels_within_20pct": 0.0,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     },
+     "b60_90": {
+      "n_pixels": 26568,
+      "integrated_ratio": 0.6018604330346691,
+      "median_pixel_ratio": 0.5958749996224746,
+      "p16_p84_pixel_ratio": [
+       0.5698354730103322,
+       0.6210381659196781
+      ],
+      "frac_pixels_within_20pct": 0.0,
+      "mean_ln_ratio": -0.5195874163212155,
+      "rms_ln_ratio": 0.04263081438838961,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     }
+    },
+    "integrated_ratio_by_plane_b10": {
+     "1.16GeV": 0.0605441358965707,
+     "1.51GeV": 0.07419238892172714,
+     "1.96GeV": 0.09816683778892543,
+     "2.55GeV": 0.1264912980570859,
+     "3.31GeV": 0.16640274254188542,
+     "4.31GeV": 0.22736510655058442,
+     "5.6GeV": 0.2814574880299097,
+     "7.27GeV": 0.36098085615968306,
+     "9.45GeV": 0.42971367406620503,
+     "12.3GeV": 0.5273712894958801,
+     "16GeV": 0.6224413821197401,
+     "20.8GeV": 0.740142859204049,
+     "27GeV": 0.887891478570568,
+     "35GeV": 1.056454079596206,
+     "45.6GeV": 1.2647041701588817,
+     "59.2GeV": 1.509581650656028,
+     "76.9GeV": 1.813843729446618,
+     "100GeV": 2.175782046425393
+    }
+   },
+   "ics": {
+    "all_b10": {
+     "n_pixels": 162304,
+     "integrated_ratio": 1.3159117160100275,
+     "median_pixel_ratio": 1.3912847749660726,
+     "p16_p84_pixel_ratio": [
+      1.0266836663805587,
+      1.960584309432966
+     ],
+     "frac_pixels_within_20pct": 0.30763259069400634,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": false,
+     "median_within_20pct": false,
+     "pass": false
+    },
+    "roi_l60_b10_60": {
+     "n_pixels": 45214,
+     "integrated_ratio": 0.9589905661575369,
+     "median_pixel_ratio": 0.9989253878677137,
+     "p16_p84_pixel_ratio": [
+      0.8685845895569265,
+      1.1186577786429122
+     ],
+     "frac_pixels_within_20pct": 0.9742115274030168,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": true,
+     "median_within_20pct": true,
+     "pass": true
+    },
+    "by_latitude_band": {
+     "b10_20": {
+      "n_pixels": 32768,
+      "integrated_ratio": 1.354159692989207,
+      "median_pixel_ratio": 1.8543442665777872,
+      "p16_p84_pixel_ratio": [
+       0.901455070765311,
+       2.6966468060486175
+      ],
+      "frac_pixels_within_20pct": 0.306640625,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     },
+     "b20_40": {
+      "n_pixels": 59392,
+      "integrated_ratio": 1.2850210812821208,
+      "median_pixel_ratio": 1.474959767044342,
+      "p16_p84_pixel_ratio": [
+       0.9419257739639854,
+       1.99006639252575
+      ],
+      "frac_pixels_within_20pct": 0.35546875,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     },
+     "b40_60": {
+      "n_pixels": 43576,
+      "integrated_ratio": 1.2989166586069936,
+      "median_pixel_ratio": 1.3544454826930508,
+      "p16_p84_pixel_ratio": [
+       1.0798950033778354,
+       1.6266384614029752
+      ],
+      "frac_pixels_within_20pct": 0.33876445749954104,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     },
+     "b60_90": {
+      "n_pixels": 26568,
+      "integrated_ratio": 1.3111552081979603,
+      "median_pixel_ratio": 1.318971691231861,
+      "p16_p84_pixel_ratio": [
+       1.2036182040091543,
+       1.4458494746267823
+      ],
+      "frac_pixels_within_20pct": 0.15085817524841916,
+      "mean_ln_ratio": 0.276762941840637,
+      "rms_ln_ratio": 0.08200215840626192,
+      "integrated_within_20pct": false,
+      "median_within_20pct": false,
+      "pass": false
+     }
+    },
+    "integrated_ratio_by_plane_b10": {
+     "1.16GeV": 0.2763710050110432,
+     "1.51GeV": 0.3197742124323095,
+     "1.96GeV": 0.37137781966644434,
+     "2.55GeV": 0.43058731949623974,
+     "3.31GeV": 0.5001904380811885,
+     "4.31GeV": 0.5784862856109453,
+     "5.6GeV": 0.6728064799512683,
+     "7.27GeV": 0.7818053665536222,
+     "9.45GeV": 0.9182817243467234,
+     "12.3GeV": 1.0682644470833278,
+     "16GeV": 1.2447068152983392,
+     "20.8GeV": 1.4416693533471934,
+     "27GeV": 1.6755918771766323,
+     "35GeV": 1.9344757842780846,
+     "45.6GeV": 2.2209794600623964,
+     "59.2GeV": 2.5357362013523277,
+     "76.9GeV": 2.896658478014689,
+     "100GeV": 3.332399096252286
+    }
+   },
+   "pi0+bremss": {
+    "all_b10": {
+     "n_pixels": 162304,
+     "integrated_ratio": 0.9648037104197029,
+     "median_pixel_ratio": 0.965287369750808,
+     "p16_p84_pixel_ratio": [
+      0.963795596802767,
+      0.9674881929551362
+     ],
+     "frac_pixels_within_20pct": 0.9994208399053628,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": true,
+     "median_within_20pct": true,
+     "pass": true
+    },
+    "roi_l60_b10_60": {
+     "n_pixels": 45214,
+     "integrated_ratio": 0.9608811123523028,
+     "median_pixel_ratio": 0.9637816107937456,
+     "p16_p84_pixel_ratio": [
+      0.9611825960895223,
+      0.9660657039482574
+     ],
+     "frac_pixels_within_20pct": 0.997920997920998,
+     "mean_ln_ratio": -Infinity,
+     "rms_ln_ratio": NaN,
+     "integrated_within_20pct": true,
+     "median_within_20pct": true,
+     "pass": true
+    },
+    "by_latitude_band": {
+     "b10_20": {
+      "n_pixels": 32768,
+      "integrated_ratio": 0.9659196913694671,
+      "median_pixel_ratio": 0.9671025067441973,
+      "p16_p84_pixel_ratio": [
+       0.9642484561163361,
+       0.969163117518075
+      ],
+      "frac_pixels_within_20pct": 0.9990234375,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     },
+     "b20_40": {
+      "n_pixels": 59392,
+      "integrated_ratio": 0.9633438680351503,
+      "median_pixel_ratio": 0.9654037575499035,
+      "p16_p84_pixel_ratio": [
+       0.9623821557757574,
+       0.9676425044061037
+      ],
+      "frac_pixels_within_20pct": 0.9990234375,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     },
+     "b40_60": {
+      "n_pixels": 43576,
+      "integrated_ratio": 0.9650025303182406,
+      "median_pixel_ratio": 0.9650247818686581,
+      "p16_p84_pixel_ratio": [
+       0.9639480653834479,
+       0.9663890089042042
+      ],
+      "frac_pixels_within_20pct": 0.9999082063521204,
+      "mean_ln_ratio": -Infinity,
+      "rms_ln_ratio": NaN,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     },
+     "b60_90": {
+      "n_pixels": 26568,
+      "integrated_ratio": 0.9652406652574043,
+      "median_pixel_ratio": 0.9650646913013463,
+      "p16_p84_pixel_ratio": [
+       0.9647423594705451,
+       0.9656509759463108
+      ],
+      "frac_pixels_within_20pct": 1.0,
+      "mean_ln_ratio": -0.035455842471820744,
+      "rms_ln_ratio": 0.0005560208831885394,
+      "integrated_within_20pct": true,
+      "median_within_20pct": true,
+      "pass": true
+     }
+    },
+    "integrated_ratio_by_plane_b10": {
+     "1.16GeV": 0.7798199466065812,
+     "1.51GeV": 0.802759720950144,
+     "1.96GeV": 0.8333622167598511,
+     "2.55GeV": 0.8630678221606198,
+     "3.31GeV": 0.887084029765812,
+     "4.31GeV": 0.911172885823604,
+     "5.6GeV": 0.9241688287365192,
+     "7.27GeV": 0.9375283711229278,
+     "9.45GeV": 0.9459882580749714,
+     "12.3GeV": 0.9557149787016603,
+     "16GeV": 0.9633869512507607,
+     "20.8GeV": 0.97121532896634,
+     "27GeV": 0.9793834461664205,
+     "35GeV": 0.9872151283435985,
+     "45.6GeV": 0.9949641765369349,
+     "59.2GeV": 1.00283561529277,
+     "76.9GeV": 1.0113619192889518,
+     "100GeV": 1.0190503574417684
+    }
+   }
+  },
+  "criterion": {
+   "definition": "within 20% at |b| >= 10, 10-40 GeV, for BOTH the ROI-integrated flux ratio and the median pixel ratio, for pi0+bremss and for IC each",
+   "per_quantity": {
+    "pi0+bremss": {
+     "integrated_ratio": 0.9648037104197029,
+     "median_pixel_ratio": 0.965287369750808,
+     "pass": true
+    },
+    "ics": {
+     "integrated_ratio": 1.3159117160100275,
+     "median_pixel_ratio": 1.3912847749660726,
+     "pass": false
+    }
+   },
+   "pass": false
+  },
+  "leg": "v57",
+  "run_dir": "galprop/runs/out/baseline2012",
+  "reference_dir": "/tmpdir/job/24695.undefined/ref2012",
+  "v57_units_declared": "dnde",
+  "files_v57": {
+   "pi0": "pi0_decay_healpix_57_baseline2012.gz",
+   "bremss": "bremss_healpix_57_baseline2012.gz",
+   "ics": "ics_isotropic_healpix_57_baseline2012.gz"
+  },
+  "files_2012": {
+   "pi0": "pi0_decay_healpix_54_Lorimer_z6kpc_R30kpc_Ts150K_EBV2mag.gz",
+   "bremss": "bremss_healpix_54_Lorimer_z6kpc_R30kpc_Ts150K_EBV2mag.gz",
+   "ics": "ics_isotropic_healpix_54_Lorimer_z6kpc_R30kpc_Ts150K_EBV2mag.gz"
+  }
+ },
+ "fig8_leg": {
+  "pairs": {
+   "sa0_r12,sa50_r12": {
+    "pair": "sa0_r12,sa50_r12",
+    "digitised_panel": "SA50",
+    "gas_and_isrf_note": "our pair: 3D gas, 3D ISRF R12; Fig. 8: standard 2D ring gas and standard 2D ISRF, GALPROP v56. The gas differs, and for an R12 pair so does the radiation field.",
+    "quantity": "(SAb - SAa)/SAa of the total intensity (pi0 + bremss + IC)",
+    "verdict": null,
+    "verdict_note": "left for the authors (the decision log): which pair counts for D2",
+    "planes": {
+     "10.6MeV": {
+      "energy_MeV": 10.579315,
+      "status": "not available",
+      "reason": "our v57 energy grid starts at 32 MeV (galdef E_gamma_min), above 10.579315 MeV; not extrapolated"
+     },
+     "1.2GeV": {
+      "energy_MeV": 1184.057105,
+      "status": "compared",
+      "panel": "SA50_1.2GeV",
+      "ours_roi_b10": {
+       "mean": 0.040195929853200224,
+       "median": 0.033484189401138
+      },
+      "n_pixels_compared": 40704,
+      "n_censored_or_missing_in_b10": 0,
+      "digitisation_level_step": 0.0022058823529411686,
+      "digitisation_halfwidth": 0.0011029411764705843,
+      "sign_agreement_fraction": 0.9359805937879028,
+      "n_pixels_for_sign": 37926,
+      "ours_minus_theirs_in_levels": {
+       "p16": 1.8195780219846973,
+       "median": 4.974578936683091,
+       "p84": 12.236399283514158
+      },
+      "frac_within_1_level": 0.08790290880503145,
+      "frac_within_3_levels": 0.2755748820754717,
+      "rms_ours": 0.062319207508911796,
+      "rms_theirs": 0.046242961181263705,
+      "rms_ratio_ours_over_theirs": 1.3476474238886267,
+      "slope_ours_on_theirs": 1.3330058204748383,
+      "pearson_r": 0.9909669637692514
+     },
+     "79GeV": {
+      "energy_MeV": 78456.78606,
+      "status": "compared",
+      "panel": "SA50_79GeV",
+      "ours_roi_b10": {
+       "mean": -0.05605984456512772,
+       "median": -0.0727323711944653
+      },
+      "n_pixels_compared": 40704,
+      "n_censored_or_missing_in_b10": 0,
+      "digitisation_level_step": 0.0022058823529411686,
+      "digitisation_halfwidth": 0.0011029411764705843,
+      "sign_agreement_fraction": 0.7832550664222395,
+      "n_pixels_for_sign": 39821,
+      "ours_minus_theirs_in_levels": {
+       "p16": -43.01040886494238,
+       "median": -34.398914555388345,
+       "p84": -18.330259434303127
+      },
+      "frac_within_1_level": 0.0007370283018867925,
+      "frac_within_3_levels": 0.010097287735849057,
+      "rms_ours": 0.10139687129233985,
+      "rms_theirs": 0.06479940540113582,
+      "rms_ratio_ours_over_theirs": 1.5647808905753098,
+      "slope_ours_on_theirs": 1.0649028143794157,
+      "pearson_r": 0.9782963833555174
+     }
+    }
+   },
+   "sa0,sa50": {
+    "pair": "sa0,sa50",
+    "digitised_panel": "SA50",
+    "gas_and_isrf_note": "our pair: 3D gas, standard 2D ISRF; Fig. 8: standard 2D ring gas and standard 2D ISRF, GALPROP v56. The gas differs, and for an R12 pair so does the radiation field.",
+    "quantity": "(SAb - SAa)/SAa of the total intensity (pi0 + bremss + IC)",
+    "verdict": null,
+    "verdict_note": "left for the authors (the decision log): which pair counts for D2",
+    "planes": {
+     "10.6MeV": {
+      "energy_MeV": 10.579315,
+      "status": "not available",
+      "reason": "our v57 energy grid starts at 32 MeV (galdef E_gamma_min), above 10.579315 MeV; not extrapolated"
+     },
+     "1.2GeV": {
+      "energy_MeV": 1184.057105,
+      "status": "compared",
+      "panel": "SA50_1.2GeV",
+      "ours_roi_b10": {
+       "mean": 0.04072051270395337,
+       "median": 0.03476111474066071
+      },
+      "n_pixels_compared": 40704,
+      "n_censored_or_missing_in_b10": 0,
+      "digitisation_level_step": 0.0022058823529411686,
+      "digitisation_halfwidth": 0.0011029411764705843,
+      "sign_agreement_fraction": 0.9064168324086674,
+      "n_pixels_for_sign": 38212,
+      "ours_minus_theirs_in_levels": {
+       "p16": 2.9167205795091795,
+       "median": 5.643930879682333,
+       "p84": 11.155900420461444
+      },
+      "frac_within_1_level": 0.026434748427672957,
+      "frac_within_3_levels": 0.1683618317610063,
+      "rms_ours": 0.06088264089300417,
+      "rms_theirs": 0.046242961181263705,
+      "rms_ratio_ours_over_theirs": 1.3165817961863575,
+      "slope_ours_on_theirs": 1.2971397209986935,
+      "pearson_r": 0.9903944668043054
+     },
+     "79GeV": {
+      "energy_MeV": 78456.78606,
+      "status": "compared",
+      "panel": "SA50_79GeV",
+      "ours_roi_b10": {
+       "mean": -0.058468365440822345,
+       "median": -0.07475782754251793
+      },
+      "n_pixels_compared": 40704,
+      "n_censored_or_missing_in_b10": 0,
+      "digitisation_level_step": 0.0022058823529411686,
+      "digitisation_halfwidth": 0.0011029411764705843,
+      "sign_agreement_fraction": 0.7759815242494227,
+      "n_pixels_for_sign": 39836,
+      "ours_minus_theirs_in_levels": {
+       "p16": -44.426193356495425,
+       "median": -35.319754910793336,
+       "p84": -19.40441586111302
+      },
+      "frac_within_1_level": 0.0005896226415094339,
+      "frac_within_3_levels": 0.010932586477987422,
+      "rms_ours": 0.10280575371527662,
+      "rms_theirs": 0.06479940540113582,
+      "rms_ratio_ours_over_theirs": 1.5865231027794988,
+      "slope_ours_on_theirs": 1.0543666587047804,
+      "pearson_r": 0.975358783576556
+     }
+    }
+   }
+  },
+  "note": "No pair of ours is exactly Fig. 8's (SA0 and SA50 both with 2D ring gas and the standard ISRF). Every verdict is null: left for the authors (the decision log): which pair counts for D2. The missing run is SA0 with 2D ring gas and the standard ISRF (one GALPROP run, about 3.5 h and 151 GB).",
+  "verdict": null
+ },
+ "d2_verdict": null,
+ "d2_verdict_note": "D2 passes only when the v57 leg passes AND the authors records the Fig. 8 pair that counts and its verdict. Until then every 3D number carries 'GALPROP v57 validation (D2) not passed'.",
+ "v57_leg_pass": false
+}

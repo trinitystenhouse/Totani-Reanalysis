@@ -1,0 +1,67 @@
+{
+ "model": "fig6",
+ "templates": "public maps",
+ "runs": {
+  "1_nohalo_cholis": "r2_cholis_ii_nohalo_data",
+  "2_nohalo_ours": "r2_fig4_edep",
+  "3_halo_cholis": "r2_cholis_ii_data",
+  "4_halo_ours": "r2_mask_default"
+ },
+ "statistic": "2 Delta lnL from loglike_ml (positive = the first fit is better); a diagnostic, never a significance. Our bubbles: 2 templates per bin, Cholis: 3 per bin; halo: 1 per bin",
+ "comparisons": {
+  "halo_pref_cholis (3 vs 1)": {
+   "per_bin": {
+    "k03": 43.25,
+    "k04": 41.9375,
+    "k05": 66.5625,
+    "k06": 19.078125,
+    "k07": 23.65625
+   },
+   "sum_10_40_GeV": 127.578125,
+   "missing": []
+  },
+  "halo_pref_ours (4 vs 2)": {
+   "per_bin": {
+    "k03": null,
+    "k04": 377.1875,
+    "k05": null,
+    "k06": null,
+    "k07": null
+   },
+   "sum_10_40_GeV": null,
+   "missing": [
+    "k03",
+    "k05",
+    "k06",
+    "k07"
+   ]
+  },
+  "ours_minus_cholis_nohalo (2 vs 1)": {
+   "per_bin": {
+    "k03": null,
+    "k04": -255.5,
+    "k05": null,
+    "k06": null,
+    "k07": null
+   },
+   "sum_10_40_GeV": null,
+   "missing": [
+    "k03",
+    "k05",
+    "k06",
+    "k07"
+   ]
+  },
+  "ours_minus_cholis_halo (4 vs 3)": {
+   "per_bin": {
+    "k03": 453.125,
+    "k04": 79.75,
+    "k05": 40.96875,
+    "k06": -24.359375,
+    "k07": 11.140625
+   },
+   "sum_10_40_GeV": 96.359375,
+   "missing": []
+  }
+ }
+}

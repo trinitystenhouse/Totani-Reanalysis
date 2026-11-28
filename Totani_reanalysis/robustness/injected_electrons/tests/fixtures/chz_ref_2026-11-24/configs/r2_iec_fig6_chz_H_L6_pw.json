@@ -1,0 +1,33 @@
+{
+  "_comment": "Injected electrons in both setups (injected_electrons/CHZ_CONSTNORM_README.md (single-normalisation test, CHZ-set members)): member fig6_chz, setup H, template hardic_bulge_burst_l_psf, POWER test: sign-free injected on the Asimov mock with the injected template at 0.3 (PROVISIONAL unit: coefficient = theta), all 13 bins. Base r2_chzb_44c35636_ii_fig6. Written by ie_two_setups.py, never run when written.",
+  "base_config": "base_pixelwise.json",
+  "counts": "../../../fermi_data/totani/processed/mock_r2/asimov_iepw_fig6_chz_L6_counts.fits",
+  "disk_cut": 10.0,
+  "energy_bin_workers": 1,
+  "ext_mask": "../../../fermi_data/totani/processed/templates/mask_sources_combined_edep.fits",
+  "include_disk": false,
+  "init_from_dir": "../global_systematics/r2_chzb_44c35636_seed_ii_fig6",
+  "labels": [
+    "gas_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_psf",
+    "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+    "chz_flat_44c35636_psf",
+    "chz_inner_44c35636_psf",
+    "chz_cocoons_44c35636_psf",
+    "hardic_bulge_burst_l_psf"
+  ],
+  "mcmc_dir": "../pixelwise_r2/r2_iec_fig6_chz_H_L6_pw",
+  "mcmc_workers": 1,
+  "name": "pixelwise_r2_iec_fig6_chz_H_L6_pw",
+  "negative_keys": [
+    "nfw",
+    "fb_neg",
+    "hardic_bulge_burst_l_psf"
+  ],
+  "progress": false,
+  "roi_lat": 60.0
+}

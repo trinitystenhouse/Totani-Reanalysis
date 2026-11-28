@@ -1,0 +1,14 @@
+{
+ "0.6": {
+  "photon_energy_fraction": 0.00988565695496995,
+  "epm_energy_fraction": 0.7321619997867799
+ },
+ "1.0": {
+  "photon_energy_fraction": 0.06136018717240473,
+  "epm_energy_fraction": 0.7005039014058765
+ },
+ "2.0": {
+  "photon_energy_fraction": 0.09926923007864424,
+  "epm_energy_fraction": 0.6767381482506196
+ }
+}

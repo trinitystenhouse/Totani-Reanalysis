@@ -1,0 +1,1350 @@
+# Robustness tests: results registry, read by collect_results.py (see RUNBOOK_results.md).
+#
+# One entry per test. Paths in `paths` are relative to the local data folder (HALO_LOCAL_DATA) that holds this
+# repo. `manifest` paths are relative to the mini repo root (the local staging mirror
+# cluster_run_tree/, = cluster_run_tree on the cluster). Task numbers are
+# line numbers among the manifest's non-comment lines, as in jobs/run_r2.qsub.
+#
+# Report commands run from Totani_reanalysis/ and may use the placeholders
+#   {py}      the Python interpreter running collect_results.py
+#   {cache}   the local chain cache (r2cache/), layout <run>/mcmc_results_kNN.npz
+#   {logs}    a temporary folder holding the newest log of every task of this test
+#   {out}     where report JSONs go (robustness/<dir>/, or the --sandbox folder)
+#   {figout}  where report figures go (robustness/<dir>/figures/, or the --sandbox folder)
+# An argument holding {logs} is dropped, with the flag before it, when no logs are cached.
+#
+# runs: run name -> expected bins, as a list or "a-b". state: final (report done and quoted in
+# NOTES, rerun only with --rerun-final), partial (some tasks still to run), staged (waiting
+# for the scheduler), planned (code or manifest not ready, plugs in later). job_ids: null
+# means "fill in after qsub" (status prints the job ids it finds in the logs).
+# run_prefix: runs in the manifest with this prefix are added automatically (for tests whose
+# manifest does not exist yet).
+#
+# Gate types (the data report is refused until the gate passes)
+#   asimov_pulls   |p50 - truth| / (0.5 (p84 - p16)) <= max_abs_pull for every label of every
+#                  check in every gate bin, and every gate task N/tau >= min_n_tau.
+#                  percentiles: stored = the f_p16/f_p50/f_p84 saved by the sampler (the A1,
+#                  A4, A5 and A5c scope definition), clean = from the chains after dropping the
+#                  stranded leading steps (a5b_shape.load_clean, NOTES sec. 15).
+#                  labels: split_pieces (every nfw_rho2split_* label), halo (halo_label), or
+#                  prefix:<p>. truth: defaults to truth_fig6_halo.
+#   default_rerun  halo p50 of the default rerun within max_rel of fig6 in every bin, and
+#                  every task N/tau >= min_n_tau
+#   convergence    every listed task present and N/tau >= min_n_tau (no Asimov for this fit type)
+#   script         the report script validates first and exits non-zero on failure
+#   manual         checked by hand, criterion recorded here, no automatic report
+#   pending        criterion not yet in the pipeline, data report refused
+# N/tau comes from the cached job logs, or else from convergence_json (written by the report
+# when the logs were read through the mount). Unknown N/tau is not a pass.
+# recorded_exception: a gate failure already recorded in NOTES, with the decision. It is
+# printed with every run, covers only the bins listed, and never widens the criterion.
+# provisional_report_if_no_runs: the report may run before any task of this test exists
+# (the script then uses its documented fallback, labelled provisional in NOTES).
+# min_drop (clean percentiles only): drop at least this many leading saved steps, where a scope
+# fixes the number (B: 20).
+# requires: [{json, key, equals, why}] prerequisites read from robustness/<json> before the
+# gate (B: the local generator validation). Unmet = BLOCKED, no submission advice, no report.
+# report step `validate`: the same form, checked on the step's own output JSON after it runs.
+# A step whose own validation fails stops the test and its numbers must not be quoted.
+#
+# paper_items: item numbers of the manuscript change list in the (private) writing scope.
+
+version: 1
+
+paths:
+  cache: r2cache
+  cache_logs: r2cache/_logs
+  cache_logs_extra: [r2cache/logs]   # also holds the logs of jobs 7526 to 18987 (pull_from_mount.py); scan_cache_logs merges both
+  mount: cluster_mirror
+  mount_runs: cluster_mirror/Totani_reanalysis/mcmc/pixelwise_r2
+  mount_logs: cluster_mirror/logs
+  incoming: r2_incoming          # local rsync target, same layout as the mini repo root
+  staging: cluster_run_tree
+  paper_figures: my_work/Totani_Reanalysis_v3/paper_figures
+  fig6: ../pixelwise_mcmc/pixelwise_mcmc_results_fig6   # relative to the local data folder
+
+remote:
+  host: cluster
+  root: Scratch/cluster_run_tree
+  runs: Scratch/cluster_run_tree/Totani_reanalysis/mcmc/pixelwise_r2
+  logs: Scratch/cluster_run_tree/logs
+  galprop_logs: Scratch/galprop/logs
+  mac_year2: "$HALO_LOCAL_DATA"
+
+fit_job_name: r2_latband          # -N of jobs/run_r2.qsub, logs/r2_latband.o<jobid>.<task>
+replacements:                     # "run:kNN" -> rerun of the same config that stands in for that bin (status, gates, money plots)
+  "r2_cholis_iii_data:k12": {run: r2_cholis_iii_data_long, why: "R1, job 15305, nsteps 120000, N/tau 54.2 (the original stopped at N/tau 32.7); REMAINING_WORK.md R1"}
+fit_job_patterns:                 # run_r2.qsub fits submitted with -N (fnmatch): D3 and D-A8 chains, R1/R2
+  - "d3_own_*"
+  - "d3_gate_*"
+  - "da8_*"
+  - "r2_R1"
+  - "r2_R2"
+  - "r2_R2gate"
+  - "chzgf_*"           # B6 gate fits (chz_ours.py gate chains), added 3 Nov 2026
+  - "chzf_*"            # B6 data fits, added 3 Nov 2026
+  - "r085f_*"          # B12 fits (submit_r085_chain.sh), added 3 Nov 2026
+  - "r085gf_*"
+  - "r085chz_*"
+  - "r2_r085"
+  - "null_gate"
+  - "null_*"
+  - "diskcut_scan"       # Fig. 7 disk-cut scan fits (jobs/build_diskcut_scan.py), added 24 Nov 2026 so their N/tau is read (SCAN10)
+run_script: jobs/run_r2.qsub
+halo_label: nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf
+truth_fig6_halo: {4: 0.35339, 5: 0.39684, 6: 0.30031}   # fig6 f_ml, the Asimov truth (NOTES sec. 9)
+
+tests:
+
+  A1:
+    title: "|b| split of the halo, three pieces"
+    dir: latitude_bands
+    state: final
+    notes: "NOTES sec. 10"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A1.tsv
+    job_ids: [192104]
+    runs:
+      r2_split_asimov: "4-6"
+      r2_split_data: "0-12"
+    gate:
+      type: asimov_pulls
+      criterion: "every piece within 1 sigma of truth at k04-k06, every task N/tau >= 50 (the scope note)"
+      checks:
+        - {run: r2_split_asimov, labels: split_pieces}
+      bins: "4-6"
+      percentiles: stored
+      max_abs_pull: 1.0
+      min_n_tau: 50
+      convergence_record: "NOTES sec. 10: 16/16 converged, N/tau 51-122 (logs not cached)"
+    report:
+      - argv: ["{py}", robustness/common/split_halo_report.py, --data, "{cache}/r2_split_data", --asimov, "{cache}/r2_split_asimov", --logs, "{logs}/*", --out, "{out}/A1_split_report.json", --check-a1]
+        outputs: [A1_split_report.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)"]
+    headlines:
+      - {name: "A1 |b| 20-40 / 10-20 at 20.8 GeV (k05)", json: A1_split_halo.json, key: [5, ratio_20_40]}
+      - {name: "A1 |b| 40-60 / 10-20 at 20.8 GeV (k05)", json: A1_split_halo.json, key: [5, ratio_40_60]}
+      - {name: "A1 |b| 20-40 / 10-20, 10-40 GeV (indep, regenerated by report --rerun-final)", json: A1_split_report.json, key: [bands, "10-40", ratios, indep, b20_40]}
+      - {name: "A1 |b| 40-60 / 10-20, 10-40 GeV (indep, regenerated by report --rerun-final)", json: A1_split_report.json, key: [bands, "10-40", ratios, indep, b40_90]}
+  A2:
+    title: "latitude-band fits (A2 data, A3 Asimov)"
+    dir: latitude_bands
+    state: final
+    notes: "NOTES secs. 7-8"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A2.tsv
+    job_ids: [null]
+    runs:
+      r2_data_lat10_20: "0-12"
+      r2_data_lat20_40: "0-12"
+      r2_data_lat40_60: "0-12"
+      r2_data_lat20_60: "0-12"
+      r2_data_lat30_60: "0-12"
+    extra_runs:            # fetched for the A7 chain-based redo, not counted as A2 tasks
+      r2_asimov_lat10_20: "4-6"
+      r2_asimov_lat20_40: "4-6"
+      r2_asimov_lat40_60: "4-6"
+    gate:
+      type: manual
+      criterion: "A3 Asimov recovery PASS, NOTES sec. 7 (2026-10-18)"
+    report: []
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)"]
+    headlines: []
+
+  A4:
+    title: "psi-shell split of the halo"
+    dir: psi_shells
+    state: final
+    notes: "NOTES sec. 13"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A45.tsv
+    job_ids: [9998386]
+    build: {job_name: r2_A45_tpl, job_id: 9998385}
+    runs:
+      r2_psi_asimov: "4-6"
+      r2_psi_data: "0-12"
+    gate:
+      type: asimov_pulls
+      criterion: "every psi piece within 1 sigma of truth at k04, k05, k06, every task N/tau >= 50 (scope Sec. 4)"
+      checks:
+        - {run: r2_psi_asimov, labels: split_pieces}
+      bins: "4-6"
+      percentiles: stored
+      max_abs_pull: 1.0
+      min_n_tau: 50
+      convergence_json: A4_psi_split.json
+    report:
+      - argv: ["{py}", robustness/common/split_halo_report.py, --data, "{cache}/r2_psi_data", --asimov, "{cache}/r2_psi_asimov", --logs, "{logs}/*", --out, "{out}/A4_psi_split.json"]
+        outputs: [A4_psi_split.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "13 (ring profile)"]
+    headlines:
+      - {name: "A4 psi 20-30 / 10-20, 10-40 GeV (joint)", json: A4_psi_split.json, key: [bands, "10-40", ratios, joint, psi20_30]}
+      - {name: "A4 psi 30-45 / 10-20, 10-40 GeV (joint)", json: A4_psi_split.json, key: [bands, "10-40", ratios, joint, psi30_45]}
+      - {name: "A4 psi >= 45 / 10-20, 10-40 GeV (joint)", json: A4_psi_split.json, key: [bands, "10-40", ratios, joint, psi45_180]}
+      - {name: "A4 2 Delta lnL, 10-40 GeV (diagnostic)", json: A4_psi_split.json, key: [bands, "10-40", two_dlnL], fmt: ".1f"}
+      - {name: "A4 2 Delta lnL, all bins (diagnostic)", json: A4_psi_split.json, key: [two_dlnL_all_bins], fmt: ".0f"}
+
+  A5:
+    title: "|b| x |l| split of the halo, six pieces"
+    dir: longitude_split
+    state: partial
+    notes: "NOTES sec. 13 (k12 to rerun)"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A45.tsv
+    job_ids: [9998386, 9999594, 9537]     # 9999594 and 9537: resubmissions of task 32 (k12)
+    build: {job_name: r2_A45_tpl, job_id: 9998385}
+    runs:
+      r2_lonlat_asimov: "4-6"
+      r2_lonlat_data: "0-12"
+    gate:
+      type: asimov_pulls
+      criterion: "every piece within 1 sigma of truth (0.35339, 0.39684, 0.30031 at k04-k06), every task converged (scope Sec. 4)"
+      checks:
+        - {run: r2_lonlat_asimov, labels: split_pieces}
+      bins: "4-6"
+      percentiles: stored
+      max_abs_pull: 1.0
+      min_n_tau: 50
+      convergence_json: A5_lonlat_split.json
+    report:
+      - argv: ["{py}", robustness/common/split_halo_report.py, --data, "{cache}/r2_lonlat_data", --asimov, "{cache}/r2_lonlat_asimov", --logs, "{logs}/*", --out, "{out}/A5_lonlat_split.json"]
+        outputs: [A5_lonlat_split.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)"]
+    headlines:
+      - {name: "A5 b20-60 l0-20 / b10-20 l0-20, 10-40 GeV (joint)", json: A5_lonlat_split.json, key: [bands, "10-40", ratios, joint, b20_90_l00_20]}
+      - {name: "A5 b10-20 l20-40 / b10-20 l0-20, 10-40 GeV (joint)", json: A5_lonlat_split.json, key: [bands, "10-40", ratios, joint, b00_20_l20_40]}
+      - {name: "A5 b20-60 l20-40 / b10-20 l0-20, 10-40 GeV (joint)", json: A5_lonlat_split.json, key: [bands, "10-40", ratios, joint, b20_90_l20_40]}
+      - {name: "A5 2 Delta lnL, 10-40 GeV (diagnostic)", json: A5_lonlat_split.json, key: [bands, "10-40", two_dlnL], fmt: ".1f"}
+      - {name: "A5 2 Delta lnL, all bins (needs k12)", json: A5_lonlat_split.json, key: [two_dlnL_all_bins], fmt: ".0f"}
+      - {name: "A5 missing data bins", json: A5_lonlat_split.json, key: [missing_bins]}
+
+  C:
+    title: "point-source mask stress test"
+    dir: masking
+    state: final
+    notes: "NOTES sec. 14"
+    scope: the scope note
+    manifest: jobs/r2_manifest_C.tsv
+    job_ids: [9998387]
+    runs:
+      r2_mask_default: "0-12"
+      r2_mask_t3e9_r1: "3-7"
+      r2_mask_t1e9_r1: "3-7"
+      r2_mask_t3e10_r1: "3-7"
+      r2_mask_t3e10_rflux: "3-7"
+      r2_mask_all_r1: "0-12"
+      r2_mask_all_edep3: "3-7"
+    gate:
+      type: default_rerun
+      criterion: "default rerun halo within 1% of the published fig6 halo in every bin, every task N/tau >= 50 (scope Sec. 4)"
+      run: r2_mask_default
+      bins: "0-12"
+      max_rel: 0.01
+      min_n_tau: 50
+      convergence_json: C_mask_stress.json
+      recorded_exception:
+        bins: [10, 11, 12]
+        decided: "2026-10-21"
+        where: "NOTES sec. 14"
+        text: "misses of 1.6%, 6.1% and 1.8% on a near-zero coefficient, MCMC noise, recorded and not loosened. The signal band reproduces."
+    report:
+      - argv: ["{py}", robustness/masking/mask_stress_report.py, --runs-dir, "{cache}"]
+        outputs: []
+        fixed_outputs: [robustness/masking/C_mask_stress.json, robustness/masking/figures/mask_stress.pdf]
+    figures:
+      - {path: robustness/masking/figures/mask_stress.pdf, paper: false}
+    paper_items: ["3 (point-source paragraph)"]
+    headlines:
+      - {name: "C default rerun within 1% of fig6 in every bin", json: C_mask_stress.json, key: [check_default_vs_fig6, within_1pct_every_bin]}
+      - {name: "C all_r1 halo shift, 10-40 GeV sum", json: C_mask_stress.json, key: [masks, all_r1, halo_10_40GeV_sum, rel_delta], fmt: "+.3f"}
+      - {name: "C t3e10_rflux halo shift, 10-40 GeV sum", json: C_mask_stress.json, key: [masks, t3e10_rflux, halo_10_40GeV_sum, rel_delta], fmt: "+.3f"}
+      - {name: "C t1e9_r1 halo shift, 10-40 GeV sum", json: C_mask_stress.json, key: [masks, t1e9_r1, halo_10_40GeV_sum, rel_delta], fmt: "+.3f"}
+      - {name: "C every task N/tau >= 50", json: C_mask_stress.json, key: [convergence, all_ge_50]}
+
+  A5b:
+    title: "north-south split and loop-free A5 fits"
+    dir: longitude_split
+    state: partial
+    notes: "NOTES sec. 15"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A5b.tsv
+    submit: "bash jobs/submit_r2_A5b.sh"
+    job_ids: [9999597, 9536]     # 9536: resubmitted task 10
+    build: {job_name: r2_A5b_tpl, job_id: 9999596}
+    runs:
+      r2_ns_asimov: "4-6"
+      r2_noloop_asimov: "4-6"
+      r2_ns_data: "0-12"
+      r2_noloop_data: "3-7"
+    gate:
+      type: asimov_pulls
+      criterion: "N-S Asimov: every piece within 1 sigma of truth at k04-k06, all converged. Loop-free Asimov: every A5 piece within 1 sigma at k04-k06 with the loop templates sign-free (scope Sec. 5). Percentiles after load_clean (NOTES sec. 15)"
+      checks:
+        - {run: r2_ns_asimov, labels: split_pieces}
+        - {run: r2_noloop_asimov, labels: split_pieces}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/split_halo_report.py, --data, "{cache}/r2_ns_data", --asimov, "{cache}/r2_ns_asimov", --logs, "{logs}/*", --out, "{out}/A5b_ns_split.json"]
+        outputs: [A5b_ns_split.json]
+      - argv: ["{py}", robustness/common/split_halo_report.py, --data, "{cache}/r2_noloop_data", --asimov, "{cache}/r2_noloop_asimov", --logs, "{logs}/*", --out, "{out}/A5b_noloop_split.json"]
+        outputs: [A5b_noloop_split.json]
+      - builtin: a5b_derived
+        outputs: [A5b_ns_noloop.json]
+      - argv: ["{py}", robustness/common/a5b_shape.py, map, --runs, "{cache}"]
+        outputs: []
+        fixed_outputs: [robustness/longitude_split/figures/split_halo_map.pdf]
+    figures:
+      - {path: robustness/longitude_split/figures/split_halo_map.pdf, paper: true}
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)", "framing decision (section 0)"]
+    headlines:
+      - {name: "A5b sphericity chi^2 / 6, 10-40 GeV (A5 cov)", json: A5b_shape.json, key: [sphericity, data, bands, "10-40", chi2_a5_cov], fmt: ".1f"}
+      - {name: "A5b sphericity chi^2 / 6, 10-40 GeV (total cov)", json: A5b_shape.json, key: [sphericity, data, bands, "10-40", chi2_total_cov], fmt: ".1f"}
+      - {name: "A5b N / S, |l| < 20, 10-40 GeV (joint, clean)", json: A5b_ns_noloop.json, key: [ns, "10-40", l00_20]}
+      - {name: "A5b N / S, |l| > 20, 10-40 GeV (joint, clean)", json: A5b_ns_noloop.json, key: [ns, "10-40", l20_180]}
+      - {name: "A5b loop-free, largest |shift| / sigma_A5 of an A5 piece, 10-40 GeV", json: A5b_ns_noloop.json, key: [noloop, "10-40", max_abs_shift_over_sigma], fmt: ".2f"}
+
+  A6:
+    title: "ring profile against the split fits (local, no the cluster)"
+    dir: ring_profile
+    state: final
+    notes: "NOTES sec. 16"
+    scope: the scope note
+    runs: {}
+    gate:
+      type: script
+      criterion: "validation (a): p and chi^2/nu reproduce the published ring profile within 0.1, checked by a6_ring_profile.py before anything else (scope)"
+    report:
+      - argv: ["{py}", robustness/ring_profile/a6_ring_profile.py, --out, "{out}/A6_ring_profile.json", --fig, "{figout}/ring_profile_reconciliation.pdf"]
+        outputs: [A6_ring_profile.json]
+        figures: [ring_profile_reconciliation.pdf]
+        guard: [robustness/ring_profile/A6_ring_profile.json]   # written on a validation failure whatever --out says
+    figures:
+      - {path: robustness/ring_profile/figures/ring_profile_reconciliation.pdf, paper: true}
+    paper_items: ["13 (ring profile)"]
+    headlines:
+      - {name: "A6 validation (a) reproduces the published ring profile", json: A6_ring_profile.json, key: [validation, pass]}
+      - {name: "A6 p (with offset), fig6 excess, 10-40 GeV", json: A6_ring_profile.json, key: [results, band, c, p], fmt: ".2f"}
+      - {name: "A6 p (no offset), fig6 excess, 10-40 GeV", json: A6_ring_profile.json, key: [results, band, c_nooff, p], fmt: ".2f"}
+      - {name: "A6 p (with offset), published no-halo residual, 10-40 GeV", json: A6_ring_profile.json, key: [results, band, a, p], fmt: ".2f"}
+
+  A6b:
+    title: "pixelwise replacement fits for the ring-profile model comparison"
+    dir: ring_profile
+    state: final
+    notes: "NOTES sec. 20"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A6b.tsv
+    submit: "bash jobs/submit_r2.sh A6b"
+    job_ids: [9999591]
+    runs:
+      r2_ringfit_bulge_burst_l: "4-6"
+      r2_ringfit_bulge_burst_m: "4-6"
+      r2_ringfit_cmbonly_burst_m: "4-6"
+    gate:
+      type: convergence
+      criterion: "existing fit type, no Asimov (NOTES sec. 20): every replacement task N/tau >= 50. The report itself first checks validation (a) within 0.1 in chi^2/nu and stops otherwise (scope Sec. 4)"
+      runs: [r2_ringfit_bulge_burst_l, r2_ringfit_bulge_burst_m, r2_ringfit_cmbonly_burst_m]
+      bins: "4-6"
+      min_n_tau: 50
+      provisional_report_if_no_runs: "with no replacement fit cached, a6b_ring_models.py uses the deterministic own-fits (f_det), as quoted in NOTES sec. 20"
+    report:
+      - argv: ["{py}", robustness/ring_profile/a6b_ring_models.py, --ringfit-root, "{cache}", --out, "{out}/A6b_ring_models.json", --fig, "{figout}/ring_models_reconciled.pdf"]
+        outputs: [A6b_ring_models.json]
+        figures: [ring_models_reconciled.pdf]
+    figures:
+      - {path: robustness/ring_profile/figures/ring_models_reconciled.pdf, paper: true}
+    paper_items: ["14 (injected-electron templates in Sec. III F)"]
+    headlines:
+      - {name: "A6b validation (a) reproduces published chi^2/nu", json: A6b_ring_models.json, key: [validation, pass]}
+      - {name: "A6b e (A4 shells): rho^2 chi^2/nu", json: A6b_ring_models.json, key: [results, band, e, rho2, chi2nu_off], fmt: ".1f"}
+      - {name: "A6b e (A4 shells): 6 kpc chi^2/nu", json: A6b_ring_models.json, key: [results, band, e, inj6, chi2nu_off], fmt: ".1f"}
+      - {name: "A6b f_det own fit: 6 kpc chi^2/nu", json: A6b_ring_models.json, key: [results, band, f_det, inj6, own, chi2nu_off], fmt: ".1f"}
+      - {name: "A6b f_px own fit: 6 kpc chi^2/nu (needs the replacement fits)", json: A6b_ring_models.json, key: [results, band, f_px, inj6, own, chi2nu_off], fmt: ".1f"}
+      - {name: "A6b f_px own fit: 3 kpc chi^2/nu (needs the replacement fits)", json: A6b_ring_models.json, key: [results, band, f_px, inj3, own, chi2nu_off], fmt: ".1f"}
+      - {name: "A6b f_px own fit: CMB-only chi^2/nu (needs the replacement fits)", json: A6b_ring_models.json, key: [results, band, f_px, cmb, own, chi2nu_off], fmt: ".1f"}
+
+  A7:
+    title: "comparison with Cholis, Hu & Zhong 2026 (local, no the cluster)"
+    dir: cholis_bubbles
+    state: final
+    notes: "NOTES sec. 17 (A2 ratios from percentiles, redo from chains once the A2 runs are cached)"
+    scope: the scope note
+    runs: {}
+    gate:
+      type: script
+      criterion: "v1 geometry on the a-e subset and v2 closure on the A1 and A5 Asimov chains, checked by a7_cholis.py (scope, with the dated deviation)"
+    report:
+      - argv: ["{py}", robustness/cholis_bubbles/a7_cholis.py, --out, "{out}/A7_cholis.json"]
+        outputs: [A7_cholis.json]
+    figures: []
+    paper_items: ["15 (Cholis et al.)"]
+    headlines:
+      - {name: "A7 A2 d/c, 10-40 GeV", json: A7_cholis.json, key: [A2, band, "10-40", "d/c"]}
+      - {name: "A7 A2 e/c, 2-10 GeV", json: A7_cholis.json, key: [A2, band, "2-10", "e/c"]}
+      - {name: "A7 A1 d/c, 10-40 GeV (shared foregrounds)", json: A7_cholis.json, key: [A1, band, "10-40", "d/c"]}
+      - {name: "A7 A5 d/c, 10-40 GeV (shared foregrounds)", json: A7_cholis.json, key: [A5, band, "10-40", "d/c"]}
+
+  A8:
+    title: "Cholis, Hu & Zhong 2026 bubble components in our fit"
+    dir: cholis_bubbles
+    state: partial
+    notes: "NOTES sec. 17 (A8)"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A8.tsv
+    submit: "bash jobs/submit_r2_A8.sh   (copy to the cluster first: stage_A8_to_cluster.sh)"
+    job_ids: [9999590, 9535, 10351, 10353, 10354, 13639, 14931, 9999803]     # resubmissions: 9535 tasks 9-10, 10351 task 13, 10353 task 21, 10354 task 26; 13639 tasks 27, 28, 30 and 14931 task 13 seen in logs; 9999803 (28 Oct, A8long manifest tasks 1-2 = iii k01, k02 at nsteps 120000, h_rt 48 h)
+    build: {job_name: r2_A8_tpl, job_id: 9999589}
+    runs:
+      r2_cholis_ii_asimov: "4-6"
+      r2_cholis_iii_asimov: "4-6"
+      r2_cholis_i_asimov: "4-6"
+      r2_cholis_ii_asimov_t9: "4-6"
+      r2_cholis_iii_asimov_t9: "4-6"
+      r2_cholis_i_data: "3-7"
+      r2_cholis_ii_data: "3-7"
+      r2_cholis_iii_data: "0-12"
+    gate:
+      type: asimov_pulls
+      criterion: "gate (ii): halo |pull| <= 1 at k04-k06. Gate (iii): every A5 piece |pull| <= 1 at k04-k06 (18 pulls). Percentiles after load_clean. A task stopped before N/tau >= 50 is rerun, not a pass (scope A8 addition, 2026-10-21)"
+      checks:
+        - {run: r2_cholis_ii_asimov, labels: halo}
+        - {run: r2_cholis_iii_asimov, labels: split_pieces}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/a8_cholis_templates.py, report, --runs, "{cache}", --out, "{out}/A8_cholis_templates.json"]
+        outputs: [A8_cholis_templates.json]
+        merge: true
+    figures: []
+    paper_items: ["15 (Cholis et al.)", "16 (recompute R if the halo drops)", "framing decision (section 0)"]
+    headlines:
+      - {name: "A8 Asimov gates (ii) and (iii)", json: A8_cholis_templates.json, key: [fits, asimov_pass]}
+      - {name: "A8 (ii) halo / fig6 at 20.8 GeV", json: A8_cholis_templates.json, key: [fits, data, ii, k05, halo_over_fig6]}
+      - {name: "A8 (iii) b20-60 l0-20 / b10-20 l0-20, 10-40 GeV (joint)", json: A8_cholis_templates.json, key: [fits, data, iii_ratio_10_40_joint, b20_90_l00_20]}
+      - {name: "A8 (ii) 2 Delta lnL vs fig6 at 20.8 GeV (diagnostic)", json: A8_cholis_templates.json, key: [fits, data, ii, k05, two_dlnL_vs_fig6], fmt: ".1f"}
+
+  A8N:
+    title: "A8 no-halo reference for variant (ii): significance of the spherical halo with the Cholis components"
+    dir: cholis_bubbles
+    state: partial   # k03-k07 done (laptop runs), k00-k02 and k08-k12 on the cluster (job 10693)
+    notes: "NOTES sec. 17 (A8), the scope note Sec. 3 dated addition 2026-10-25"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A8nohalo.tsv
+    submit: "qsub -v MANIFEST=jobs/r2_manifest_A8nohalo.tsv -t 1-13 jobs/run_r2.qsub   (or locally: bash jobs/run_local.sh jobs/r2_manifest_A8nohalo.tsv 6)"
+    job_ids: null
+    runs:
+      r2_cholis_ii_nohalo_data: "0-12"
+    gate:
+      type: convergence
+      criterion: "existing fit type (the published no-halo fit with the Cholis components in place of fb_pos/fb_neg), no Asimov: every task N/tau >= 50. Statistic validated against the paper's 930 (scope, second note 26 Oct)"
+      runs: [r2_cholis_ii_nohalo_data]
+      bins: "3-7"
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/pair_dlnl_report.py, --pair, "ii_cholis=r2_cholis_ii_data:r2_cholis_ii_nohalo_data", --pair, "published_ours=fig6:fig4", --bins, "3-7", --out, "{out}/A8N_significance.json"]
+        outputs: [A8N_significance.json]
+    figures: []
+    paper_items: ["15 (Cholis et al.)"]
+    headlines:
+      - {name: "halo preference with their bubbles, (ii) vs (ii) no halo, 10-40 GeV", json: A8N_significance.json, key: [pairs, ii_cholis, band_10_40], fmt: ".1f"}
+      - {name: "same, Wilks equivalent for 3 dof (diagnostic)", json: A8N_significance.json, key: [pairs, ii_cholis, band_10_40_wilks_sigma]}
+      - {name: "halo preference with our bubbles, published fig6 vs fig4, 10-40 GeV", json: A8N_significance.json, key: [pairs, published_ours, band_10_40], fmt: ".1f"}
+      - {name: "(ii) vs no halo per bin k03-k07", json: A8N_significance.json, key: [pairs, ii_cholis, per_bin]}
+
+  A8F:
+    title: "fig4 no-halo on the A8 (edep) pixels: like-for-like halo preference with our bubbles"
+    dir: cholis_bubbles
+    state: final   # k04 reproduced the published fig4 on these pixels; the other bins are not needed (cholis_bubbles/the scope note, third note)
+    notes: "the scope note, dated addition 25 Oct, second note (26 Oct)"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A8fig4.tsv
+    submit: "qsub -v MANIFEST=jobs/r2_manifest_A8fig4.tsv -t 1-5 jobs/run_r2.qsub   (or locally: bash jobs/run_local.sh jobs/r2_manifest_A8fig4.tsv 3)"
+    job_ids: null
+    runs:
+      r2_fig4_edep: "3-7"
+    gate:
+      type: convergence
+      criterion: "existing fit type (published fig4), no Asimov: every task N/tau >= 50"
+      runs: [r2_fig4_edep]
+      bins: "3-7"
+      min_n_tau: 50
+    report: []
+    figures: []
+    paper_items: ["15 (Cholis et al.)"]
+    headlines: []
+
+  BM:
+    title: "the halo with the Bubble footprint masked (ours, or Cholis et al. edges E plus Cocoons)"
+    dir: masking
+    state: staged
+    notes: "masking/the scope note (written 2026-10-26 before any mask or fit)"
+    scope: the scope note
+    manifest: jobs/r2_manifest_BM.tsv
+    submit: "qsub -l h_rt=24:0:0 -v MANIFEST=jobs/r2_manifest_BM.tsv -t 1-26 jobs/run_r2.qsub"
+    job_ids: [13785]
+    runs:
+      r2_bmask_fbflat_asimov: "4-6"
+      r2_bmask_fbflat_data: "3-7"
+      r2_bmask_fbflat_nohalo: "3-7"
+      r2_bmask_cholisE_asimov: "4-6"
+      r2_bmask_cholisE_data: "3-7"
+      r2_bmask_cholisE_nohalo: "3-7"
+    gate:
+      type: asimov_pulls
+      criterion: "per footprint: Asimov halo |pull| <= 1 at k04-k06 against the fig6 truth, percentiles after load_clean, every gate task N/tau >= 50 (the scope note, fixed 26 Oct)"
+      checks:
+        - {run: r2_bmask_fbflat_asimov, labels: halo}
+        - {run: r2_bmask_cholisE_asimov, labels: halo}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/pair_dlnl_report.py, --pair, "fbflat=r2_bmask_fbflat_data:r2_bmask_fbflat_nohalo", --pair, "cholisE=r2_bmask_cholisE_data:r2_bmask_cholisE_nohalo", --bins, "3-7", --out, "{out}/BM_significance.json"]
+        outputs: [BM_significance.json]
+    figures: []
+    paper_items: []
+    headlines:
+      - {name: "halo preference, our Bubble footprint masked, 10-40 GeV", json: BM_significance.json, key: [pairs, fbflat, band_10_40], fmt: ".1f"}
+      - {name: "halo preference, Cholis E + Cocoons footprint masked, 10-40 GeV", json: BM_significance.json, key: [pairs, cholisE, band_10_40], fmt: ".1f"}
+
+  D:
+    title: "GALPROP v57 build (D1)"
+    dir: galprop_3d
+    state: staged
+    notes: "NOTES sec. 19 (reserved)"
+    scope: the scope note
+    submit: "cd galprop/logs && qsub galprop_build.qsub"
+    job_ids: [9999595]
+    build: {job_name: galprop_build, job_id: 9999595, log_dir: galprop}
+    runs: {}
+    gate:
+      type: manual
+      criterion: "D1: binary exists, ldd resolves every library, --help runs (scope Sec. 4). Save galprop_help.txt and example_galdefs.txt"
+    report: []
+    planned_outputs: [D_galprop.json]
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  DA8:
+    title: "A8 with each GALPROP v57 3D model (Cholis et al. components on 3D foregrounds)"
+    dir: galprop_3d
+    state: partial   # SA50 R12 run (data tasks 7-29 and gate tasks 1-6 of the DA8 manifest, no-halo reference 5 tasks); other models not started. Registered by B3, 29 Oct
+    notes: "NOTES secs. 19 and 25, the scope note D3 (D-A8); galprop_3d/the scope note. GALPROP v57 validation (D2) not passed"
+    scope: the scope note
+    manifest: jobs/r2_manifest_DA8.tsv
+    extra_manifests:
+      - jobs/r2_manifest_DA8nohalo.tsv
+    submit: "bash jobs/submit_r2_DA8.sh (after Stage 2 fills the model table, stage with stage_DA8_to_cluster.sh)"
+    run_prefix: r2_cholis3d_
+    job_ids: [15083, 15085, 5119]   # logs: da8_sa50_r12 (15083, tasks 7-29), da8_gate_sa50_r12 (15085, tasks 1-6), da8_nohalo_sa50_r12 (5119)
+    job_manifests: {15083: jobs/r2_manifest_DA8.tsv, 15085: jobs/r2_manifest_DA8.tsv, 5119: jobs/r2_manifest_DA8nohalo.tsv}
+    job_log_prefix: {15083: da8_sa50_r12, 15085: da8_gate_sa50_r12, 5119: da8_nohalo_sa50_r12}
+    runs:
+      r2_cholis3d_asimov_ii: "4-6"
+      r2_cholis3d_asimov_iii: "4-6"
+      r2_cholis3d_i_sa50_r12: "3-7"
+      r2_cholis3d_ii_sa50_r12: "3-7"
+      r2_cholis3d_ii_nohalo_sa50_r12: "3-7"
+      r2_cholis3d_iii_sa50_r12: "0-12"
+    gate:
+      type: asimov_pulls
+      criterion: "Asimov from the SA50 (ii-3D) model: halo in (ii-3D) and every A5 piece in (iii-3D) within 1 sigma of truth at k04-k06, percentiles after load_clean, every gate task N/tau >= 50 (the scope note Sec. 4, fixed 22 Oct). The psi-shell gate added 23 Oct has no run in the logs and is not registered"
+      checks:
+        - {run: r2_cholis3d_asimov_ii, labels: halo}
+        - {run: r2_cholis3d_asimov_iii, labels: split_pieces}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report: []
+    planned_outputs: [DA8_cholis_3d.json]
+    figures: []
+    paper_items: ["4 (Cholis et al. answer)", "1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  A5c:
+    title: "A5 split with the ICS template split by |l|"
+    dir: ics_longitude
+    state: final
+    notes: "NOTES sec. 21"
+    scope: the scope note
+    manifest: jobs/r2_manifest_A5c.tsv
+    submit: "bash jobs/submit_r2_A5c.sh   (copy to the cluster first: stage_A5c_to_cluster.sh)"
+    run_prefix: r2_icssplit_
+    job_ids: [9999587]
+    build: {job_name: r2_A5c_tpl, job_id: 9999586}
+    runs:
+      r2_icssplit_asimov: "4-6"
+      r2_icssplit_data: "0-12"
+    gate:
+      type: asimov_pulls
+      criterion: "halo pieces and ICS columns each within 1 sigma of truth at k04-k06, sigma = half the stored 16-84 width, every Asimov task N/tau >= 50 (scope Sec. 4). The sphericity validation and the A5 regression are checked by a5c_report.py (validate below)"
+      checks:
+        - {run: r2_icssplit_asimov, labels: split_pieces}
+        - {run: r2_icssplit_asimov, labels: "prefix:ics_lsplit_", truth: {4: 0.69148, 5: 0.45269, 6: 0.59107}}
+      bins: "4-6"
+      percentiles: stored
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/ics_longitude/a5c_report.py, --runs, "{cache}", --check-a5]
+        outputs: []
+      - argv: ["{py}", robustness/ics_longitude/a5c_report.py, --runs, "{cache}", --logs, "{logs}/*", --out, "{out}/A5c_ics_split.json"]
+        outputs: [A5c_ics_split.json]
+        validate:
+          - {json: A5c_ics_split.json, key: [asimov, pass], equals: true, why: "scope Sec. 4, halo, ICS columns, sphericity validation and convergence"}
+    figures: []
+    paper_items: ["4 (ICS degeneracy of the A5 pieces)"]
+    headlines:
+      - {name: "A5c Asimov (halo, ICS columns, sphericity validation, convergence)", json: A5c_ics_split.json, key: [asimov, pass]}
+      - {name: "A5c reading, 10-40 GeV (scope Sec. 5 rule)", json: A5c_ics_split.json, key: [reading, outcome]}
+      - {name: "A5c sphericity chi^2 / 6, 10-40 GeV (total cov)", json: A5c_ics_split.json, key: [sphericity, bands, "10-40", chi2_total_cov], fmt: ".1f"}
+      - {name: "A5c fallback (two ICS columns) triggered", json: A5c_ics_split.json, key: [fallback, triggered]}
+
+  B:
+    title: "faint-source injection, pixelwise checks"
+    dir: point_sources
+    state: staged
+    notes: "NOTES sec. 18 (reserved), notes_pending/B.md"
+    scope: the scope note
+    manifest: jobs/r2_manifest_B.tsv
+    submit: "bash jobs/submit_r2_B.sh   (copy to the cluster first: stage_B_to_cluster.sh)"
+    run_prefix: r2_faint_
+    job_ids: [9999593, 10358, 10359]     # resubmissions: 10358 task 18, 10359 task 21
+    build: {job_name: r2_B_mocks, job_id: 9999592}
+    requires:            # scope Sec. 6: nothing runs until all three local checks pass (Sec. 9 definitions).
+                         # Keys follow B_faint_sources.json as written by faintsrc_report.py on 21 Oct.
+                         # A decision to proceed on a failed check belongs in NOTES sec. 18 and in
+                         # this list (with the date), never in a loosened criterion.
+                         # 2026-10-21, author's run decision (the scope note Sec. 12, NOTES sec. 18): run the
+                         # Zechlin-based models with check 2 recorded as FAILED and carried as a caveat on
+                         # every output; Manconi (fails check 1) is not run. The list below encodes that
+                         # decision (registry updated 26 Oct): the Manconi rows are dropped, and the Zechlin
+                         # check 2 row asserts the recorded failure, so a change in it is noticed.
+      - {json: B_faint_sources.json, key: [check1, pass, zechlin], equals: true, why: "check 1, Zechlin generator"}
+      - {json: B_faint_sources.json, key: [check2, pass, zechlin], equals: false, why: "check 2 recorded FAILED for Zechlin, run by the Sec. 12 decision; caveat carried"}
+      - {json: B_faint_sources.json, key: [check3, pass], equals: true, why: "check 3, zero injection"}
+      - {json: B_faint_sources.json, key: [gate, pass], equals: true, why: "deterministic Asimov gate"}
+    runs:                # scope Sec. 10, checked against the manifest
+      r2_faint_asimov_ref: "4-6"
+      r2_faint_zechlin_r000: "4-6"
+      r2_faint_zechlin_r001: "4-6"
+      r2_faint_msp_r000: "4-6"
+      r2_faint_msp_r001: "4-6"
+      r2_faint_zechlin_x10_r000: "4-6"
+      r2_faint_zechlin_x10_r001: "4-6"
+      r2_faint_msp_r000_data: "3-7"
+    gate:
+      type: asimov_pulls
+      criterion: "pixelwise gate, tasks 1-3: halo posterior median within 1 posterior sigma of the fig6 f_ml at k04-k06, first 20 steps dropped (scope Sec. 10). No other task is read until it passes"
+      checks:
+        - {run: r2_faint_asimov_ref, labels: halo}
+      bins: "4-6"
+      percentiles: clean
+      min_drop: 20
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - builtin: b_pixelwise
+        outputs: [B_pixelwise.json]
+      - argv: ["{py}", robustness/point_sources/faintsrc_report.py, ensemble]
+        outputs: []
+        fixed_outputs: [robustness/point_sources/B_faint_sources.json, robustness/point_sources/figures/faint_sources.pdf]
+    figures:
+      - {path: robustness/point_sources/figures/faint_sources.pdf, paper: false}
+    paper_items: ["3 (point-source paragraph)"]
+    headlines:
+      - {name: "B check 1 (N(>S_det), Zechlin / Manconi)", json: B_faint_sources.json, key: [check1, pass]}
+      - {name: "B check 2 (sub-threshold intensity, Zechlin / Manconi)", json: B_faint_sources.json, key: [check2, pass]}
+      - {name: "B check 3 (zero injection)", json: B_faint_sources.json, key: [check3, pass]}
+      - {name: "B deterministic Asimov gate", json: B_faint_sources.json, key: [gate, pass]}
+      - {name: "B Zechlin p95(Delta) / fig6 at 20.8 GeV, deterministic ensemble", json: B_faint_sources.json, key: [ensemble, tags, zechlin, headline_k05_p95_over_fig6], fmt: "+.4f"}
+      - {name: "B pixelwise Zechlin r000 Delta / fig6 at 20.8 GeV", json: B_pixelwise.json, key: [mode_a, zechlin_r000, k05, delta_over_fig6_f_ml], fmt: "+.4f"}
+      - {name: "B pixelwise MSP r000 on data, Delta / fig6 at 20.8 GeV", json: B_pixelwise.json, key: [mode_b, msp_r000, k05, delta_over_fig6_f_ml], fmt: "+.4f"}
+
+  R2:
+    title: "our fig6 fit with fb_neg allowed only to subtract (coefficient >= 0)"
+    dir: fbneg_sub
+    state: staged
+    notes: "REMAINING_WORK.md R2 (criteria fixed 2026-10-27, before any fit); fbneg_sub/r2_fbnegsub.py"
+    scope: ../REMAINING_WORK.md
+    manifest: jobs/r2_manifest_R.tsv
+    submit: "qsub -N r2_R2 -l h_rt=36:0:0 -v MANIFEST=jobs/r2_manifest_R.tsv -t 2-19 jobs/run_r2.qsub ; gate: P=$(qsub -terse -hold_jid <data job> jobs/r2_fbnegsub_prep.qsub | cut -d. -f1) && qsub -hold_jid $P -N r2_R2gate -l h_rt=36:0:0 -v MANIFEST=jobs/r2_manifest_R.tsv -t 20-22 jobs/run_r2.qsub"
+    job_ids: [15306]
+    runs:
+      r2_fbnegsub_data: "0-12"
+      r2_fbnegsub_nohalo: "3-7"
+      r2_fbnegsub_asimov: "4-6"
+    gate:
+      type: asimov_pulls
+      criterion: "Asimov mock of the constrained model (r2_fbnegsub_data f_ml, halo at the fig6 truth), refitted with the same config: halo within 1 sigma of truth at k04-k06, percentiles after load_clean, every gate task N/tau >= 50 (REMAINING_WORK.md R2, fixed 27 Oct)"
+      checks:
+        - {run: r2_fbnegsub_asimov, labels: halo}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/pair_dlnl_report.py, --pair, "fbnegsub=r2_fbnegsub_data:r2_fbnegsub_nohalo", --bins, "3-7", --out, "{out}/R2_fbnegsub.json"]
+        outputs: [R2_fbnegsub.json]
+    figures: []
+    paper_items: []
+    headlines:
+      - {name: "halo preference with fb_neg subtract-only, 10-40 GeV (published fit: 926.7)", json: R2_fbnegsub.json, key: [pairs, fbnegsub, band_10_40], fmt: ".1f"}
+
+# ---------------------------------------------------------------------------- S3D (sphericity_3d/the scope note, written 2026-10-29)
+
+  S3D_S1:
+    title: "S3D S1: halo split by |b|, psi and |b| x |l| with shared foregrounds, GALPROP v57 SA50 R12, ours, re-extracted for this model"
+    dir: sphericity_3d
+    state: planned   # code and tests done 29 Oct, nothing submitted
+    notes: "sphericity_3d/the scope note (criteria fixed 2026-10-29 before any run); NOTES section not yet written"
+    scope: the scope note
+    manifest: jobs/r2_manifest_S3D_s1.tsv
+    submit: "bash stage_s3d_to_cluster.sh (Mac); then on the cluster s3d_prep.qsub, the gate array jobs/r2_manifest_S3D_s1_gates.tsv (-t 1-9) and qsub -l h_rt=36:0:0 -l mem=8G -hold_jid $P1 -v MANIFEST=jobs/r2_manifest_S3D_s1.tsv -t 1-39 jobs/run_r2.qsub (sphericity_3d/README.md)"
+    job_ids: [null]
+    runs:
+      r2_s3d_s1_absb_data: "0-12"
+      r2_s3d_s1_psi_data: "0-12"
+      r2_s3d_s1_lonlat_data: "0-12"
+    extra_runs:            # read by s3d.py report (gates, base fit, fig6-ours A1 fit, envelope A5), not counted as S3D tasks
+      r2_s3d_s1_absb_asimov: "4-6"
+      r2_s3d_s1_psi_asimov: "4-6"
+      r2_s3d_s1_lonlat_asimov: "4-6"
+      r2_g3d_asimov_sa50_r12: "4-6"
+      r2_g3d_own_sa50_r12: "0-12"
+      r2_split_data: "0-12"
+    gate:
+      type: script
+      criterion: "G0 base Asimov gate (r2_g3d_asimov_sa50_r12), G1 every split piece within 1 sigma of the fig6 truth at k04-k06 in each split Asimov, G2 every data task N/tau >= 50 (unknown is not a pass); s3d.py report checks all three first and exits 2 without reading a result (sphericity_3d/the scope note Sec. 4)"
+    report:
+      - argv: ["{py}", robustness/sphericity_3d/s3d.py, report, --combo, s1, --runs, "{cache}", --logs, "{logs}", --out-dir, "{out}"]
+        outputs: [S3D_s1.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines:
+      - {name: "S3D S1 sphericity chi^2 / 6 (A5 pieces vs A4 shells, total cov; fig6-ours 85.1)", json: S3D_s1.json, key: [R2, total, chi2], fmt: ".1f"}
+      - {name: "S3D S1 sphericity p", json: S3D_s1.json, key: [R2, total, p], fmt: ".2g"}
+      - {name: "S3D S1 latitude ratios consistent with one rho^2 normalisation (R1)", json: S3D_s1.json, key: [R1, consistent_with_one_rho2_normalisation]}
+      - {name: "S3D S1 survival verdict (needs the confirmed F in the scope note)", json: S3D_s1.json, key: [survival, status]}
+
+  S3D_S2:
+    title: "S3D S2: halo split by |b|, psi and |b| x |l| with shared foregrounds, GALPROP v57 SA50 R12, Cholis set, production grade, published geometry (44c35636)"
+    dir: sphericity_3d
+    state: planned   # code and tests done 29 Oct, nothing submitted
+    notes: "sphericity_3d/the scope note (criteria fixed 2026-10-29 before any run); NOTES section not yet written"
+    scope: the scope note
+    manifest: jobs/r2_manifest_S3D_s2.tsv
+    submit: "bash stage_s3d_to_cluster.sh (Mac); then on the cluster s3d_prep.qsub, the gate array jobs/r2_manifest_S3D_s2_gates.tsv (-t 1-6) and qsub -l h_rt=36:0:0 -l mem=8G -hold_jid 8269,8270,$P2 -v MANIFEST=jobs/r2_manifest_S3D_s2.tsv -t 1-26 jobs/run_r2.qsub (sphericity_3d/README.md)"
+    job_ids: [null]
+    runs:
+      r2_s3d_s2_absb_data: "0-12"
+      r2_s3d_s2_psi_data: "0-12"
+    extra_runs:            # read by s3d.py report (gates, base fit, fig6-ours A1 fit, envelope A5), not counted as S3D tasks
+      r2_s3d_s2_absb_asimov: "4-6"
+      r2_s3d_s2_psi_asimov: "4-6"
+      r2_chzb_44c35636_ii_asimov_sa50_r12: "4-6"
+      r2_chzb_44c35636_ii_sa50_r12: "0-12"
+      r2_split_data: "0-12"
+      r2_env_sa50_r12_chzb44c35636_split: "0-12"
+      r2_env_sa50_r12_chzb44c35636_split_asimov: "4-6"
+    gate:
+      type: script
+      criterion: "G0 base Asimov gate (r2_chzb_44c35636_ii_asimov_sa50_r12), G1 every split piece within 1 sigma of the fig6 truth at k04-k06 in each split Asimov, G2 every data task N/tau >= 50 (unknown is not a pass); s3d.py report checks all three first and exits 2 without reading a result (sphericity_3d/the scope note Sec. 4)"
+    report:
+      - argv: ["{py}", robustness/sphericity_3d/s3d.py, report, --combo, s2, --runs, "{cache}", --logs, "{logs}", --out-dir, "{out}"]
+        outputs: [S3D_s2.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines:
+      - {name: "S3D S2 sphericity chi^2 / 6 (A5 pieces vs A4 shells, total cov; fig6-ours 85.1)", json: S3D_s2.json, key: [R2, total, chi2], fmt: ".1f"}
+      - {name: "S3D S2 sphericity p", json: S3D_s2.json, key: [R2, total, p], fmt: ".2g"}
+      - {name: "S3D S2 latitude ratios consistent with one rho^2 normalisation (R1)", json: S3D_s2.json, key: [R1, consistent_with_one_rho2_normalisation]}
+      - {name: "S3D S2 survival verdict (needs the confirmed F in the scope note)", json: S3D_s2.json, key: [survival, status]}
+
+  S3D_S3:
+    title: "S3D S3: halo split by |b|, psi and |b| x |l| with shared foregrounds, GALPROP v57 SA50 R12, Cholis set, production grade, Stage G re-fitted geometry (a179500e)"
+    dir: sphericity_3d
+    state: planned   # code and tests done 29 Oct, nothing submitted
+    notes: "sphericity_3d/the scope note (criteria fixed 2026-10-29 before any run); NOTES section not yet written"
+    scope: the scope note
+    manifest: jobs/r2_manifest_S3D_s3.tsv
+    submit: "bash stage_s3d_to_cluster.sh (Mac); then on the cluster s3d_prep.qsub, the gate array jobs/r2_manifest_S3D_s3_gates.tsv (-t 1-9) and qsub -l h_rt=36:0:0 -l mem=8G -hold_jid 16613,$P3 -v MANIFEST=jobs/r2_manifest_S3D_s3.tsv -t 1-39 jobs/run_r2.qsub (sphericity_3d/README.md)"
+    job_ids: [null]
+    runs:
+      r2_s3d_s3_absb_data: "0-12"
+      r2_s3d_s3_psi_data: "0-12"
+      r2_s3d_s3_lonlat_data: "0-12"
+    extra_runs:            # read by s3d.py report (gates, base fit, fig6-ours A1 fit, envelope A5), not counted as S3D tasks
+      r2_s3d_s3_absb_asimov: "4-6"
+      r2_s3d_s3_psi_asimov: "4-6"
+      r2_s3d_s3_lonlat_asimov: "4-6"
+      r2_chzb_a179500e_ii_asimov_sa50_r12: "4-6"
+      r2_chzb_a179500e_ii_sa50_r12: "0-12"
+      r2_split_data: "0-12"
+    gate:
+      type: script
+      criterion: "G0 base Asimov gate (r2_chzb_a179500e_ii_asimov_sa50_r12), G1 every split piece within 1 sigma of the fig6 truth at k04-k06 in each split Asimov, G2 every data task N/tau >= 50 (unknown is not a pass); s3d.py report checks all three first and exits 2 without reading a result (sphericity_3d/the scope note Sec. 4)"
+    report:
+      - argv: ["{py}", robustness/sphericity_3d/s3d.py, report, --combo, s3, --runs, "{cache}", --logs, "{logs}", --out-dir, "{out}"]
+        outputs: [S3D_s3.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines:
+      - {name: "S3D S3 sphericity chi^2 / 6 (A5 pieces vs A4 shells, total cov; fig6-ours 85.1)", json: S3D_s3.json, key: [R2, total, chi2], fmt: ".1f"}
+      - {name: "S3D S3 sphericity p", json: S3D_s3.json, key: [R2, total, p], fmt: ".2g"}
+      - {name: "S3D S3 latitude ratios consistent with one rho^2 normalisation (R1)", json: S3D_s3.json, key: [R1, consistent_with_one_rho2_normalisation]}
+      - {name: "S3D S3 survival verdict (needs the confirmed F in the scope note)", json: S3D_s3.json, key: [survival, status]}
+
+  S3D_S4:
+    title: "S3D S4: halo split by |b|, psi and |b| x |l| with shared foregrounds, published fig6 (2D), Cholis set, production grade, published geometry (44c35636)"
+    dir: sphericity_3d
+    state: planned   # code and tests done 29 Oct, nothing submitted
+    notes: "sphericity_3d/the scope note (criteria fixed 2026-10-29 before any run); NOTES section not yet written"
+    scope: the scope note
+    manifest: jobs/r2_manifest_S3D_s4.tsv
+    submit: "bash stage_s3d_to_cluster.sh (Mac); then on the cluster s3d_prep.qsub, the gate array jobs/r2_manifest_S3D_s4_gates.tsv (-t 1-6) and qsub -l h_rt=36:0:0 -l mem=8G -hold_jid 8269,8270,$P4 -v MANIFEST=jobs/r2_manifest_S3D_s4.tsv -t 1-26 jobs/run_r2.qsub (sphericity_3d/README.md)"
+    job_ids: [null]
+    runs:
+      r2_s3d_s4_absb_data: "0-12"
+      r2_s3d_s4_psi_data: "0-12"
+    extra_runs:            # read by s3d.py report (gates, base fit, fig6-ours A1 fit, envelope A5), not counted as S3D tasks
+      r2_s3d_s4_absb_asimov: "4-6"
+      r2_s3d_s4_psi_asimov: "4-6"
+      r2_chzb_44c35636_ii_asimov_fig6: "4-6"
+      r2_chzb_44c35636_ii_fig6: "0-12"
+      r2_split_data: "0-12"
+      r2_env_fig6_chzb44c35636_split: "0-12"
+      r2_env_fig6_chzb44c35636_split_asimov: "4-6"
+    gate:
+      type: script
+      criterion: "G0 base Asimov gate (r2_chzb_44c35636_ii_asimov_fig6), G1 every split piece within 1 sigma of the fig6 truth at k04-k06 in each split Asimov, G2 every data task N/tau >= 50 (unknown is not a pass); s3d.py report checks all three first and exits 2 without reading a result (sphericity_3d/the scope note Sec. 4)"
+    report:
+      - argv: ["{py}", robustness/sphericity_3d/s3d.py, report, --combo, s4, --runs, "{cache}", --logs, "{logs}", --out-dir, "{out}"]
+        outputs: [S3D_s4.json]
+    figures: []
+    paper_items: ["4 (latitude and longitude structure)", "15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines:
+      - {name: "S3D S4 sphericity chi^2 / 6 (A5 pieces vs A4 shells, total cov; fig6-ours 85.1)", json: S3D_s4.json, key: [R2, total, chi2], fmt: ".1f"}
+      - {name: "S3D S4 sphericity p", json: S3D_s4.json, key: [R2, total, p], fmt: ".2g"}
+      - {name: "S3D S4 latitude ratios consistent with one rho^2 normalisation (R1)", json: S3D_s4.json, key: [R1, consistent_with_one_rho2_normalisation]}
+      - {name: "S3D S4 survival verdict (needs the confirmed F in the scope note)", json: S3D_s4.json, key: [survival, status]}
+
+# ---------------------------------------------------------------------------- B3: runs added since 27 Oct (written 2026-10-29)
+# Bins come from the generating code (cholis_bubbles/chz_envelope.py PLAN, chz_ours.py configs and gate, galprop_3d/d3_pipeline.py,
+# da8_configs.py) and from the task lines of the cached logs. Manifests are listed by the names those scripts write: they live on
+# the cluster (the mirror holds only some), so pull them with the command in RUNBOOK_results.md before trusting task numbers.
+
+  CHZB44:
+    title: "production-grade Cholis et al. set, published geometry (tag 44c35636), with and without the halo, fig6 and SA50 R12, and its Asimov gates"
+    dir: cholis_bubbles
+    state: partial   # k03 of the fig6 fits rerun as 18987, cache last fetched 29 Oct 01:17
+    notes: "the scope note (28 Oct additions), the scope note; B3 registry entry"
+    scope: the scope note
+    manifest: jobs/r2_manifest_CHZB_44c35636_fig6.tsv
+    extra_manifests:
+      - jobs/r2_manifest_CHZB_44c35636_sa50_r12.tsv
+      - jobs/r2_manifest_SIDE_7806.tsv   # reconstructed from the 48 logs of job 7806 (original name not recorded)
+      - jobs/r2_manifest_CHZB_44c35636_gates.tsv
+    submit: "cd cluster_run_tree; qsub -l h_rt=36:0:0 -l mem=8G -v MANIFEST=jobs/r2_manifest_CHZB_44c35636_fig6.tsv -t 1-10 jobs/run_r2.qsub (and _sa50_r12.tsv); gates: P=$(qsub -terse -hold_jid <fits> Totani_reanalysis/robustness/cholis_bubbles/jobs/chz_gates.qsub); qsub -hold_jid $P -v MANIFEST=jobs/r2_manifest_CHZB_44c35636_gates.tsv -t 1-12 jobs/run_r2.qsub"
+    job_ids: [7526, 7527, 7806, 8270, 18987]   # 7526 fig6 k03-k07, 7527 SA50 R12, 7806 sidebands k00-k02 and k08-k12 (48 tasks), 8269 gate prep, 8270 gate fits, 18987 fig6 k03 rerun
+    job_manifests: {7526: jobs/r2_manifest_CHZB_44c35636_fig6.tsv, 7527: jobs/r2_manifest_CHZB_44c35636_sa50_r12.tsv, 7806: jobs/r2_manifest_SIDE_7806.tsv, 8270: jobs/r2_manifest_CHZB_44c35636_gates.tsv}   # job id -> manifest, to number a task from its log
+    runs:
+      r2_chzb_44c35636_ii_fig6: "0-12"
+      r2_chzb_44c35636_ii_nohalo_fig6: "0-12"
+      r2_chzb_44c35636_ii_sa50_r12: "0-12"
+      r2_chzb_44c35636_ii_nohalo_sa50_r12: "0-12"
+      r2_fig4_edep: "0-2,8-12"
+      r2_g3d_nohalo_sa50_r12: "0-2,8-12"
+      r2_chzb_44c35636_ii_asimov_fig6: "4-6"
+      r2_chzb_44c35636_ii_asimov_sa50_r12: "4-6"
+      r2_env_fig6_chzb44c35636_split_asimov: "4-6"
+      r2_env_sa50_r12_chzb44c35636_split_asimov: "4-6"
+    gate:
+      type: asimov_pulls
+      criterion: "(ii) halo |pull| <= 1 at k04-k06 against the fig6 truth in the Asimov of each foreground, and every A5 piece |pull| <= 1 in the split Asimov (a spherical halo gives each pole-normalised piece the truth), percentiles after load_clean, every gate task N/tau >= 50 (the scope note, chz_ours.py gate, chz_envelope.py gates)"
+      checks:
+        - {run: r2_chzb_44c35636_ii_asimov_fig6, labels: halo}
+        - {run: r2_chzb_44c35636_ii_asimov_sa50_r12, labels: halo}
+        - {run: r2_env_fig6_chzb44c35636_split_asimov, labels: split_pieces}
+        - {run: r2_env_sa50_r12_chzb44c35636_split_asimov, labels: split_pieces}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report: []
+    figures: []
+    paper_items: ["15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  CHZB_A179:
+    title: "production-grade Cholis et al. set, Stage G re-fitted SA50 R12 geometry (tag a179500e), with and without the halo, and its Asimov gate"
+    dir: cholis_bubbles
+    state: partial   # 16611 running when the cache was last fetched
+    notes: "the scope note (Stage G, 28 Oct); B3 registry entry. Geometry re-fitted at 0.125 deg on our data, not their setup"
+    scope: the scope note
+    manifest: jobs/r2_manifest_CHZB_a179500e_sa50_r12.tsv
+    extra_manifests:
+      - jobs/r2_manifest_CHZB_a179500e_sa50_r12_gate.tsv
+    submit: "qsub -l h_rt=36:0:0 -l mem=8G -v MANIFEST=jobs/r2_manifest_CHZB_a179500e_sa50_r12.tsv -t 1-10 jobs/run_r2.qsub (job 16611); gate: qsub -hold_jid <gate prep 16612> -l h_rt=36:0:0 -l mem=8G -v MANIFEST=jobs/r2_manifest_CHZB_a179500e_sa50_r12_gate.tsv -t 1-3 jobs/run_r2.qsub (job 16613)"
+    job_ids: [16611, 16613]   # 16521 prep, 16611 fits, 16612 gate prep, 16613 gate fits
+    job_manifests: {16611: jobs/r2_manifest_CHZB_a179500e_sa50_r12.tsv, 16613: jobs/r2_manifest_CHZB_a179500e_sa50_r12_gate.tsv}
+    runs:
+      r2_chzb_a179500e_ii_sa50_r12: "3-7"
+      r2_chzb_a179500e_ii_nohalo_sa50_r12: "3-7"
+      r2_chzb_a179500e_ii_asimov_sa50_r12: "4-6"
+    gate:
+      type: asimov_pulls
+      criterion: "(ii) halo |pull| <= 1 at k04-k06 against the fig6 truth in the Asimov built from the a179500e data fit, percentiles after load_clean, every gate task N/tau >= 50 (chz_ours.py gate)"
+      checks:
+        - {run: r2_chzb_a179500e_ii_asimov_sa50_r12, labels: halo}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report: []
+    figures: []
+    paper_items: ["15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  CHZB_B6:
+    title: "production-grade Cholis et al. set, geometry re-fitted (B6) on SA0 R12 (tag 33177cef) and SA50 F98 (tag fb69381f), with and without the halo, and their Asimov gates"
+    dir: cholis_bubbles
+    state: final
+    notes: "B6 (29 Oct 2026); registry entry added 3 Nov 2026 so the envelope reads them. Geometry re-fitted at 0.125 deg on our data, not their setup"
+    scope: the scope note
+    manifest: jobs/r2_manifest_CHZB_33177cef_sa0_r12.tsv
+    extra_manifests:
+      - jobs/r2_manifest_CHZB_33177cef_sa0_r12_gate.tsv
+      - jobs/r2_manifest_CHZB_fb69381f_sa50_f98.tsv
+      - jobs/r2_manifest_CHZB_fb69381f_sa50_f98_gate.tsv
+    runs:
+      r2_chzb_33177cef_ii_sa0_r12: "3-7"
+      r2_chzb_33177cef_ii_nohalo_sa0_r12: "3-7"
+      r2_chzb_33177cef_ii_asimov_sa0_r12: "4-6"
+      r2_chzb_fb69381f_ii_sa50_f98: "3-7"
+      r2_chzb_fb69381f_ii_nohalo_sa50_f98: "3-7"
+      r2_chzb_fb69381f_ii_asimov_sa50_f98: "4-6"
+    gate:
+      type: asimov_pulls
+      criterion: "(ii) halo |pull| <= 1 at k04-k06 against the fig6 truth in the Asimov built from each data fit, percentiles after load_clean, every gate task N/tau >= 50 (chz_ours.py gate), as CHZB_A179"
+      checks:
+        - {run: r2_chzb_33177cef_ii_asimov_sa0_r12, labels: halo}
+        - {run: r2_chzb_fb69381f_ii_asimov_sa50_f98, labels: halo}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report: []
+    figures: []
+    paper_items: ["15 (Cholis et al.)", "1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  ENV:
+    title: "envelope items 2-4: split halo with the Cholis set, Cholis set and ours with and without the halo on SA50 F98, SA0 R12, OB-star z6 and GIEM-only"
+    dir: cholis_bubbles
+    state: partial   # 8230 (item 2), 8231 (item 3) and 8238 (item 4) were still filling the cache on 29 Oct
+    notes: "the scope note, the scope note Template-set treatment; chz_envelope.py plan; B3 registry entry"
+    scope: ../the scope note
+    manifest: jobs/r2_manifest_ENV_item2.tsv
+    extra_manifests:
+      - jobs/r2_manifest_ENV_item3.tsv
+      - jobs/r2_manifest_ENV_item4.tsv
+    submit: "qsub -l h_rt=36:0:0 -l mem=8G -v MANIFEST=jobs/r2_manifest_ENV_item2.tsv -t 1-26 jobs/run_r2.qsub (item 3: -t 1-68, item 4: -t 1-104), held on the CHZB44 gates"
+    job_ids: [8230, 8231, 8238]   # items 2, 3, 4
+    job_manifests: {8230: jobs/r2_manifest_ENV_item2.tsv, 8231: jobs/r2_manifest_ENV_item3.tsv, 8238: jobs/r2_manifest_ENV_item4.tsv}
+    runs:
+      r2_env_fig6_chzb44c35636_split: "0-12"
+      r2_env_sa50_r12_chzb44c35636_split: "0-12"
+      r2_env_sa50_f98_chzb44c35636_halo: "0-12"
+      r2_env_sa50_f98_chzb44c35636_nohalo: "0-12"
+      r2_env_sa0_r12_chzb44c35636_halo: "0-12"
+      r2_env_sa0_r12_chzb44c35636_nohalo: "0-12"
+      r2_g3d_nohalo_sa50_f98: "0-2,8-12"
+      r2_g3d_nohalo_sa0_r12: "0-2,8-12"
+      r2_env_so_z6_ours_halo: "0-12"
+      r2_env_so_z6_ours_nohalo: "0-12"
+      r2_env_so_z6_chzb44c35636_halo: "0-12"
+      r2_env_so_z6_chzb44c35636_nohalo: "0-12"
+      r2_env_giem_ours_halo: "0-12"
+      r2_env_giem_ours_nohalo: "0-12"
+      r2_env_giem_chzb44c35636_halo: "0-12"
+      r2_env_giem_chzb44c35636_nohalo: "0-12"
+    gate:
+      type: manual
+      criterion: "no Asimov of its own: read only after the CHZB44 gates pass (halo and split pieces within 1 sigma of the fig6 truth at k04-k06, N/tau >= 50) and the base fits converge (every task N/tau >= 50), as chz_envelope.py documents"
+    report: []
+    figures: []
+    paper_items: ["15 (Cholis et al.)", "framing decision (section 0)"]
+    headlines: []
+
+  SCAN10:
+    title: "2D IEM grid members of the envelope: the Fig. 7 disk-cut scan fits at |b| >= 10 (job 23981) of the 13 other 2D GALPROP models, our bubbles re-extracted per model, with and without the rho^2 halo"
+    dir: envelope
+    state: final
+    notes: "decision of 24 Nov 2026. The fits were pulled on 21 Nov into cluster/cluster_run_tree/Totani_reanalysis/mcmc/pixelwise_diskcut/iem_<model>_bubbles_reextracted_bcut10_{rho2,nohalo} (md5 manifest cluster/cluster_run_tree/PULL_23981_MD5_2026-11-21.txt, NOTES sec. 39). The run names below are symlinks in the chain cache pointing at those folders (no data copied or renamed). Manifest on the cluster: jobs/diskcut_manifest_cut10.tsv, task run names iem_<model>_bubbles_reextracted_bcut10_<halo>; envelope.py looks N/tau up under those names. Bins k00-k09 only. iem_so_z6 (envelope member so_z6, r2_env_so_z6_*) and baseline_rho2 (fig6) keep their own runs."
+    job_ids: [23981]
+    runs:
+      r2_scan10_sl_z10_rho2: "0-9"
+      r2_scan10_sl_z10_nohalo: "0-9"
+      r2_scan10_sl_z4_rho2: "0-9"
+      r2_scan10_sl_z4_nohalo: "0-9"
+      r2_scan10_sl_z6_rho2: "0-9"
+      r2_scan10_sl_z6_nohalo: "0-9"
+      r2_scan10_sl_z6_c5_rho2: "0-9"
+      r2_scan10_sl_z6_c5_nohalo: "0-9"
+      r2_scan10_sl_z6_r20_rho2: "0-9"
+      r2_scan10_sl_z6_r20_nohalo: "0-9"
+      r2_scan10_sl_z6_tinf_rho2: "0-9"
+      r2_scan10_sl_z6_tinf_nohalo: "0-9"
+      r2_scan10_sl_z8_rho2: "0-9"
+      r2_scan10_sl_z8_nohalo: "0-9"
+      r2_scan10_ss_z10_rho2: "0-9"
+      r2_scan10_ss_z10_nohalo: "0-9"
+      r2_scan10_ss_z4_rho2: "0-9"
+      r2_scan10_ss_z4_nohalo: "0-9"
+      r2_scan10_ss_z6_rho2: "0-9"
+      r2_scan10_ss_z6_nohalo: "0-9"
+      r2_scan10_sy_z10_rho2: "0-9"
+      r2_scan10_sy_z10_nohalo: "0-9"
+      r2_scan10_sy_z4_rho2: "0-9"
+      r2_scan10_sy_z4_nohalo: "0-9"
+      r2_scan10_sy_z6_rho2: "0-9"
+      r2_scan10_sy_z6_nohalo: "0-9"
+    gate:
+      type: manual
+      criterion: "no Asimov of their own: read under the same rule as the other 2D envelope runs (ENV: the CHZB44 (ii) gates), since they use the same templates and fitting code as r2_env_so_z6_ours_* (cut-10 scan OB-star k05 0.4019 against 0.4024 for r2_env_so_z6_ours_halo, baseline 0.3962 against 0.3971). A bin with N/tau < 50 is not quoted, an unknown N/tau is flagged"
+    report: []
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)", "Table I", "Fig. 2", "Fig. 9"]
+    headlines: []
+
+  D3:
+    title: "our fit (our bubbles re-extracted) on each GALPROP v57 3D foreground: own fits with and without the halo, and the Asimov gates"
+    dir: galprop_3d
+    state: partial   # SA50 R12, SA50 F98 and SA0 R12 gates passed per the logs of 29 Oct, the rest not checked here
+    notes: "galprop_3d/the scope note D3; d3_pipeline.py; submit_D3_chain.sh; B3 registry entry. GALPROP v57 validation (D2) not passed"
+    scope: the scope note
+    manifest: jobs/r2_manifest_D3_sa50_r12.tsv
+    extra_manifests:
+      - jobs/r2_manifest_D3_sa0.tsv
+      - jobs/r2_manifest_D3_sa0_f98.tsv
+      - jobs/r2_manifest_D3_sa0_r12.tsv
+      - jobs/r2_manifest_D3_sa100.tsv
+      - jobs/r2_manifest_D3_sa100_f98.tsv
+      - jobs/r2_manifest_D3_sa100_r12.tsv
+      - jobs/r2_manifest_D3_sa50.tsv
+      - jobs/r2_manifest_D3_sa50_f98.tsv
+      - jobs/r2_manifest_D3_sa50std.tsv
+      - jobs/r2_manifest_D3gate_sa0.tsv
+      - jobs/r2_manifest_D3gate_sa0_f98.tsv
+      - jobs/r2_manifest_D3gate_sa0_r12.tsv
+      - jobs/r2_manifest_D3gate_sa100.tsv
+      - jobs/r2_manifest_D3gate_sa100_f98.tsv
+      - jobs/r2_manifest_D3gate_sa100_r12.tsv
+      - jobs/r2_manifest_D3gate_sa50.tsv
+      - jobs/r2_manifest_D3gate_sa50_f98.tsv
+      - jobs/r2_manifest_D3gate_sa50_r12.tsv
+      - jobs/r2_manifest_D3gate_sa50std.tsv
+    submit: "bash jobs/submit_D3_chain.sh <model> <d3_build job id> [--da8] (per model; own fits 18 tasks, gate 3 tasks, h_rt 36 h)"
+    job_ids: [4927, 4929, 4932, 4937, 4942, 4947, 15079, 15081, 15087, 15089, 15091, 15093, 15310, 15312, 9999822, 9999824]   # per-model chains, logged under d3_own_<m> and d3_gate_<m> (fit_job_patterns)
+    job_manifests: {4927: jobs/r2_manifest_D3_sa100_r12.tsv, 4929: jobs/r2_manifest_D3gate_sa100_r12.tsv, 4932: jobs/r2_manifest_D3_sa0_f98.tsv, 4937: jobs/r2_manifest_D3_sa100_f98.tsv, 4942: jobs/r2_manifest_D3_sa100.tsv, 4947: jobs/r2_manifest_D3_sa50std.tsv, 15079: jobs/r2_manifest_D3_sa50_r12.tsv, 15081: jobs/r2_manifest_D3gate_sa50_r12.tsv, 15087: jobs/r2_manifest_D3_sa50_f98.tsv, 15089: jobs/r2_manifest_D3gate_sa50_f98.tsv, 15091: jobs/r2_manifest_D3_sa0_r12.tsv, 15093: jobs/r2_manifest_D3gate_sa0_r12.tsv, 15310: jobs/r2_manifest_D3_sa0.tsv, 15312: jobs/r2_manifest_D3gate_sa0.tsv, 9999822: jobs/r2_manifest_D3_sa50.tsv, 9999824: jobs/r2_manifest_D3gate_sa50.tsv}   # the gate jobs of sa0_f98, sa100_f98, sa100 and sa50std are not in the cached logs
+    job_log_prefix: {4927: d3_own_sa100_r12, 4929: d3_gate_sa100_r12, 4932: d3_own_sa0_f98, 4937: d3_own_sa100_f98, 4942: d3_own_sa100, 4947: d3_own_sa50std, 15079: d3_own_sa50_r12, 15081: d3_gate_sa50_r12, 15087: d3_own_sa50_f98, 15089: d3_gate_sa50_f98, 15091: d3_own_sa0_r12, 15093: d3_gate_sa0_r12, 15310: d3_own_sa0, 15312: d3_gate_sa0, 9999822: d3_own_sa50, 9999824: d3_gate_sa50}   # log names (qsub -N) of those jobs, for fetch --probe-names
+    runs:
+      r2_g3d_own_sa0: "0-12"
+      r2_g3d_nohalo_sa0: "3-7"
+      r2_g3d_own_sa0_f98: "0-12"
+      r2_g3d_nohalo_sa0_f98: "3-7"
+      r2_g3d_own_sa0_r12: "0-12"
+      r2_g3d_nohalo_sa0_r12: "3-7"
+      r2_g3d_own_sa100: "0-12"
+      r2_g3d_nohalo_sa100: "3-7"
+      r2_g3d_own_sa100_f98: "0-12"
+      r2_g3d_nohalo_sa100_f98: "3-7"
+      r2_g3d_own_sa100_r12: "0-12"
+      r2_g3d_nohalo_sa100_r12: "3-7"
+      r2_g3d_own_sa50: "0-12"
+      r2_g3d_nohalo_sa50: "3-7"
+      r2_g3d_own_sa50_f98: "0-12"
+      r2_g3d_nohalo_sa50_f98: "3-7"
+      r2_g3d_own_sa50_r12: "0-12"
+      r2_g3d_nohalo_sa50_r12: "3-7"
+      r2_g3d_own_sa50std: "0-12"
+      r2_g3d_nohalo_sa50std: "3-7"
+      r2_g3d_asimov_sa0: "4-6"
+      r2_g3d_asimov_sa0_f98: "4-6"
+      r2_g3d_asimov_sa0_r12: "4-6"
+      r2_g3d_asimov_sa100: "4-6"
+      r2_g3d_asimov_sa100_f98: "4-6"
+      r2_g3d_asimov_sa100_r12: "4-6"
+      r2_g3d_asimov_sa50: "4-6"
+      r2_g3d_asimov_sa50_f98: "4-6"
+      r2_g3d_asimov_sa50_r12: "4-6"
+      r2_g3d_asimov_sa50std: "4-6"
+    gate:
+      type: asimov_pulls
+      criterion: "per model: Asimov mock from its own-fit f_ml with the halo at the fig6 truth, halo within 1 sigma at k04-k06, percentiles after load_clean, every gate task N/tau >= 50 (galprop_3d/the scope note D3, d3_pipeline.py gate)"
+      checks:
+        - {run: r2_g3d_asimov_sa0, labels: halo}
+        - {run: r2_g3d_asimov_sa0_f98, labels: halo}
+        - {run: r2_g3d_asimov_sa0_r12, labels: halo}
+        - {run: r2_g3d_asimov_sa100, labels: halo}
+        - {run: r2_g3d_asimov_sa100_f98, labels: halo}
+        - {run: r2_g3d_asimov_sa100_r12, labels: halo}
+        - {run: r2_g3d_asimov_sa50, labels: halo}
+        - {run: r2_g3d_asimov_sa50_f98, labels: halo}
+        - {run: r2_g3d_asimov_sa50_r12, labels: halo}
+        - {run: r2_g3d_asimov_sa50std, labels: halo}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report: []
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  R085:
+    title: "Sun-position check: rho^2 halo template at R0 = 8.5 kpc (GALPROP's Rsun) against 8.0 kpc, fig6 with our bubbles and with the Cholis set"
+    dir: sun_position
+    category: sun_position   # a systematic line, never an envelope member, money-plot series or S3D input
+    state: staged   # submitted 29 Oct as job-array 19852 (tasks 1-6, 36 h, 8 GB) after jobs/make_r085_configs.py wrote the configs and manifest on the cluster
+    notes: "NOTES sec. 30d (29 Oct 2026); sun_position/README.md. Added by B3 addendum"
+    scope: ../the working notes (not distributed)
+    manifest: jobs/r2_manifest_R085.tsv
+    submit: "on the cluster from the mini repo root: python3 jobs/make_r085_configs.py (needs mu_nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf_counts.fits, md5 57a12822e2790596f6b838f255edf74c), then qsub -l h_rt=36:0:0 -l mem=8G -v MANIFEST=jobs/r2_manifest_R085.tsv -t 1-6 jobs/run_r2.qsub"
+    job_ids: [19852]
+    runs:
+      r2_R085_fig6: "4-6"
+      r2_R085_chzb44c35636_fig6: "4-6"
+    gate:
+      type: convergence
+      criterion: "no Asimov (data fits compared with existing data fits, identical to r2_mask_default and r2_chzb_44c35636_ii_fig6 except the halo template at R0 = 8.5 kpc): every task N/tau >= 50. The no-halo twins r2_fig4_edep and r2_chzb_44c35636_ii_nohalo_fig6 are unchanged and carry their own gates. Expectation recorded before the fits: halo coefficient about -3% (template +3.0% over the ROI at k04-k06, pixel ratio 1.004-1.059), 2 Delta lnL moving by much less than its spread between foregrounds"
+      runs: [r2_R085_fig6, r2_R085_chzb44c35636_fig6]
+      bins: "4-6"
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/pair_dlnl_report.py, --pair, "r085_fig6=r2_R085_fig6:r2_fig4_edep", --pair, "r0_fig6=r2_mask_default:r2_fig4_edep", --pair, "r085_chz=r2_R085_chzb44c35636_fig6:r2_chzb_44c35636_ii_nohalo_fig6", --pair, "r0_chz=r2_chzb_44c35636_ii_fig6:r2_chzb_44c35636_ii_nohalo_fig6", --bins, "4-6", --pair-halo, "r085_fig6=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_chz=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --out, "{out}/R085_check.json"]
+        outputs: [R085_check.json]
+    figures: []
+    paper_items: []
+    headlines:
+      - {name: "Sun position: 2 Delta lnL, halo R0 = 8.5, fig6 with our bubbles, 10-40 GeV", json: R085_check.json, key: [pairs, r085_fig6, band_10_40], fmt: ".1f"}
+      - {name: "Sun position: 2 Delta lnL, halo R0 = 8.0, fig6 with our bubbles, 10-40 GeV", json: R085_check.json, key: [pairs, r0_fig6, band_10_40], fmt: ".1f"}
+      - {name: "Sun position: 2 Delta lnL, halo R0 = 8.5, Cholis set, 10-40 GeV", json: R085_check.json, key: [pairs, r085_chz, band_10_40], fmt: ".1f"}
+      - {name: "Sun position: 2 Delta lnL, halo R0 = 8.0, Cholis set, 10-40 GeV", json: R085_check.json, key: [pairs, r0_chz, band_10_40], fmt: ".1f"}
+
+  NULLMOCK:   # not NULL: YAML reads a bare NULL key as null
+    title: "Cross-foreground null calibration (B9): the fitters refit mock skies built from each generator's no-halo fit, gate, Stage 1 Asimov and Stage 2 Poisson"
+    dir: null_mocks
+    category: null_calibration   # a calibration of the envelope's halo amplitude and 2 Delta lnL, never an envelope member
+    state: partial   # gate fits and Stage 1 were read straight from the cluster until 1 Nov; registered so fetch brings the chains and logs across
+    notes: "null_mocks/README.md; brief B9_null_mocks.md; the scope note Sec. 3 (confirmed 29 Oct 2026). 3D generators carry the D2 caveat, Cholis numbers the C1 caveat"
+    scope: ../the scope note
+    manifest: jobs/r2_manifest_NULLG.tsv
+    extra_manifests:
+      - jobs/r2_manifest_NULL1.tsv
+      - jobs/r2_manifest_NULL2.tsv
+    submit: "on the cluster from the mini repo root: bash Totani_reanalysis/robustness/null_mocks/jobs/submit_null_gate.sh; then, only after null_mocks.py gate --check passes, Stage 1 and Stage 2 as in null_mocks/README.md"
+    job_ids: []   # not recorded here: the gate fits ran as -N null_gate (fit_job_patterns), Stage 1 and 2 under the default run_r2.qsub name
+    run_prefix: r2_null   # r2_nullg_*, r2_null1_* and r2_null2_*: Stage 2 runs are named once select-pairs has chosen the pairs, so they join from the manifest
+    runs:
+      r2_nullg_ours_halo: "4-6"
+      r2_nullg_chz_halo: "4-6"
+      r2_null1_sa50_r12_ours_halo: "3-7"
+      r2_null1_sa50_r12_ours_nohalo: "3-7"
+      r2_null1_sa50_r12_chz_halo: "3-7"
+      r2_null1_sa50_r12_chz_nohalo: "3-7"
+      r2_null1_sa0_r12_ours_halo: "3-7"
+      r2_null1_sa0_r12_ours_nohalo: "3-7"
+      r2_null1_sa0_r12_chz_halo: "3-7"
+      r2_null1_sa0_r12_chz_nohalo: "3-7"
+      r2_null1_so_z6_ours_halo: "3-7"
+      r2_null1_so_z6_ours_nohalo: "3-7"
+      r2_null1_so_z6_chz_halo: "3-7"
+      r2_null1_so_z6_chz_nohalo: "3-7"
+      r2_null1_giem_ours_halo: "3-7"
+      r2_null1_giem_ours_nohalo: "3-7"
+      r2_null1_giem_chz_halo: "3-7"
+      r2_null1_giem_chz_nohalo: "3-7"
+      r2_null1_fig6_chz_ours_halo: "3-7"
+      r2_null1_fig6_chz_ours_nohalo: "3-7"
+      r2_null1_fig6_chz_chz_halo: "3-7"
+      r2_null1_fig6_chz_chz_nohalo: "3-7"
+    gate:
+      type: script
+      criterion: "null_mocks.py gate --check: the fitter's own no-halo fit as truth, refitted with the halo, returns a halo within 1 sigma of 0 at k04-k06 for both fitters, every gate task N/tau >= 50 and known. It writes null_mocks/gate.json, and null_mocks.py report and select-pairs refuse until that says pass"
+    report:
+      - argv: ["{py}", robustness/null_mocks/null_mocks.py, --cache, "{cache}", gate, --check, --logs, "{logs}"]
+        outputs: []   # the gate result goes to robustness/null_mocks/gate.json
+    figures: []
+    paper_items: []
+
+  ENVELOPE:
+    title: "the envelope table and the sideband comparison across foregrounds and template sets (B4)"
+    dir: envelope
+    state: partial   # only members whose gate passes are read, the rest are listed as pending
+    notes: "the scope note Sec. 1; envelope/envelope.py (B4, 29 Oct)"
+    scope: ../the scope note
+    runs: {}
+    gate:
+      type: script
+      criterion: "envelope.py reads a member only if its gate passes (the registry Asimov check for that run, or for the envelope runs without an Asimov of their own the CHZB44 (ii) gates), lists ungated members as pending with no numbers, does not quote a bin with N/tau < 50 and flags an unknown N/tau (the scope note, the scope note Template-set treatment)"
+    report:
+      - argv: ["{py}", robustness/envelope/envelope.py, table, --out-json, "{out}/ENVELOPE.json", --out-md, "{out}/ENVELOPE.md"]
+        outputs: [ENVELOPE.json, ENVELOPE.md]
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)", "15 (Cholis et al.)", "framing decision (section 0)"]
+    headlines:
+      - {name: "envelope: lowest 20.8 GeV halo coefficient over gated, admissible members", json: ENVELOPE.json, key: [range_10_40_halo_k05, min], fmt: ".3f"}
+      - {name: "envelope: highest 20.8 GeV halo coefficient over gated, admissible members", json: ENVELOPE.json, key: [range_10_40_halo_k05, max], fmt: ".3f"}
+      - {name: "envelope: gated members in the range", json: ENVELOPE.json, key: [range_10_40_halo_k05, n_members]}
+
+  DMFITS:
+    title: "dark-matter annihilation fits per envelope member (bb, WW, WW:ZZ, tau tau): mass, sigma v, chi^2/nu, R (B5)"
+    dir: envelope
+    state: partial   # the validation gate FAILS as the brief wrote it (WW), so no member has been read
+    notes: "envelope/dm_fits.py (B5, 29 Oct); NOTES sec. 30d for the Sun-position line"
+    scope: ../the scope note
+    runs: {}
+    gate:
+      type: script
+      criterion: "validation before any member is read: the published fig6 halo spectrum through dm_fits.py gives bb m within one published scan step (9.95 GeV) of 716 GeV, sigma v within the same relative step of 9.8e-25, R_bb = 5.12 to 2 decimals, and WW 557 GeV, 1.00e-24, R_WW = 4.07 to 2 decimals. Members are then read only if their envelope gate passes. As of 29 Oct bb passes and WW fails (the brief's WW numbers are the published global_fig6 scan's, this code reproduces the published pixelwise scan exactly): decision for the authors, dm_fits.py --validation-target published_scan is an opt-in that is not the default"
+    report:
+      - argv: ["{py}", robustness/envelope/dm_fits.py, --out-json, "{out}/DM_FITS.json", --out-md, "{out}/DM_FITS.md"]
+        outputs: [DM_FITS.json, DM_FITS.md]
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)", "IV A annihilation fit", "IV B dwarf tension"]
+    headlines:
+      - {name: "DM fits: validation against the brief's criteria (fig6, bb and WW)", json: DM_FITS.json, key: [validation, brief_criteria_pass]}
+      - {name: "DM fits: this code against the published pixelwise scan's own numbers", json: DM_FITS.json, key: [validation, published_scan_pass]}
+
+  R085_3D_OURS:
+    title: "B12: our fit on each GALPROP v57 3D foreground with the Sun at R0 = 8.5 kpc in every template (rho^2 halo and our re-extracted bubbles), against the same member at 8.0"
+    dir: r085_3d
+    category: r085_3d   # compared with the same member at R0 = 8.0, never mixed into the 8.0 envelope. GALPROP v57 validation (D2) not passed
+    state: planned   # configs, seeds and manifests are written on the cluster by the r085_prep.qsub steps of jobs/submit_r085_chain.sh
+    notes: "B12 (30 Oct 2026); r085_3d/the scope note, README.md, r085_3d.py"
+    scope: the scope note
+    manifest: jobs/r2_manifest_R085_ours_sa50_r12.tsv
+    extra_manifests:
+      - jobs/r2_manifest_R085_ours_sa50_f98.tsv
+      - jobs/r2_manifest_R085_ours_sa0_r12.tsv
+      - jobs/r2_manifest_R085_ours_sa100_r12.tsv
+      - jobs/r2_manifest_R085_ours_sa0_f98.tsv
+      - jobs/r2_manifest_R085_ours_sa100_f98.tsv
+      - jobs/r2_manifest_R085_ours_sa50.tsv
+      - jobs/r2_manifest_R085_ours_sa0.tsv
+      - jobs/r2_manifest_R085_ours_sa100.tsv
+      - jobs/r2_manifest_R085_ours_sa50std.tsv
+      - jobs/r2_manifest_R085_gate_sa50_r12.tsv
+      - jobs/r2_manifest_R085_gate_sa50_f98.tsv
+      - jobs/r2_manifest_R085_gate_sa0_r12.tsv
+      - jobs/r2_manifest_R085_gate_sa100_r12.tsv
+      - jobs/r2_manifest_R085_gate_sa0_f98.tsv
+      - jobs/r2_manifest_R085_gate_sa100_f98.tsv
+      - jobs/r2_manifest_R085_gate_sa50.tsv
+      - jobs/r2_manifest_R085_gate_sa0.tsv
+      - jobs/r2_manifest_R085_gate_sa100.tsv
+      - jobs/r2_manifest_R085_gate_sa50std.tsv
+    submit: "bash Totani_reanalysis/robustness/r085_3d/jobs/submit_r085_chain.sh <model> (SA50 R12 first, then SA50 F98 and SA0 R12, then the rest); own fits and no-halo twin 18 tasks, gate 3, 36 h, 8 GB"
+    job_ids: null
+    runs:
+      r2_g3d_own_sa50_r12_R085: "0-12"
+      r2_g3d_nohalo_sa50_r12_R085: "3-7"
+      r2_g3d_asimov_sa50_r12_R085: "4-6"
+      r2_g3d_own_sa50_f98_R085: "0-12"
+      r2_g3d_nohalo_sa50_f98_R085: "3-7"
+      r2_g3d_asimov_sa50_f98_R085: "4-6"
+      r2_g3d_own_sa0_r12_R085: "0-12"
+      r2_g3d_nohalo_sa0_r12_R085: "3-7"
+      r2_g3d_asimov_sa0_r12_R085: "4-6"
+      r2_g3d_own_sa100_r12_R085: "0-12"
+      r2_g3d_nohalo_sa100_r12_R085: "3-7"
+      r2_g3d_asimov_sa100_r12_R085: "4-6"
+      r2_g3d_own_sa0_f98_R085: "0-12"
+      r2_g3d_nohalo_sa0_f98_R085: "3-7"
+      r2_g3d_asimov_sa0_f98_R085: "4-6"
+      r2_g3d_own_sa100_f98_R085: "0-12"
+      r2_g3d_nohalo_sa100_f98_R085: "3-7"
+      r2_g3d_asimov_sa100_f98_R085: "4-6"
+      r2_g3d_own_sa50_R085: "0-12"
+      r2_g3d_nohalo_sa50_R085: "3-7"
+      r2_g3d_asimov_sa50_R085: "4-6"
+      r2_g3d_own_sa0_R085: "0-12"
+      r2_g3d_nohalo_sa0_R085: "3-7"
+      r2_g3d_asimov_sa0_R085: "4-6"
+      r2_g3d_own_sa100_R085: "0-12"
+      r2_g3d_nohalo_sa100_R085: "3-7"
+      r2_g3d_asimov_sa100_R085: "4-6"
+      r2_g3d_own_sa50std_R085: "0-12"
+      r2_g3d_nohalo_sa50std_R085: "3-7"
+      r2_g3d_asimov_sa50std_R085: "4-6"
+    gate:
+      type: asimov_pulls
+      criterion: "per model: Asimov mock from its 8.5 own-fit f_ml with the halo (8.5 template) at the fig6 truth, halo within 1 sigma at k04-k06, percentiles after load_clean, every gate task N/tau >= 50 (r085_3d/the scope note). The extraction of the 8.5 bubbles is validated first (SA50 R12 at R0 = 8.0 through the same code, the scope note criterion)"
+      checks:
+        - {run: r2_g3d_asimov_sa50_r12_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa50_f98_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa0_r12_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa100_r12_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa0_f98_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa100_f98_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa50_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa0_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa100_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+        - {run: r2_g3d_asimov_sa50std_R085, labels: "prefix:nfw_NFW_g1_rho2_rs21_R08.5"}
+      bins: "4-6"
+      percentiles: clean
+      max_abs_pull: 1.0
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/pair_dlnl_report.py, --pair, "r085_sa50_r12=r2_g3d_own_sa50_r12_R085:r2_g3d_nohalo_sa50_r12_R085", --pair, "r0_sa50_r12=r2_g3d_own_sa50_r12:r2_g3d_nohalo_sa50_r12", --pair, "r085_sa50_f98=r2_g3d_own_sa50_f98_R085:r2_g3d_nohalo_sa50_f98_R085", --pair, "r0_sa50_f98=r2_g3d_own_sa50_f98:r2_g3d_nohalo_sa50_f98", --pair, "r085_sa0_r12=r2_g3d_own_sa0_r12_R085:r2_g3d_nohalo_sa0_r12_R085", --pair, "r0_sa0_r12=r2_g3d_own_sa0_r12:r2_g3d_nohalo_sa0_r12", --pair, "r085_sa100_r12=r2_g3d_own_sa100_r12_R085:r2_g3d_nohalo_sa100_r12_R085", --pair, "r0_sa100_r12=r2_g3d_own_sa100_r12:r2_g3d_nohalo_sa100_r12", --pair, "r085_sa0_f98=r2_g3d_own_sa0_f98_R085:r2_g3d_nohalo_sa0_f98_R085", --pair, "r0_sa0_f98=r2_g3d_own_sa0_f98:r2_g3d_nohalo_sa0_f98", --pair, "r085_sa100_f98=r2_g3d_own_sa100_f98_R085:r2_g3d_nohalo_sa100_f98_R085", --pair, "r0_sa100_f98=r2_g3d_own_sa100_f98:r2_g3d_nohalo_sa100_f98", --pair, "r085_sa50=r2_g3d_own_sa50_R085:r2_g3d_nohalo_sa50_R085", --pair, "r0_sa50=r2_g3d_own_sa50:r2_g3d_nohalo_sa50", --pair, "r085_sa0=r2_g3d_own_sa0_R085:r2_g3d_nohalo_sa0_R085", --pair, "r0_sa0=r2_g3d_own_sa0:r2_g3d_nohalo_sa0", --pair, "r085_sa100=r2_g3d_own_sa100_R085:r2_g3d_nohalo_sa100_R085", --pair, "r0_sa100=r2_g3d_own_sa100:r2_g3d_nohalo_sa100", --pair, "r085_sa50std=r2_g3d_own_sa50std_R085:r2_g3d_nohalo_sa50std_R085", --pair, "r0_sa50std=r2_g3d_own_sa50std:r2_g3d_nohalo_sa50std", --bins, "4-6", --pair-halo, "r085_sa50_r12=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa50_f98=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa0_r12=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa100_r12=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa0_f98=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa100_f98=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa50=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa0=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa100=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_sa50std=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --out, "{out}/R085_3D_ours.json"]
+        outputs: [R085_3D_ours.json]
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)"]
+    headlines: []
+
+  R085_3D_CHZ:
+    title: "B12: the production-grade Cholis sets on the 3D foregrounds with the rho^2 halo at R0 = 8.5 kpc (halo swapped, nothing else), against the same fits at 8.0"
+    dir: r085_3d
+    category: r085_3d   # compared with the same member at R0 = 8.0. Stage C1 failed on our setup (+292 vs their -572); C2D pending. GALPROP v57 validation (D2) not passed
+    state: planned
+    notes: "B12 (30 Oct 2026); r085_3d/the scope note. The no-halo twins have no halo and are reused unchanged"
+    scope: the scope note
+    manifest: jobs/r2_manifest_R085_chz_sa50_r12.tsv
+    extra_manifests:
+      - jobs/r2_manifest_R085_chz_sa50_f98.tsv
+      - jobs/r2_manifest_R085_chz_sa0_r12.tsv
+    submit: "bash Totani_reanalysis/robustness/r085_3d/jobs/submit_r085_chain.sh <sa50_r12|sa50_f98|sa0_r12> (the Cholis part is its first two submissions, 18 tasks per model, 36 h, 8 GB)"
+    job_ids: null
+    runs:
+      r2_chzb_44c35636_ii_sa50_r12_R085: "0-12"
+      r2_chzb_a179500e_ii_sa50_r12_R085: "3-7"
+      r2_env_sa50_f98_chzb44c35636_halo_R085: "0-12"
+      r2_chzb_fb69381f_ii_sa50_f98_R085: "3-7"
+      r2_env_sa0_r12_chzb44c35636_halo_R085: "0-12"
+      r2_chzb_33177cef_ii_sa0_r12_R085: "3-7"
+    gate:
+      type: convergence
+      criterion: "no Asimov of its own (data fits compared with existing data fits, identical except the halo template): every task at k04-k06 has N/tau >= 50. The unchanged no-halo twins carry their own gates"
+      runs: [r2_chzb_44c35636_ii_sa50_r12_R085, r2_chzb_a179500e_ii_sa50_r12_R085, r2_env_sa50_f98_chzb44c35636_halo_R085, r2_chzb_fb69381f_ii_sa50_f98_R085, r2_env_sa0_r12_chzb44c35636_halo_R085, r2_chzb_33177cef_ii_sa0_r12_R085]
+      bins: "4-6"
+      min_n_tau: 50
+    report:
+      - argv: ["{py}", robustness/common/pair_dlnl_report.py, --pair, "r085_chzb_44c35636_ii_sa50_r12=r2_chzb_44c35636_ii_sa50_r12_R085:r2_chzb_44c35636_ii_nohalo_sa50_r12", --pair, "r0_chzb_44c35636_ii_sa50_r12=r2_chzb_44c35636_ii_sa50_r12:r2_chzb_44c35636_ii_nohalo_sa50_r12", --pair, "r085_chzb_a179500e_ii_sa50_r12=r2_chzb_a179500e_ii_sa50_r12_R085:r2_chzb_a179500e_ii_nohalo_sa50_r12", --pair, "r0_chzb_a179500e_ii_sa50_r12=r2_chzb_a179500e_ii_sa50_r12:r2_chzb_a179500e_ii_nohalo_sa50_r12", --pair, "r085_env_sa50_f98_chzb44c35636_halo=r2_env_sa50_f98_chzb44c35636_halo_R085:r2_env_sa50_f98_chzb44c35636_nohalo", --pair, "r0_env_sa50_f98_chzb44c35636_halo=r2_env_sa50_f98_chzb44c35636_halo:r2_env_sa50_f98_chzb44c35636_nohalo", --pair, "r085_chzb_fb69381f_ii_sa50_f98=r2_chzb_fb69381f_ii_sa50_f98_R085:r2_chzb_fb69381f_ii_nohalo_sa50_f98", --pair, "r0_chzb_fb69381f_ii_sa50_f98=r2_chzb_fb69381f_ii_sa50_f98:r2_chzb_fb69381f_ii_nohalo_sa50_f98", --pair, "r085_env_sa0_r12_chzb44c35636_halo=r2_env_sa0_r12_chzb44c35636_halo_R085:r2_env_sa0_r12_chzb44c35636_nohalo", --pair, "r0_env_sa0_r12_chzb44c35636_halo=r2_env_sa0_r12_chzb44c35636_halo:r2_env_sa0_r12_chzb44c35636_nohalo", --pair, "r085_chzb_33177cef_ii_sa0_r12=r2_chzb_33177cef_ii_sa0_r12_R085:r2_chzb_33177cef_ii_nohalo_sa0_r12", --pair, "r0_chzb_33177cef_ii_sa0_r12=r2_chzb_33177cef_ii_sa0_r12:r2_chzb_33177cef_ii_nohalo_sa0_r12", --bins, "4-6", --pair-halo, "r085_chzb_44c35636_ii_sa50_r12=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_chzb_a179500e_ii_sa50_r12=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_env_sa50_f98_chzb44c35636_halo=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_chzb_fb69381f_ii_sa50_f98=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_env_sa0_r12_chzb44c35636_halo=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --pair-halo, "r085_chzb_33177cef_ii_sa0_r12=nfw_NFW_g1_rho2_rs21_R08.5_rvir402_ns2048_normpole_pheno_psf", --out, "{out}/R085_3D_chz.json"]
+        outputs: [R085_3D_chz.json]
+    figures: []
+    paper_items: ["1 and 2 (diffuse-model conditioning)", "15 (Cholis et al.)"]
+    headlines: []

@@ -1,0 +1,84 @@
+{
+ "what": "(SA50-SA0)/SA0 per component and total, |b|>=10, NSIDE 64, Fig. 8 planes",
+ "inputs_md5": {
+  "maps/3Dgas_0_arms_std_final_nf/bremss_healpix_57_3Dgas_0_arms_std_final_nf.gz": "88c3a304d852d2518051ab858dbf28a1",
+  "maps/3Dgas_0_arms_std_final_nf/ics_isotropic_healpix_57_3Dgas_0_arms_std_final_nf.gz": "724474636ef2e3a90fb103d3f50cdd92",
+  "maps/3Dgas_0_arms_std_final_nf/pi0_decay_healpix_57_3Dgas_0_arms_std_final_nf.gz": "7735385da77f7d5c060c59c1e7ec1b90",
+  "maps/3Dgas_50_arms_std_final_nf/bremss_healpix_57_3Dgas_50_arms_std_final_nf.gz": "579a5903f690f382fdc4d277391db14d",
+  "maps/3Dgas_50_arms_std_final_nf/ics_isotropic_healpix_57_3Dgas_50_arms_std_final_nf.gz": "700bb78915afd649d50ca8b4cc71a9d1",
+  "maps/3Dgas_50_arms_std_final_nf/pi0_decay_healpix_57_3Dgas_50_arms_std_final_nf.gz": "142fbb161e45aae0a27685202197d2e7"
+ },
+ "units": "dnde",
+ "planes": {
+  "10.6MeV": {
+   "status": "not available (below the v57 energy grid)"
+  },
+  "1.2GeV": {
+   "energy_MeV": 1184.057105,
+   "total": {
+    "median": 0.015810811514960395,
+    "mean": 0.021097133839894297,
+    "rms": 0.04307773439376538
+   },
+   "pi0": {
+    "own_contrast_median": 0.004023437750099074,
+    "own_contrast_rms": 0.019611081174827096,
+    "fraction_of_SA0_total_median": 0.6321718987913212,
+    "share_of_summed_intensity_difference": 0.1478012078118398,
+    "contribution_to_total_contrast_median": 0.002459425504023148,
+    "contribution_to_total_contrast_rms": 0.012482688590439838
+   },
+   "bremss": {
+    "own_contrast_median": 0.03965521367487736,
+    "own_contrast_rms": 0.05092455306233425,
+    "fraction_of_SA0_total_median": 0.13227571088275142,
+    "share_of_summed_intensity_difference": 0.24539145020222158,
+    "contribution_to_total_contrast_median": 0.004925834934893826,
+    "contribution_to_total_contrast_rms": 0.006414760994220832
+   },
+   "ics": {
+    "own_contrast_median": 0.03207717398241469,
+    "own_contrast_rms": 0.10054838970386111,
+    "fraction_of_SA0_total_median": 0.23560597652397514,
+    "share_of_summed_intensity_difference": 0.6068073419859387,
+    "contribution_to_total_contrast_median": 0.008031102099688232,
+    "contribution_to_total_contrast_rms": 0.026805169452939988
+   }
+  },
+  "79GeV": {
+   "energy_MeV": 78456.78606,
+   "total": {
+    "median": 0.03850012988072336,
+    "mean": 0.052900098302478486,
+    "rms": 0.10463321712223116
+   },
+   "pi0": {
+    "own_contrast_median": 0.003019882941981601,
+    "own_contrast_rms": 0.01894117879129538,
+    "fraction_of_SA0_total_median": 0.43984902243872714,
+    "share_of_summed_intensity_difference": 0.03415170435753554,
+    "contribution_to_total_contrast_median": 0.0012176515430055526,
+    "contribution_to_total_contrast_rms": 0.009320456148615404
+   },
+   "bremss": {
+    "own_contrast_median": 0.015759422554072977,
+    "own_contrast_rms": 0.06248888917587601,
+    "fraction_of_SA0_total_median": 0.01326145799599964,
+    "share_of_summed_intensity_difference": 0.00548933464866115,
+    "contribution_to_total_contrast_median": 0.00018506436316173346,
+    "contribution_to_total_contrast_rms": 0.0009001508749521466
+   },
+   "ics": {
+    "own_contrast_median": 0.06614538602614602,
+    "own_contrast_rms": 0.1752374277753543,
+    "fraction_of_SA0_total_median": 0.5467226549781785,
+    "share_of_summed_intensity_difference": 0.9603589609938034,
+    "contribution_to_total_contrast_median": 0.03684642138759179,
+    "contribution_to_total_contrast_rms": 0.096416259114366
+   }
+  }
+ },
+ "script": "reftest_trace.py",
+ "script_md5": "bf0cb2b601bf6fa51bd1393bb15b6d14",
+ "command": "reftest_trace.py split --pull-dir ../../../cluster/cluster_pull_2026-11-23_reftest --out reftest_component_split_2026-11-23.json --units dnde"
+}

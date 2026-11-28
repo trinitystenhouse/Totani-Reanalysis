@@ -1,0 +1,28 @@
+{
+  "_comment": "Joint spectral fit Stage 1 (robustness/spectral_joint/the scope note, 13 Nov 2026). |b| >= 0, rho2p5 fit. Seeded from the deterministic fit of the same configuration. Built by spectral_joint.py configs.",
+  "base_config": "base_pixelwise.json",
+  "name": "pixelwise_r2_spj_b0_rho2p5",
+  "mcmc_dir": "../pixelwise_r2/r2_spj_b0_rho2p5",
+  "init_from_dir": "../global_systematics/r2_spj_b0_rho2p5",
+  "include_disk": true,
+  "disk_cut": 0.0,
+  "roi_lat": 60.0,
+  "negative_keys": [
+    "nfw",
+    "fb_neg"
+  ],
+  "energy_bin_workers": 1,
+  "mcmc_workers": 1,
+  "progress": false,
+  "labels": [
+    "gas_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_psf",
+    "nfw_NFW_g1_rho2.5_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+    "fb_pos",
+    "fb_neg"
+  ]
+}

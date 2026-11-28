@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""LaTeX envelope table (tab:envelope) from ENVELOPE.json and RANGES_2D_3D.json. No number is typed by hand.
+    python robustness/envelope/make_envelope_tex.py --out <dir>/envelope_table.tex
+Groups: 2D headline (admissible 2D), 2D outside the range (GIEM), 3D additional check.
+26 Nov 2026: the CHZ public-map rows (set "cholis_public") are no longer tabulated, so the P mark and its footnote are gone.
+24 Nov 2026: the 2D IEM grid members (envelope.py GRID_FAMILY, bins k00-k09) are in the headline and get their own
+sub-heading under it, with a caption sentence (red, round-2 text). Write candidates with --out, never into papers/.
+Marks: \\dag geometry re-fitted by us (caveat; "re-derived" until 26 Nov 2026, audit). 5 Nov 2026.
+26 Nov 2026 audit: caption wording as in Sec. III B."""
+import argparse
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FG = {"fig6": "Baseline (Lorimer, $z_h = 6$~kpc)", "so_z6": "OB-star, $z_h = 6$~kpc", "giem": "GIEM (\\texttt{gll\\_iem\\_v07})",
+      "sa0": "SA0", "sa0_f98": "SA0 F98", "sa0_r12": "SA0 R12", "sa50": "SA50", "sa50_f98": "SA50 F98",
+      "sa50_r12": "SA50 R12", "sa50std": "SA50, 2D gas", "sa100": "SA100", "sa100_f98": "SA100 F98",
+      "sa100_r12": "SA100 R12"}
+SETS = {"ours": "This work", "cholis_44c35636": "CHZ, published"}
+
+
+GRID_SOURCE = {"sl": "Lorimer", "ss": "SNR", "sy": "Yusifov", "so": "OB-star"}
+GRID_VARIANT = {"c5": "$E(B-V)$ cut 5", "r20": "$R = 20$~kpc", "tinf": "$T_S = 10^5$~K"}
+
+
+def fg_name(fg, grid=False):
+    """Table label of a foreground. Grid models sl/ss/sy_z<h>[_variant] (Ackermann et al. 2012 naming; the defaults are
+    R = 30 kpc, T_S = 150 K, E(B-V) cut 2, so only the changed input is named)."""
+    if not grid:
+        return FG.get(fg, fg)
+    src, z, *var = fg.split("_")
+    lab = f"{GRID_SOURCE.get(src, src)}, $z_h = {z[1:]}$~kpc"
+    lab += "".join(f", {GRID_VARIANT.get(v, v)}" for v in var)
+    if fg == "sl_z6":   # 24 Nov 2026: the baseline configuration (SL_Z6_R30_T150_C2) rebuilt through the grid converter
+        lab += r" \rtwo{(baseline set-up, grid build)}"
+    return lab
+
+
+def set_name(s):
+    if s in SETS:
+        return SETS[s]
+    return "CHZ, re-fitted$^\\dag$"   # 26 Nov 2026 audit: text unified on "re-fitted"
+
+
+def row(m):
+    hc = m["halo_coefficient"]
+    f = lambda k: f"{hc[k][1]:.3f}" if k in hc else "--"                     # noqa: E731
+    k5 = hc.get("k05")
+    mid = f"{k5[1]:.3f}$_{{-{k5[1]-k5[0]:.3f}}}^{{+{k5[2]-k5[1]:.3f}}}$" if k5 else "--"
+    d = m["two_dlnl"]["band_10_40"]
+    # 23 Nov 2026: the text quotes this value to one decimal (null calibration, "136.5 against a 95th percentile of 171"),
+    # so the table prints it the same way, marked as round-2 text.
+    if m["foreground"] == "fig6" and m["set"] == "cholis_44c35636":
+        dtxt = f"\\rtwo{{{d:.1f}}}"
+    else:
+        dtxt = f"{d:.0f}"
+    nt = m["n_tau_halo"]["min"]
+    # 26 Nov 2026: GIEM already contains the bubbles and its fit has no separate bubble template, so its Bubbles column
+    # reads "none" (not "This work", which is only the member's set label).
+    bub = "none" if m["foreground"] == "giem" else set_name(m["set"])
+    return (f"{fg_name(m['foreground'], m.get('grid'))} & {bub} & {f('k04')} & {mid} & {f('k06')} & "
+            f"{dtxt} & {nt:.0f} \\\\")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=HERE / "envelope_table.tex")
+    a = ap.parse_args()
+    env = json.loads((HERE / "ENVELOPE.json").read_text())
+    rg = json.loads((HERE / "RANGES_2D_3D.json").read_text())
+    head = set(rg["headline_2d"]["halo_k05"]["members"])
+    three = set(rg["additional_check_3d"]["halo_k05"]["members"])
+    M = [m for m in env["members"] if m["gate"]["status"] == "pass"]
+    # 23 Nov 2026: GIEM already contains Loop I and the Fermi bubbles, so GIEM with any
+    # CHZ bubble set double counts the bubbles. The member stays in ENVELOPE.json but is never tabulated.
+    M = [m for m in M if not (m["foreground"] == "giem" and m["set"] != "ours")]
+    # 26 Nov 2026: the CHZ
+    # public-map members (set "cholis_public") stay in ENVELOPE.json but are never tabulated.
+    M = [m for m in M if m["set"] != "cholis_public"]
+    grid = [m for m in M if m["id"] in head and m.get("grid")]
+    g1 = [m for m in M if m["id"] in head and not m.get("grid")]
+    g2 = [m for m in M if m["id"] not in head and m["id"] not in three and m["foreground"] in ("fig6", "so_z6", "giem")]
+    g3 = [m for m in M if m["id"] in three or (m["id"] not in head and m not in g2)]
+    gorder = lambda m: (["sl", "ss", "sy"].index(m["foreground"][:2]) if m["foreground"][:2] in ("sl", "ss", "sy") else 9,  # noqa: E731
+                        int(m["foreground"].split("_")[1][1:]), m["foreground"])
+    order = lambda m: (m["foreground"], ["ours", "cholis_44c35636"].index(m["set"]) if m["set"] in ("ours", "cholis_44c35636") else 9)  # noqa: E731
+    L = [r"% generated by robustness/envelope/make_envelope_tex.py from ENVELOPE.json and RANGES_2D_3D.json; do not edit by hand",
+         r"\begin{table*}",
+         r"\caption{\label{tab:envelope} The fitted $\rho^2$ halo coefficient (pole convention, posterior median; at 20.8~GeV with "
+         r"the 16--84\% interval) for \rtwo{every combination} of foreground and bubble template set, $2\Delta\ln\mathcal{L}$ over "
+         r"10--40~GeV against the same combination without the halo (a diagnostic, not a significance) and the smallest $N/\tau$ "
+         r"of the halo fit. " +
+         (r"\rtwo{Every template construction is tested on noiseless mocks built from its own best fit (Sec.~\ref{sec:protocol}). The OB-star, interstellar-emission grid and two three-dimensional CHZ rows use a tested construction on another foreground and have no mock with the halo of their own (Sec.~\ref{sec:envres}).} " if grid else r"Every member passed the mock-data test of Sec.~\ref{sec:protocol}. ") +
+         (r"Only the \rtwo{first two groups enter} the quoted range. " if grid else r"Only the first group enters the quoted range. ") +
+         r"\rtwo{The GIEM row is shown outside it} (Sec.~\ref{sec:families}). \rtwo{The three-dimensional models reproduce the morphology "
+         r"but not the amplitude of the published reference comparison (Sec.~\ref{sec:galprop3d}) and are an additional check.} \rtwo{$^\dag$CHZ geometry re-fitted by us.} With our implementation of their "
+         r"method we did not reproduce their best-fit edges (Sec.~\ref{sec:chzres})." +
+         (r" \rtwo{The interstellar-emission grid rows are the $|b| \geq 10\degree$ fits of the disk-cut scan with our bubbles "
+          r"re-extracted for each model. They cover only the ten lowest energy bins, so their $N/\tau$ is the smallest over those "
+          r"bins, and they enter the quoted range with the other two-dimensional members.}" if grid else "") + "}",
+         r"\begin{ruledtabular}", r"\begin{tabular}{llccccc}",
+         r"Foreground & Bubbles & 12.3~GeV & 20.8~GeV & 35.1~GeV & $2\Delta\ln\mathcal{L}$ & $N/\tau$ \\", r"\hline"]
+    groups = [("Two-dimensional (quoted range)", g1, order)]
+    if grid:
+        groups.append((r"\rtwo{Two-dimensional interstellar-emission grid (quoted range, ten lowest energy bins)}", grid, gorder))
+    groups += [("Two-dimensional, outside the range", g2, order), ("Three-dimensional (additional check)", g3, order)]
+    for title, g, key in groups:
+        L.append(rf"\multicolumn{{7}}{{l}}{{\textit{{{title}}}}} \\")
+        L += [row(m) for m in sorted(g, key=key)]
+    L += [r"\end{tabular}", r"\end{ruledtabular}", r"\end{table*}", ""]
+    a.out.write_text("\n".join(L))
+    print(f"{len(g1)} + {len(grid)} grid + {len(g2)} + {len(g3)} rows -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()

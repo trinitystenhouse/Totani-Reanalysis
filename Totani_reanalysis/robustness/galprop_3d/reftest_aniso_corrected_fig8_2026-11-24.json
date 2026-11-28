@@ -1,0 +1,97 @@
+{
+  "a_dir": "cluster/cluster_pull_2026-11-23_reftest/maps/3Dgas_0_arms_std_final_nf_aniso",
+  "b_dir": "cluster/cluster_pull_2026-11-23_reftest/maps/3Dgas_50_arms_std_final_nf_aniso",
+  "ic": "anisotropic",
+  "units": "dnde",
+  "input_md5": {
+    "a": {
+      "pi0": "7735385da77f7d5c060c59c1e7ec1b90",
+      "bremss": "88c3a304d852d2518051ab858dbf28a1",
+      "ics_anisotropic": "de98f28375b1c2b065ca0fb4f303da75"
+    },
+    "b": {
+      "pi0": "142fbb161e45aae0a27685202197d2e7",
+      "bremss": "579a5903f690f382fdc4d277391db14d",
+      "ics_anisotropic": "59504e590639c6e8d7ec1abb6843d813"
+    }
+  },
+  "quantity": "(SA50 - SA0)/SA0 of the total intensity (pi0 + bremss + IC)",
+  "panel": "SA50",
+  "criteria": {
+    "sign_min": 0.85,
+    "median_levels_max": 1.0,
+    "r_min": 0.9
+  },
+  "planes": {
+    "10.6MeV": {
+      "energy_MeV": 10.579315,
+      "status": "not available (below our energy grid, not extrapolated)"
+    },
+    "1.2GeV": {
+      "energy_MeV": 1184.057105,
+      "status": "compared",
+      "ours_roi_b10": {
+        "mean": 0.02121445565339575,
+        "median": 0.016793747136640027
+      },
+      "n_pixels_compared": 40704,
+      "n_censored_or_missing_in_b10": 0,
+      "digitisation_level_step": 0.0022058823529411686,
+      "digitisation_halfwidth": 0.0011029411764705843,
+      "sign_agreement_fraction": 0.9831774724413562,
+      "n_pixels_for_sign": 38282,
+      "ours_minus_theirs_in_levels": {
+        "p16": -3.359018207756038,
+        "median": -2.505617116289666,
+        "p84": -1.1949482180488868
+      },
+      "frac_within_1_level": 0.09640330188679246,
+      "frac_within_3_levels": 0.6947965801886793,
+      "rms_ours": 0.0453603807003517,
+      "rms_theirs": 0.046242961181263705,
+      "rms_ratio_ours_over_theirs": 0.9809142741215803,
+      "slope_ours_on_theirs": 0.9730159215054645,
+      "pearson_r": 0.997655520692185,
+      "verdict": {
+        "sign": true,
+        "median_offset": false,
+        "pearson_r": true,
+        "pass": false
+      }
+    },
+    "79GeV": {
+      "energy_MeV": 78456.78606,
+      "status": "compared",
+      "ours_roi_b10": {
+        "mean": 0.05413967867639707,
+        "median": 0.04160309920255083
+      },
+      "n_pixels_compared": 40704,
+      "n_censored_or_missing_in_b10": 0,
+      "digitisation_level_step": 0.0022058823529411686,
+      "digitisation_halfwidth": 0.0011029411764705843,
+      "sign_agreement_fraction": 0.9121441169060217,
+      "n_pixels_for_sign": 39690,
+      "ours_minus_theirs_in_levels": {
+        "p16": 2.3042407800559683,
+        "median": 17.288658907369815,
+        "p84": 34.37323751313068
+      },
+      "frac_within_1_level": 0.04137185534591195,
+      "frac_within_3_levels": 0.13332841981132076,
+      "rms_ours": 0.10813080077906113,
+      "rms_theirs": 0.06479940540113582,
+      "rms_ratio_ours_over_theirs": 1.6687005090507478,
+      "slope_ours_on_theirs": 1.5758805169037176,
+      "pearson_r": 0.9914359847161696,
+      "verdict": {
+        "sign": true,
+        "median_offset": false,
+        "pearson_r": true,
+        "pass": false
+      }
+    }
+  },
+  "pass": false,
+  "script_md5": "2999d57b47b1fb203d49218a6fd8d449"
+}

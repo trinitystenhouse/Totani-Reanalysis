@@ -1,0 +1,130 @@
+{
+  "description": "WW:ZZ mix check of the WW:ZZ = 2:1 annihilation fit. Spectral-only PPPC fit of one normalisation per mass to the global_rho2 halo spectrum (global_fig6 preset), Hoof et al. 2020 WW dSph limit for every mix, as in the published run. Statistical only, within the published (fig6, 2D) foreground model.",
+  "published_2to1": {
+    "mass_GeV": 587.136,
+    "sigmav_cm3_s": 1.0681390635213041e-24,
+    "chi2": 82.7157,
+    "ndof": 11,
+    "R": 4.2372,
+    "sigmav_dsph_cm3_s": 2.520834358398656e-25,
+    "grid_spacing_GeV": 9.95,
+    "channel": "WWZZ",
+    "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+    "halo_reference": "global_rho2",
+    "npz": "Totani_reanalysis/results/pppc_mass_scan/global_fig6/WWZZ/mass_scan_results.npz",
+    "npz_md5": "d08439ef7674ca96e961202951b7f0c3",
+    "summary_md5": "9333c1c3790829699559fff7b11f6336"
+  },
+  "ratios": {
+    "2p00": {
+      "WW_over_ZZ": 2.0,
+      "f_WW": 0.666667,
+      "published_grid": {
+        "mass_GeV": 587.136,
+        "sigmav_cm3_s": 1.0681390635213041e-24,
+        "chi2": 82.7157,
+        "ndof": 11,
+        "R": 4.2372,
+        "sigmav_dsph_cm3_s": 2.520834358398656e-25,
+        "grid_spacing_GeV": 9.95,
+        "channel": "WWZZ",
+        "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+        "halo_reference": "global_rho2",
+        "npz": "Totani_reanalysis/robustness/ww_zz_ratio/scans/published_grid/ratio_2p00/WWZZ/mass_scan_results.npz",
+        "npz_md5": "b9cd9991d9d1839176b9315715aba197",
+        "summary_md5": "9333c1c3790829699559fff7b11f6336"
+      },
+      "fine_grid": {
+        "mass_GeV": 592.0,
+        "sigmav_cm3_s": 1.0785820041846199e-24,
+        "chi2": 82.6948,
+        "ndof": 11,
+        "R": 4.2242,
+        "sigmav_dsph_cm3_s": 2.553345288455077e-25,
+        "grid_spacing_GeV": 1.0,
+        "channel": "WWZZ",
+        "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+        "halo_reference": "global_rho2",
+        "npz": "Totani_reanalysis/robustness/ww_zz_ratio/scans/fine_grid/ratio_2p00/WWZZ/mass_scan_results.npz",
+        "npz_md5": "a4ba3db3d60feb85020a64dd07132957",
+        "summary_md5": "5f420b042c87293dd5075c9248225c14"
+      }
+    },
+    "1p21": {
+      "WW_over_ZZ": 1.21,
+      "f_WW": 0.547511,
+      "published_grid": {
+        "mass_GeV": 607.035,
+        "sigmav_cm3_s": 1.1078438133876618e-24,
+        "chi2": 82.5955,
+        "ndof": 11,
+        "R": 4.1507,
+        "sigmav_dsph_cm3_s": 2.6690465313477114e-25,
+        "grid_spacing_GeV": 9.95,
+        "channel": "WWZZ",
+        "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+        "halo_reference": "global_rho2",
+        "npz": "Totani_reanalysis/robustness/ww_zz_ratio/scans/published_grid/ratio_1p21/WWZZ/mass_scan_results.npz",
+        "npz_md5": "2dceaee07bf9345ff6abe755f8eaac9e",
+        "summary_md5": "770a51ef1888a66bf7fc0ab851bd54c2"
+      },
+      "fine_grid": {
+        "mass_GeV": 612.0,
+        "sigmav_cm3_s": 1.11853642852748e-24,
+        "chi2": 82.5855,
+        "ndof": 11,
+        "R": 4.1309,
+        "sigmav_dsph_cm3_s": 2.7077406517868677e-25,
+        "grid_spacing_GeV": 1.0,
+        "channel": "WWZZ",
+        "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+        "halo_reference": "global_rho2",
+        "npz": "Totani_reanalysis/robustness/ww_zz_ratio/scans/fine_grid/ratio_1p21/WWZZ/mass_scan_results.npz",
+        "npz_md5": "33e419860fbe146f3d7342c6d43bc6d3",
+        "summary_md5": "e17d9f8be3f81b6b1b13797180b016f0"
+      }
+    },
+    "1p18": {
+      "WW_over_ZZ": 1.18,
+      "f_WW": 0.541284,
+      "published_grid": {
+        "mass_GeV": 616.985,
+        "sigmav_cm3_s": 1.1291742178343853e-24,
+        "chi2": 82.5813,
+        "ndof": 11,
+        "R": 4.1108,
+        "sigmav_dsph_cm3_s": 2.746834379578325e-25,
+        "grid_spacing_GeV": 9.95,
+        "channel": "WWZZ",
+        "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+        "halo_reference": "global_rho2",
+        "npz": "Totani_reanalysis/robustness/ww_zz_ratio/scans/published_grid/ratio_1p18/WWZZ/mass_scan_results.npz",
+        "npz_md5": "d43f9561b2b66bc3750d6c9aca426872",
+        "summary_md5": "009bf6b45a1b571bce2835c7debb9576"
+      },
+      "fine_grid": {
+        "mass_GeV": 613.0,
+        "sigmav_cm3_s": 1.1205545319382616e-24,
+        "chi2": 82.5672,
+        "ndof": 11,
+        "R": 4.1264,
+        "sigmav_dsph_cm3_s": 2.7155634402572985e-25,
+        "grid_spacing_GeV": 1.0,
+        "channel": "WWZZ",
+        "dsph_limit_source": "Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WWZZ table: oneD_frequentist_limits_ww_channel.txt",
+        "halo_reference": "global_rho2",
+        "npz": "Totani_reanalysis/robustness/ww_zz_ratio/scans/fine_grid/ratio_1p18/WWZZ/mass_scan_results.npz",
+        "npz_md5": "f642d95589fc0c89a176d768352b292f",
+        "summary_md5": "4672109b7dfb571d6407eb40458aa123"
+      }
+    }
+  },
+  "code_md5": {
+    "Totani_reanalysis/run_pppc_mass_scan.py": "8d7313594bff1893dd706faf12f75346",
+    "Totani_reanalysis/figures/plot_pppc_mass_scan.py": "6fb524f2a75da0ad8d031d0082def0e9",
+    "Totani_reanalysis/core/dsph_limits_multi.py": "63e0576dcc6e5bf04f72de31343907d7",
+    "Totani_reanalysis/core/spectral_reshaping.py": "d249b1e6e2c0cd7e3b3ae3147678a39a",
+    "Totani_reanalysis/robustness/ww_zz_ratio/run_wwzz_ratio.py": "35fbdcb3a571e948b2e65cfa2ebb2d7c"
+  },
+  "validation_2to1_reproduces_published": true
+}

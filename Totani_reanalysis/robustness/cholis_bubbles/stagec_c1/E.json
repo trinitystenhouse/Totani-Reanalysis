@@ -1,0 +1,660 @@
+{
+ "m2lnL_total": 3863370.051900407,
+ "bins": [
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.0247229445681771,
+    1.4229452326651495,
+    3.9927638687459512,
+    4.740553418896734e-11,
+    1.525150271953722e-10,
+    0.0,
+    0.8569871349131896,
+    0.32701337282286563
+   ],
+   "err": [
+    0.003936586781808726,
+    0.014002244579191428,
+    0.11624086509414103,
+    3.806514876548714e-12,
+    2.3198447476062163e-12,
+    0.0,
+    0.013764208348824358,
+    0.012365395961754346
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "m2lnL": -309549.946367591,
+   "penalty_chi2": 85.91334081961533,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 0.0030604928175085996,
+   "projected_gradient_tol": 0.11768457842895134,
+   "start_spread_m2lnL": 3.4924596548080444e-10,
+   "k": 0
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.1491839880398675,
+    1.4922211659413571,
+    2.8836263835149634,
+    1.826176231113568e-11,
+    4.523968467264157e-11,
+    1.7716064226928492,
+    0.6380254605874656,
+    0.33513857086294796
+   ],
+   "err": [
+    0.005903122689337462,
+    0.017369328832372393,
+    0.11884290934135125,
+    1.3776992654165634e-12,
+    8.510874023532915e-13,
+    0.1433658732199672,
+    0.02867816683483553,
+    0.013744633715287013
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 941559.7910361531,
+   "penalty_chi2": 65.27891382824026,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 0.0013675609977781278,
+   "projected_gradient_tol": 0.09254512412871896,
+   "start_spread_m2lnL": 5.820766091346741e-10,
+   "k": 1
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.2643185253418643,
+    1.5325779176455199,
+    2.5602427777857644,
+    6.8808539140503695e-12,
+    1.3455904557541775e-11,
+    3.270924633607279,
+    0.4144609136711351,
+    0.31869445955253534
+   ],
+   "err": [
+    0.009988380742708032,
+    0.023193246481378087,
+    0.1319484418983959,
+    5.411982661756554e-13,
+    3.4391074054455923e-13,
+    0.16023394250242973,
+    0.032375621811956454,
+    0.01615307351268088
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 1137247.553880162,
+   "penalty_chi2": 16.983303473948126,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 0.0034732294119831086,
+   "projected_gradient_tol": 0.06638328102768046,
+   "start_spread_m2lnL": 2.7939677238464355e-09,
+   "k": 2
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.3503892648373466,
+    1.4057245229737898,
+    2.3607058688879237,
+    2.2830594364916214e-12,
+    3.527611458599122e-12,
+    4.416029500728681,
+    0.25295905101315597,
+    0.315480085753798
+   ],
+   "err": [
+    0.01703698627289553,
+    0.03158966645617302,
+    0.14263333217738067,
+    2.0830561536877794e-13,
+    1.389088265245689e-13,
+    0.19190275544948407,
+    0.03858901524866486,
+    0.019240672489336783
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 858239.3730716904,
+   "penalty_chi2": 5.894666873593221,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 0.00104658174811334,
+   "projected_gradient_tol": 0.045407268140684263,
+   "start_spread_m2lnL": 3.4924596548080444e-10,
+   "k": 3
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.361924126937246,
+    1.4230869248686264,
+    2.021494074100572,
+    7.527790729936758e-13,
+    9.724286885256807e-13,
+    4.7188233030577065,
+    0.14742442434843028,
+    0.3667046733929601
+   ],
+   "err": [
+    0.028548953546184988,
+    0.04408049855865332,
+    0.15123341234003992,
+    7.917279489784188e-14,
+    5.5346416646718754e-14,
+    0.2244742472871884,
+    0.04506056408780161,
+    0.023180859425137347
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 559157.9432005093,
+   "penalty_chi2": 2.897662006857731,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 0.0016012546193167054,
+   "projected_gradient_tol": 0.03128945509273052,
+   "start_spread_m2lnL": 3.4924596548080444e-10,
+   "k": 4
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.3261543923617858,
+    1.4080780251081582,
+    1.624330368931252,
+    2.1749629641913929e-13,
+    2.323537817893363e-13,
+    4.9322059549392065,
+    0.01243644613192498,
+    0.2919199624114253
+   ],
+   "err": [
+    0.04618473317042802,
+    0.06132037848324736,
+    0.11703261395788644,
+    2.416069476136553e-14,
+    2.174211131844581e-14,
+    0.2631440861722501,
+    0.05228670549153626,
+    0.026906887913969155
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 320989.9061370664,
+   "penalty_chi2": 0.21364568886743404,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 0.0030189408244124293,
+   "projected_gradient_tol": 0.02093895890439637,
+   "start_spread_m2lnL": 1.1641532182693481e-10,
+   "k": 5
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.426267625544196,
+    1.5547917273969285,
+    1.3761974922995626,
+    4.959577597066225e-14,
+    4.707456127547426e-14,
+    4.486648563644321,
+    0.0,
+    0.21127284919509406
+   ],
+   "err": [
+    0.07692058612132499,
+    0.09247892701558151,
+    0.11265440836193699,
+    8.717235665715086e-15,
+    8.504455716599633e-15,
+    0.15636684654483293,
+    0.0,
+    0.03044727797731132
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "m2lnL": 181709.9049108762,
+   "penalty_chi2": 0.27690057928751505,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 3.635619731312545e-05,
+   "projected_gradient_tol": 0.014350958156165045,
+   "start_spread_m2lnL": 8.731149137020111e-11,
+   "k": 6
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.5978684513206798,
+    1.2892244677155527,
+    1.1669361234347406,
+    1.0434466931613888e-14,
+    1.315131104633741e-14,
+    3.6980975211733185,
+    0.014560659881387727,
+    0.19413041417524016
+   ],
+   "err": [
+    0.1260622857364804,
+    0.14292791683750217,
+    0.09107090044569942,
+    2.9391946220416536e-15,
+    3.2958263962157956e-15,
+    0.32300409468714986,
+    0.06567296138394724,
+    0.03511836448574
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 93206.14631046998,
+   "penalty_chi2": 0.8564646884602771,
+   "success": true,
+   "scipy_message": "ABNORMAL: ",
+   "max_projected_gradient": 0.0002501085066626385,
+   "projected_gradient_tol": 0.009418598621875763,
+   "start_spread_m2lnL": 5.820766091346741e-11,
+   "k": 7
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.5550730184476935,
+    1.5486979412905317,
+    0.7358990528777443,
+    3.647735963114391e-15,
+    2.5215387807776103e-15,
+    2.9019342271504964,
+    0.047145650182843356,
+    0.16319260412017267
+   ],
+   "err": [
+    0.20729855821904847,
+    0.23775569298790206,
+    0.08295290665955452,
+    1.0782273925578521e-15,
+    1.269364778151814e-15,
+    0.33503454957425544,
+    0.07021225429757448,
+    0.040512843992352686
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 45846.84206589042,
+   "penalty_chi2": 0.9521805353984463,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 6.103216623642993e-05,
+   "projected_gradient_tol": 0.006127805479941412,
+   "start_spread_m2lnL": 4.3655745685100555e-11,
+   "k": 8
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.047177364942932,
+    2.313125686428587,
+    0.44196159214503933,
+    1.4255972329983243e-15,
+    1.0766909545420388e-16,
+    2.009852985155135,
+    0.0,
+    0.053821931980654374
+   ],
+   "err": [
+    0.32296876215498654,
+    0.4044369100475601,
+    0.06626395761364592,
+    3.804637342370518e-16,
+    4.821003459710352e-16,
+    0.2080948257602561,
+    0.0,
+    0.04170285031483655
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "m2lnL": 20703.77808709046,
+   "penalty_chi2": 0.3586795996327423,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 3.1134233855922844e-05,
+   "projected_gradient_tol": 0.003824918299781056,
+   "start_spread_m2lnL": 3.637978807091713e-12,
+   "k": 9
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    2.352269377578435,
+    1.8842830842730718,
+    0.30580438427474815,
+    1.4439964908651687e-16,
+    6.661251327286763e-17,
+    1.0056373152735794,
+    0.0,
+    0.05620575513312316
+   ],
+   "err": [
+    0.575019183379751,
+    0.810873370003046,
+    0.06313545697330378,
+    1.4501594334291437e-16,
+    1.8649654437387334e-16,
+    0.21563287947110646,
+    0.0,
+    0.046555227101666666
+   ],
+   "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "m2lnL": 9059.174269767936,
+   "penalty_chi2": 0.06629782931917955,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 4.542200752410963e-05,
+   "projected_gradient_tol": 0.002383275057562597,
+   "start_spread_m2lnL": 1.8189894035458565e-12,
+   "k": 10
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    2.4845047431601475,
+    3.740677020672184,
+    0.0,
+    1.887078713689752e-17,
+    0.0,
+    0.3583573315254828,
+    0.0695674108530198,
+    0.011645026013426686
+   ],
+   "err": [
+    0.8890031923207572,
+    1.669235931568188,
+    0.0,
+    4.776154202118716e-17,
+    0.0,
+    0.5368772582285896,
+    0.11190348433730167,
+    0.04605561175893779
+   ],
+   "at_bound": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "m2lnL": 3569.679959072954,
+   "penalty_chi2": 0.0,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 9.124724691389474e-07,
+   "projected_gradient_tol": 0.0014106735979665887,
+   "start_spread_m2lnL": 1.8189894035458565e-12,
+   "k": 11
+  },
+  {
+   "labels": [
+    "gas_iem_sl_z6_r20_tinf_c5_psf",
+    "ics_iem_sl_z6_r20_tinf_c5_psf",
+    "iso",
+    "loopA_psf",
+    "loopB_psf",
+    "chz_flat",
+    "chz_inner",
+    "chz_cocoons"
+   ],
+   "theta": [
+    1.2449031946325753,
+    11.817029980597084,
+    0.0,
+    0.0,
+    1.2366836672836254e-17,
+    0.4653313039403597,
+    0.013992545921662922,
+    0.0
+   ],
+   "err": [
+    1.384023360686684,
+    3.7485893149713343,
+    0.0,
+    0.0,
+    2.9346810592847977e-17,
+    0.7077807105830105,
+    0.14458447935476723,
+    0.0
+   ],
+   "at_bound": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "m2lnL": 1629.9053392483727,
+   "penalty_chi2": 0.0,
+   "success": true,
+   "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "max_projected_gradient": 1.0186107912701914e-06,
+   "projected_gradient_tol": 0.0009110433579144299,
+   "start_spread_m2lnL": 4.547473508864641e-13,
+   "k": 12
+  }
+ ],
+ "outline": "E",
+ "n_sub": 3,
+ "mask_md5": "3733752c282f124cc4f733a20f6d553a",
+ "iem": "iem_sl_z6_r20_tinf_c5",
+ "seconds": 40.76825714111328
+}

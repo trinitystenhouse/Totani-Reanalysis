@@ -1,0 +1,176 @@
+{
+ "catalogue": "gll_psc_v35.fit",
+ "n_sources": 7195,
+ "n_extended": 82,
+ "n_ts_ge_49": 4050,
+ "n_ts_lt_49": 3145,
+ "n_no_signif_treated_as_high": 1,
+ "rules": "where their rule does not fix the answer (recorded in the output header and JSON):\n  - catalogue: gll_psc_v35.fit (4FGL-DR4), all 7195 rows, point and extended alike, at the\n    catalogue position\n  - TS: 4FGL-DR4 has no TS column, so TS = Signif_Avg^2, i.e. TS >= 49 <=> Signif_Avg >= 7.\n    One row has no Signif_Avg; it is treated as TS >= 49 (the larger radius)\n  - energy: each of our 13 bins takes the radii of their bin that contains our bin's\n    geometric-mean energy\n  - pixels: a pixel is masked if its centre is within the radius, and the pixel containing the\n    source is always masked (their smallest radius, 0.053 deg, is below our half-pixel of\n    0.0625 deg, so a centre-only rule would sometimes mask nothing)\n  - variant `ext`: the same, ANDed with our extended-source footprint mask\n    (mask_extended_sources.fits), as a check of how much the extended-source treatment matters",
+ "bins": [
+  {
+   "k": 0,
+   "E_GeV": [
+    1.161872,
+    1.962436375
+   ],
+   "their_bin": 6,
+   "r_s": 0.3,
+   "r_l": 1.0,
+   "masked_frac_roi_c_literal": 0.2533294270833333,
+   "masked_frac_roi_c_ext": 0.25922265624999996
+  },
+  {
+   "k": 1,
+   "E_GeV": [
+    1.962436375,
+    3.3146135
+   ],
+   "their_bin": 8,
+   "r_s": 0.188,
+   "r_l": 0.625,
+   "masked_frac_roi_c_literal": 0.10733593750000003,
+   "masked_frac_roi_c_ext": 0.11559895833333333
+  },
+  {
+   "k": 2,
+   "E_GeV": [
+    3.3146135,
+    5.5984805
+   ],
+   "their_bin": 10,
+   "r_s": 0.125,
+   "r_l": 0.417,
+   "masked_frac_roi_c_literal": 0.04890885416666668,
+   "masked_frac_roi_c_ext": 0.05825911458333333
+  },
+  {
+   "k": 3,
+   "E_GeV": [
+    5.5984805,
+    9.456
+   ],
+   "their_bin": 11,
+   "r_s": 0.1,
+   "r_l": 0.333,
+   "masked_frac_roi_c_literal": 0.031411458333333364,
+   "masked_frac_roi_c_ext": 0.04111328125000002
+  },
+  {
+   "k": 4,
+   "E_GeV": [
+    9.456,
+    15.971465
+   ],
+   "their_bin": 12,
+   "r_s": 0.06,
+   "r_l": 0.2,
+   "masked_frac_roi_c_literal": 0.011514322916666653,
+   "masked_frac_roi_c_ext": 0.02161328124999995
+  },
+  {
+   "k": 5,
+   "E_GeV": [
+    15.971465,
+    26.976278
+   ],
+   "their_bin": 12,
+   "r_s": 0.06,
+   "r_l": 0.2,
+   "masked_frac_roi_c_literal": 0.011514322916666653,
+   "masked_frac_roi_c_ext": 0.02161328124999995
+  },
+  {
+   "k": 6,
+   "E_GeV": [
+    26.976278,
+    45.563736
+   ],
+   "their_bin": 13,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  },
+  {
+   "k": 7,
+   "E_GeV": [
+    45.563736,
+    76.958504
+   ],
+   "their_bin": 14,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  },
+  {
+   "k": 8,
+   "E_GeV": [
+    76.958504,
+    129.9852
+   ],
+   "their_bin": 14,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  },
+  {
+   "k": 9,
+   "E_GeV": [
+    129.9852,
+    219.548864
+   ],
+   "their_bin": 15,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  },
+  {
+   "k": 10,
+   "E_GeV": [
+    219.548864,
+    370.824544
+   ],
+   "their_bin": 15,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  },
+  {
+   "k": 11,
+   "E_GeV": [
+    370.824544,
+    626.333696
+   ],
+   "their_bin": 15,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  },
+  {
+   "k": 12,
+   "E_GeV": [
+    626.333696,
+    1057.896192
+   ],
+   "their_bin": 15,
+   "r_s": 0.053,
+   "r_l": 0.175,
+   "masked_frac_roi_c_literal": 0.009006510416666669,
+   "masked_frac_roi_c_ext": 0.019139322916666646
+  }
+ ],
+ "files": {
+  "mask_cholis4fgl_edep.fits": "3733752c282f124cc4f733a20f6d553a",
+  "mask_cholis4fgl_edep_ext.fits": "bb71e8eb6cccb05f739ea3d8ef511089"
+ },
+ "check_discs": {
+  "sources_checked": 300,
+  "unmasked_pixels_inside_radius": 0,
+  "pass": true
+ }
+}

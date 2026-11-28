@@ -1,0 +1,284 @@
+{
+ "schema": "ie_chz_gate/1",
+ "caveat": "statistical only, template-level, semi-analytic templates, parametric radiation field, D0 raised for the 6 kpc case. 2 Delta lnL is a diagnostic, never a significance. Consistency, not detection.",
+ "rule": "halo and injected p16..p84 bands hold the Asimov truth (halo fig6 truth, injected 0), N/tau >= 50, k04-k06",
+ "cells": {
+  "fig6_chz_L6": {
+   "run": "r2_iec_fig6_chz_H_L6_asimov",
+   "bins": [
+    {
+     "run": "r2_iec_fig6_chz_H_L6_asimov",
+     "k": 4,
+     "truth_halo": 0.35339,
+     "truth_injected": 0.0,
+     "halo": [
+      0.28362569212913513,
+      0.351228803396225,
+      0.4189261198043823
+     ],
+     "injected": [
+      -1.1700283288955688,
+      0.026830904185771942,
+      1.218543291091919
+     ],
+     "n_tau": 94.771,
+     "pass_": true,
+     "why": [],
+     "md5": "f46bd88a4d81275534062164176213f3",
+     "source": "r2cache/r2_iec_fig6_chz_H_L6_asimov/mcmc_results_k04.npz"
+    },
+    {
+     "run": "r2_iec_fig6_chz_H_L6_asimov",
+     "k": 5,
+     "truth_halo": 0.39684,
+     "truth_injected": 0.0,
+     "halo": [
+      0.318229615688324,
+      0.396557092666626,
+      0.4741034209728241
+     ],
+     "injected": [
+      -1.725954532623291,
+      0.007356308866292238,
+      1.7489417791366577
+     ],
+     "n_tau": 96.743,
+     "pass_": true,
+     "why": [],
+     "md5": "f889bf721e927f7394bd2d917427a310",
+     "source": "r2cache/r2_iec_fig6_chz_H_L6_asimov/mcmc_results_k05.npz"
+    },
+    {
+     "run": "r2_iec_fig6_chz_H_L6_asimov",
+     "k": 6,
+     "truth_halo": 0.30031,
+     "truth_injected": 0.0,
+     "halo": [
+      0.20872394740581512,
+      0.30185648798942566,
+      0.3943459093570709
+     ],
+     "injected": [
+      -2.673891305923462,
+      0.01514042541384697,
+      2.7310986518859863
+     ],
+     "n_tau": 70.358,
+     "pass_": true,
+     "why": [],
+     "md5": "17a537786b7d173998d47d657b20a24f",
+     "source": "r2cache/r2_iec_fig6_chz_H_L6_asimov/mcmc_results_k06.npz"
+    }
+   ],
+   "pass": true
+  },
+  "fig6_chz_M3": {
+   "run": "r2_iec_fig6_chz_H_M3_asimov",
+   "bins": [
+    {
+     "run": "r2_iec_fig6_chz_H_M3_asimov",
+     "k": 4,
+     "truth_halo": 0.35339,
+     "truth_injected": 0.0,
+     "halo": [
+      0.31662747263908386,
+      0.3537059426307678,
+      0.39034202694892883
+     ],
+     "injected": [
+      -0.24577707052230835,
+      -0.001641727052628994,
+      0.24148668348789215
+     ],
+     "n_tau": 63.116,
+     "pass_": true,
+     "why": [],
+     "md5": "bf87de3611fba14cb694738e9b937f9c",
+     "source": "r2cache/r2_iec_fig6_chz_H_M3_asimov/mcmc_results_k04.npz"
+    },
+    {
+     "run": "r2_iec_fig6_chz_H_M3_asimov",
+     "k": 5,
+     "truth_halo": 0.39684,
+     "truth_injected": 0.0,
+     "halo": [
+      0.3540274202823639,
+      0.3961528241634369,
+      0.43779125809669495
+     ],
+     "injected": [
+      -0.33111923933029175,
+      -0.0008552594808861613,
+      0.33806413412094116
+     ],
+     "n_tau": 75.131,
+     "pass_": true,
+     "why": [],
+     "md5": "9f2dba1e06529120ce6f5a785087e41d",
+     "source": "r2cache/r2_iec_fig6_chz_H_M3_asimov/mcmc_results_k05.npz"
+    },
+    {
+     "run": "r2_iec_fig6_chz_H_M3_asimov",
+     "k": 6,
+     "truth_halo": 0.30031,
+     "truth_injected": 0.0,
+     "halo": [
+      0.25241154432296753,
+      0.30040276050567627,
+      0.34797409176826477
+     ],
+     "injected": [
+      -0.4804741442203522,
+      0.01642773672938347,
+      0.5006154179573059
+     ],
+     "n_tau": 78.373,
+     "pass_": true,
+     "why": [],
+     "md5": "f81bb5c8f36be597b1ee86ffcc71ec13",
+     "source": "r2cache/r2_iec_fig6_chz_H_M3_asimov/mcmc_results_k06.npz"
+    }
+   ],
+   "pass": true
+  },
+  "sa50r12_chz_L6": {
+   "run": "r2_iec_sa50r12_chz_H_L6_asimov",
+   "bins": [
+    {
+     "run": "r2_iec_sa50r12_chz_H_L6_asimov",
+     "k": 4,
+     "truth_halo": 0.35339,
+     "truth_injected": 0.0,
+     "halo": [
+      0.2929900884628296,
+      0.35492751002311707,
+      0.41606128215789795
+     ],
+     "injected": [
+      -1.1659984588623047,
+      -0.0288388691842556,
+      1.093159794807434
+     ],
+     "n_tau": 115.295,
+     "pass_": true,
+     "why": [],
+     "md5": "6d0eb9b7003ac9865e2c78ffd3f1d7d8",
+     "source": "r2cache/r2_iec_sa50r12_chz_H_L6_asimov/mcmc_results_k04.npz"
+    },
+    {
+     "run": "r2_iec_sa50r12_chz_H_L6_asimov",
+     "k": 5,
+     "truth_halo": 0.39684,
+     "truth_injected": 0.0,
+     "halo": [
+      0.3170628845691681,
+      0.39180296659469604,
+      0.46480312943458557
+     ],
+     "injected": [
+      -1.5532095432281494,
+      0.13131645321846008,
+      1.8341825008392334
+     ],
+     "n_tau": 100.173,
+     "pass_": true,
+     "why": [],
+     "md5": "2e0f6e71658e082d2d4f0dccdb98f140",
+     "source": "r2cache/r2_iec_sa50r12_chz_H_L6_asimov/mcmc_results_k05.npz"
+    },
+    {
+     "run": "r2_iec_sa50r12_chz_H_L6_asimov",
+     "k": 6,
+     "truth_halo": 0.30031,
+     "truth_injected": 0.0,
+     "halo": [
+      0.2077610194683075,
+      0.2975052297115326,
+      0.3856496810913086
+     ],
+     "injected": [
+      -2.4773597717285156,
+      0.10166916996240616,
+      2.7050321102142334
+     ],
+     "n_tau": 95.12,
+     "pass_": true,
+     "why": [],
+     "md5": "305be25f93bcee197f85b7534e2b07f1",
+     "source": "r2cache/r2_iec_sa50r12_chz_H_L6_asimov/mcmc_results_k06.npz"
+    }
+   ],
+   "pass": true
+  },
+  "sa50r12_chz_M3": {
+   "run": "r2_iec_sa50r12_chz_H_M3_asimov",
+   "bins": [
+    {
+     "run": "r2_iec_sa50r12_chz_H_M3_asimov",
+     "k": 4,
+     "truth_halo": 0.35339,
+     "truth_injected": 0.0,
+     "halo": [
+      0.31989020109176636,
+      0.35290631651878357,
+      0.38549479842185974
+     ],
+     "injected": [
+      -0.2269047051668167,
+      0.006661148276180029,
+      0.24080964922904968
+     ],
+     "n_tau": 88.051,
+     "pass_": true,
+     "why": [],
+     "md5": "32edd51f8894783a623607c6d34f791b",
+     "source": "r2cache/r2_iec_sa50r12_chz_H_M3_asimov/mcmc_results_k04.npz"
+    },
+    {
+     "run": "r2_iec_sa50r12_chz_H_M3_asimov",
+     "k": 5,
+     "truth_halo": 0.39684,
+     "truth_injected": 0.0,
+     "halo": [
+      0.35837531089782715,
+      0.3965950012207031,
+      0.43366849422454834
+     ],
+     "injected": [
+      -0.3180290460586548,
+      0.0028678146190941334,
+      0.3263932764530182
+     ],
+     "n_tau": 96.122,
+     "pass_": true,
+     "why": [],
+     "md5": "2be1f0fb6486e84d7a0d753178b8c2d8",
+     "source": "r2cache/r2_iec_sa50r12_chz_H_M3_asimov/mcmc_results_k05.npz"
+    },
+    {
+     "run": "r2_iec_sa50r12_chz_H_M3_asimov",
+     "k": 6,
+     "truth_halo": 0.30031,
+     "truth_injected": 0.0,
+     "halo": [
+      0.2567426562309265,
+      0.30039024353027344,
+      0.34396225214004517
+     ],
+     "injected": [
+      -0.4483639597892761,
+      0.007493108510971069,
+      0.46141037344932556
+     ],
+     "n_tau": 107.834,
+     "pass_": true,
+     "why": [],
+     "md5": "724e9eefb83789c8e26c05289247a81d",
+     "source": "r2cache/r2_iec_sa50r12_chz_H_M3_asimov/mcmc_results_k06.npz"
+    }
+   ],
+   "pass": true
+  }
+ },
+ "pass": true
+}
