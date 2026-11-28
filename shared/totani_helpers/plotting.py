@@ -191,7 +191,7 @@ def plot_E2_dnde_multi_totani(
         # current_savefig_kwargs carries transparent=True on the slide styles,
         # so these figures stop baking in a white page background. Imported
         # lazily and defensively: this module is shared, and a caller that has
-        # no explicit style is installed, keep the historical behaviour.
+        # not installed a trinity style must keep the historical behaviour.
         try:
             from helpers.plot_style import current_savefig_kwargs
             save_kw = current_savefig_kwargs()

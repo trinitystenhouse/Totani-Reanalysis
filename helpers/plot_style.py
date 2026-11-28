@@ -47,7 +47,7 @@ _STYLE_ALIASES = {
     "conference-talk": "talk",
 }
 
-# --- talk-style tokens (dark-deck theme) -----------------------------------
+# --- phd-talk-design tokens (mirror the talk theme) --------------
 # Ink is the deck's primary/secondary text so figures sit on #0B0A1A without
 # looking like a pasted-in paper figure. Backgrounds stay transparent.
 TALK_INK = "#F2EFF7"
@@ -641,6 +641,63 @@ def plasma_colors(*, n=6, start=0.15, end=0.95):
 def plasma_color(x):
     """Sample plasma at x, lifted into the active style's visible range."""
     return plt.get_cmap("plasma")(lift_cmap_x(x))
+
+
+# --------------------------------------------------------------------------- #
+# PAPER FIGURE TYPE SIZES (opt-in, added 27 Nov 2026)
+# --------------------------------------------------------------------------- #
+# One size per role for figures printed at their LaTeX width (3.4 in column or
+# 7 in full width), so no figure script sets fontsize= or frameon= of its own.
+# set_paper_style() itself is unchanged (the EFT paper figures were made with
+# its 11/9/9 pt defaults), so a project opts in with apply_paper_figure_sizes()
+# after apply_plot_style("paper"). Sizes are points at the paper base of 10 pt:
+#     label  axis and colour-bar labels        9
+#     title  panel titles and panel letters    9
+#     tick   tick labels                       8
+#     legend legend text, drawn without a box  7.5
+#     dense  the one smaller step (6): dense legends, categorical tick labels,
+#            in-panel annotations and table cells that cannot fit at 7.5
+PAPER_FIGURE_SIZES = {"label": 9.0, "title": 9.0, "tick": 8.0, "legend": 7.5, "dense": 6.0}
+
+
+def paper_size(role, fallback=None):
+    """Point size of a paper-figure role while the paper style is active, else `fallback`.
+
+    Use for the one off-rcParams role ("dense"): paper_size("dense", "x-small") keeps
+    the slide styles on a relative size.
+    """
+    if _ACTIVE["style"] != "paper":
+        return fallback
+    return PAPER_FIGURE_SIZES[role]
+
+
+def apply_paper_figure_sizes():
+    """Install PAPER_FIGURE_SIZES into rcParams (paper style only; a no-op on slide styles).
+
+    Legends take no box (legend.frameon False, which set_plot_style already sets), so
+    paper_legend_kw() is the one place a script asks for the paper legend rule.
+    """
+    if _ACTIVE["style"] != "paper":
+        return
+    z = PAPER_FIGURE_SIZES
+    plt.rcParams.update({
+        "axes.labelsize": z["label"],
+        "axes.titlesize": z["title"],
+        "xtick.labelsize": z["tick"],
+        "ytick.labelsize": z["tick"],
+        "legend.fontsize": z["legend"],
+        "legend.title_fontsize": z["legend"],
+        "legend.frameon": False,
+    })
+
+
+def paper_legend_kw(**overrides):
+    """Legend keywords: no box in the paper style, the themed box on every other style."""
+    if _ACTIVE["style"] == "paper":
+        out = dict(frameon=False)
+        out.update(overrides)
+        return out
+    return theme_legend_kw(**overrides)
 
 
 def save_figure(fig, path_no_ext, *, dpi=200):
