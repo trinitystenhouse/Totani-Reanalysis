@@ -1,4 +1,4 @@
-from __future__ import annotations  # PEP 604 'X | None' annotations must stay lazy: UCL Myriad's python3 bundle is 3.9
+from __future__ import annotations  # PEP 604 'X | None' annotations must stay lazy: a cluster python3 bundle can be 3.9
 import numpy as np
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
