@@ -7,7 +7,7 @@ diffuse-model bracket alongside the existing baseline templates
 (gas_dnde.fits / ics_dnde.fits, built from the anchor model SL_Z6_R30_T150_C2
 via build_gas_template.py / build_ics_template.py).
 
-Why this script exists: the systematic budget needs a real diffuse-model
+Why this script exists: this study needs a real diffuse-model
 bracket, not an asserted one. The grid's SL_Z6_R30_T150_C2 model has the same
 GALDEF filename stem as the existing baseline
 (galdef_54_Lorimer_z6kpc_R30kpc_Ts150K_EBV2mag_TT25), so it is the anchor;
@@ -74,6 +74,15 @@ Pipeline per template: read the two/one HEALPix component map(s) -> combine
 interpolation (healpy.get_interp_val) -> multiply by exposure and solid
 angle and dE -> write mu_<name>_counts.fits. PSF convolution is then handled
 automatically downstream by run_global_from_config.py:_build_psf_templates.
+
+GALPROP v57 output (added 21 Oct 2026, new options only; the default v54 path above is
+unchanged): pass --galprop-version 57 with --pi0-file, --bremss-file, --ics-file (explicit
+paths, the v57 file names are not assumed), --v57-units {dnde,e2dnde}, --expect-nside,
+--expect-ordering, and preferably --galdef (the galdef the run used). Every v54 convention
+above is re-checked from the headers at run time by galprop_v57_io.py (NSIDE, ORDERING,
+frame, ENERGIES unit and grid, EMIN/NBRBINS/DELTAE, healpix_order and the E_gamma grid of the
+galdef, and the declared units against the all-sky 1-100 GeV spectral slope) and any mismatch
+raises GalpropFormatError before anything is written. The tag must contain 'v57'.
 
 Optional --compare-gas / --compare-ics let this same converter double as the
 Stage 0 validation tool: given the anchor model, compare the freshly built
@@ -253,6 +262,54 @@ def report_fractional_agreement(name, new_dnde, old_path, roi, Ectr_mev):
               f"{np.percentile(np.abs(frac),95)*100:6.3f}]%")
 
 
+def _check_v57_args(ap, args):
+    """v57 needs every convention stated explicitly; nothing defaults to the v54 values."""
+    missing = [o for o, v in (("--pi0-file", args.pi0_file), ("--bremss-file", args.bremss_file),
+                              ("--ics-file", args.ics_file), ("--v57-units", args.v57_units),
+                              ("--expect-nside", args.expect_nside),
+                              ("--expect-ordering", args.expect_ordering)) if v is None]
+    if missing:
+        ap.error("--galprop-version 57 requires " + ", ".join(missing))
+    if args.tag == ANCHOR_TAG or "v57" not in args.tag:
+        ap.error(f"--galprop-version 57: --tag must contain 'v57' (got '{args.tag}'), so v54 "
+                 "templates are never overwritten")
+    for bad in ("nfw", "fb_neg"):
+        if bad in args.tag:
+            ap.error(f"--tag must not contain '{bad}' (sign-unconstrained template matcher)")
+    if args.compare_gas or args.compare_ics:
+        print("NOTE: --compare-* compares against v54-built maps; a v57 difference is physics, "
+              "not a conversion error.")
+
+
+def _load_v57_on_grid(args, Ectr_mev, lon2d_tgt, lat2d_tgt):
+    """Read the three v57 component maps with every header check, then reuse the v54
+    energy interpolation (with its coverage guard) and HEALPix -> CAR reprojection."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import galprop_v57_io as g57
+
+    galdef = g57.parse_galdef_values(args.galdef) if args.galdef else None
+    if galdef is None:
+        print("WARNING: no --galdef given, the energy grid and NSIDE are checked against the "
+              "headers and --expect-* only, not against the run configuration.")
+    maps = []
+    for path in (args.pi0_file, args.bremss_file, args.ics_file):
+        sm = g57.read_skymap(path)
+        g57.check_expectations(sm, args.expect_nside, args.expect_ordering, galdef)
+        maps.append(sm)
+    g57.check_same_grid(maps)
+    out = []
+    for sm, path in zip(maps, (args.pi0_file, args.bremss_file, args.ics_file)):
+        slope = g57.check_units(sm, args.v57_units)
+        dnde = g57.to_dnde(sm, args.v57_units)
+        print(f"  v57 {os.path.basename(path)}: layout={sm['layout']} NSIDE={sm['nside']} "
+              f"{sm['ordering']} nE={sm['E_mev'].size} E=[{sm['E_mev'][0]:.4g}, {sm['E_mev'][-1]:.6g}] MeV "
+              f"TUNIT='{sm['tunit']}' units={args.v57_units} slope(1-100 GeV)={slope:.3f}")
+        spectra_tgt = interp_energy_planes_healpix(dnde, sm["E_mev"], Ectr_mev, label=os.path.basename(path))
+        cube = reproject_healpix_to_car(spectra_tgt, sm["nside"], sm["ordering"], lon2d_tgt, lat2d_tgt)
+        out.append((cube, path))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -274,7 +331,24 @@ def main():
                          "Use with --model-dir pointing at the anchor to run the Stage 0 check.")
     ap.add_argument("--compare-ics", default=None,
                     help="Path to an existing ics_dnde.fits to compare against (ROI, per bin).")
+    v57 = ap.add_argument_group("GALPROP v57 input (new, 21 Oct 2026; v54 behaviour unchanged)")
+    v57.add_argument("--galprop-version", type=int, choices=(54, 57), default=54,
+                     help="54 (default, the 2012 grid, unchanged) or 57 (header-checked v57 reader).")
+    v57.add_argument("--pi0-file", default=None, help="v57: pi0-decay HEALPix skymap.")
+    v57.add_argument("--bremss-file", default=None, help="v57: bremsstrahlung HEALPix skymap.")
+    v57.add_argument("--ics-file", default=None, help="v57: inverse-Compton HEALPix skymap.")
+    v57.add_argument("--v57-units", choices=("dnde", "e2dnde"), default=None,
+                     help="v57: what the skymap values are. Required. Cross-checked against the "
+                          "header and the spectral slope; a mismatch aborts.")
+    v57.add_argument("--expect-nside", type=int, default=None, help="v57: required NSIDE.")
+    v57.add_argument("--expect-ordering", choices=("RING", "NESTED"), default=None,
+                     help="v57: required ORDERING.")
+    v57.add_argument("--galdef", default=None,
+                     help="v57: galdef of the run; healpix_order and E_gamma_min/max/factor are "
+                          "checked against the files.")
     args = ap.parse_args()
+    if args.galprop_version == 57:
+        _check_v57_args(ap, args)
     os.makedirs(args.outdir, exist_ok=True)
 
     _, hdr, Emin_mev, Emax_mev, Ectr_mev, dE_mev = read_counts_and_ebounds(args.counts)
@@ -307,12 +381,17 @@ def main():
         cube = reproject_healpix_to_car(spectra_tgt, nside, ordering, lon2d_tgt, lat2d_tgt)
         return cube, path
 
-    pi0_cube, pi0_path = load_component_on_grid("pi0_decay_healpix_54_")
-    brem_cube, brem_path = load_component_on_grid("bremss_healpix_54_")
-    ics_cube, ics_path = load_component_on_grid("ics_isotropic_healpix_54_")
+    if args.galprop_version == 57:
+        (pi0_cube, pi0_path), (brem_cube, brem_path), (ics_cube, ics_path) = _load_v57_on_grid(
+            args, Ectr_mev, lon2d_tgt, lat2d_tgt)
+    else:
+        pi0_cube, pi0_path = load_component_on_grid("pi0_decay_healpix_54_")
+        brem_cube, brem_path = load_component_on_grid("bremss_healpix_54_")
+        ics_cube, ics_path = load_component_on_grid("ics_isotropic_healpix_54_")
 
     # Native units are already dN/dE [ph cm^-2 s^-1 sr^-1 MeV^-1] -- no E^2 division
-    # (unlike the CAR-format anchor scripts; see module docstring).
+    # (unlike the CAR-format anchor scripts; see module docstring). For v57 the reader has
+    # already converted to dN/dE after checking the declared units.
     gas_dnde = pi0_cube + brem_cube
     ics_dnde = ics_cube
 
@@ -330,7 +409,8 @@ def main():
     write_cube(out_ics_dnde, ics_dnde, hdr, bunit="ph cm-2 s-1 sr-1 MeV-1")
     write_cube(out_ics_mu, mu_ics, hdr, bunit="counts")
 
-    print(f"Model dir: {args.model_dir}")
+    print(f"GALPROP version: v{args.galprop_version}")
+    print(f"Model dir: {args.model_dir if args.galprop_version == 54 else '(v57: explicit files)'}")
     print(f"  pi0:    {os.path.basename(pi0_path)}")
     print(f"  bremss: {os.path.basename(brem_path)}")
     print(f"  ics:    {os.path.basename(ics_path)}")

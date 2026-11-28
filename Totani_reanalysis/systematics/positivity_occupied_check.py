@@ -2,10 +2,9 @@
 """
 Does the total-positivity floor ever bind at an OCCUPIED pixel?
 
-The pipeline fits a sign-free halo and a sign-free negative-bubble template,
-so it needs to be verified that the interaction between the negative-bubble
-template and the total-positivity floor does not shape the fit at pixels
-that actually carry photons.
+positivity check: "Clarify the interaction between the sign-free
+negative-bubble template and the total-positivity floor (Sec. II C 2), and
+confirm it does not shape the fit at occupied pixels."
 
 With a free-sign halo and negative-bubble template, the total model can go
 non-positive in some pixels; the fitter floors it before taking the log. If that
@@ -70,7 +69,7 @@ def main():
         ))
 
     lines = []
-    lines.append("# Positivity floor vs pixel occupancy")
+    lines.append("# Positivity floor vs pixel occupancy (positivity check)")
     lines.append(f"# source: {args.results_dir}")
     lines.append(f"# counts reconstructed as resid_map + model_map; integer check "
                  f"{'PASSED' if integer_ok else 'FAILED'}")

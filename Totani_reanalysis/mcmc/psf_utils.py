@@ -129,16 +129,52 @@ def gaussian_kernel_2d(r68_deg: float, binsz_deg: float, rmax_factor: float = 5.
 # ---------------------------------------------------------------------------
 
 def _convolve_plane(plane: np.ndarray, kernel: np.ndarray, conserve: bool = True) -> np.ndarray:
-    """FFT-convolve a single 2D plane; optionally rescale to conserve total counts."""
+    """FFT-convolve a single 2D plane; optionally rescale to conserve total counts.
+
+    SIGN HANDLING, read before changing the clip below.
+
+    The ringing clip and the conserve rescale both assume a non-negative input.
+    That holds for every template in this analysis except the negative bubble
+    lobe, `fb_neg*`, which is wholly non-positive with max exactly 0. Applied
+    naively, the clip sets every convolved pixel to zero and annihilates the
+    template, while the rescale is skipped because its `pre > 0` guard fails.
+    The result is a numerically empty template whose coefficient is then
+    perfectly unconstrained, which lets an unbounded optimiser run away to
+    |theta| ~ 1e15 and corrupt every other component in the fit.
+
+    That is not hypothetical. It silently destroyed
+    mu_fb_neg_ics_morphology_{steep,flat}_psf_counts.fits when they were
+    generated on 21 August 2026 (found 14 September 2026). The published fits
+    predate those files and were unaffected.
+
+    A wholly non-positive plane is therefore convolved in its negation and
+    flipped back. A genuinely mixed-sign plane is still not handled correctly
+    by this routine and is warned about rather than silently mangled.
+    """
     src = np.nan_to_num(np.asarray(plane, float), nan=0.0, posinf=0.0, neginf=0.0)
     pre = float(src.sum())
+
+    sign = 1.0
+    if pre < 0.0:
+        has_pos = bool(np.any(src > 0.0))
+        if has_pos:
+            import warnings
+            warnings.warn(
+                "_convolve_plane: mixed-sign plane with negative total. The "
+                "ringing clip is not sign-safe for this input and the result "
+                "may be wrong. Split the plane by sign and convolve separately.",
+                RuntimeWarning, stacklevel=2)
+        src = -src
+        pre = -pre
+        sign = -1.0
+
     out = fftconvolve(src, kernel, mode="same")
     out[out < 0.0] = 0.0  # clip tiny negative FFT ringing
     if conserve and pre > 0.0:
         post = float(out.sum())
         if post > 0.0:
             out *= pre / post
-    return out.astype(np.float32)
+    return (sign * out).astype(np.float32)
 
 
 def convolve_cube_with_psf(

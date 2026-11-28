@@ -125,9 +125,11 @@ def main(argv=None):
     p.add_argument("--anchor-mass", type=float, default=736.0,
                    help="Validated baseline m_chi from run_pppc_mass_scan, global_fig6 "
                         "preset, 200-point grid over 20-2000 GeV [GeV].")
-    p.add_argument("--anchor-sv", type=float, default=9.803e-25,
+    # Anchors re-pinned 16 Nov 2026 to the regenerated global_fig6 bb scan after the unit-factor fix (NOTES sec. 38):
+    # <sigma v> 9.803e-25 -> 9.909e-25 and tension 5.121 -> 5.176 (old x K, K = 1.010863), mass unchanged.
+    p.add_argument("--anchor-sv", type=float, default=9.909e-25,
                    help="Validated baseline <sigma v> [cm^3/s].")
-    p.add_argument("--anchor-tension", type=float, default=5.121,
+    p.add_argument("--anchor-tension", type=float, default=5.176,
                    help="Validated baseline dSph tension.")
     p.add_argument("--exclude", nargs="+",
                    default=["diffuse_no_bubbles", "diffuse_giem"],

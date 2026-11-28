@@ -946,7 +946,7 @@ def main():
             # margin makes room for the strip. Adjust BEFORE drawing the
             # legend -- draw_legend_table_below measures the laid-out axes
             # (x-label included) to decide where the strip starts.
-            # The plot style sets figure.autolayout=True, so matplotlib
+            # The trinity style sets figure.autolayout=True, so matplotlib
             # re-runs tight_layout on EVERY draw and silently discards
             # subplots_adjust. Turning the layout engine off is what makes the
             # reserved bottom margin real. (The same clobbering is why the old

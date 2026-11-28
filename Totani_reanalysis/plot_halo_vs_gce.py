@@ -44,7 +44,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--halo-tab", type=Path, default=HALO_TAB)
     ap.add_argument("--gce-tab", type=Path, default=GCE_TAB)
-    ap.add_argument("--out-dir", type=Path, default=_HERE / "figures" / "paper_figures")
+    ap.add_argument("--out-dir", type=Path, default=_HERE / "figures" / "diskcut" / "paper")
     ap.add_argument("--copy-to", type=Path, default=None)
     args = ap.parse_args(argv)
 

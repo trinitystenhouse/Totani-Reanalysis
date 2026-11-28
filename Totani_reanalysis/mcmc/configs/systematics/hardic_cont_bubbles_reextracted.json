@@ -2,7 +2,7 @@
   "base_config": "../gce_global_base.json",
   "name": "systematics_hardic_cont_bubbles_reextracted",
   "systematics_group": "cr_injection_bubbles",
-  "description": "Same as hardic_cont, but fb_pos/fb_neg are re-extracted with hardic_cont included in the Stage-2 background (rebuild_bubbles_per_variant.py), rather than reusing the baseline bubble residual. Tests the sensitivity of the hard-IC result to this bubble self-consistency point.",
+  "description": "Same as hardic_cont, but fb_pos/fb_neg are re-extracted with hardic_cont included in the Stage-2 background (rebuild_bubbles_per_variant.py), rather than reusing the baseline bubble residual. Tests the sensitivity of the Major 4 result to the bubble self-consistency point noted in hard_ic_results.md sec 4 item 3.",
   "global_dir": "../../global_systematics/hardic_cont_bubbles_reextracted",
   "mcmc_dir": "../../global_systematics/hardic_cont_bubbles_reextracted",
   "plot_configs": [

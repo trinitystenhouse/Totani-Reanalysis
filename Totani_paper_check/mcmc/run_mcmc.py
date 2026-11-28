@@ -1301,6 +1301,16 @@ def main():
                 continue
 
             spec_f = dict(spec)
+            if "linear_by_bin" in spec_f:
+                # {"<bin>": [center_f, sigma_lo_f, sigma_hi_f]}: a linear Gaussian penalty in this bin
+                # only (cholis_bubbles/cholis_penalties.py). No entry for this bin: no penalty.
+                row = dict(spec_f.pop("linear_by_bin")).get(str(int(k)))
+                if row is None:
+                    component_priors_f[lab_key] = None
+                    continue
+                spec_f.update(kind="linear", center=float(row[0]), sigma_lo=float(row[1]), sigma_hi=float(row[2]))
+                component_priors_f[lab_key] = spec_f
+                continue
             if "center_e2" in spec_f:
                 try:
                     center_e2 = float(spec_f.get("center_e2"))
@@ -1343,6 +1353,10 @@ def main():
             if component_priors is not None:
                 spec = component_priors_f.get(lk, None) if (component_priors_f is not None) else None
                 if isinstance(spec, dict):
+                    if spec.get("kind") == "linear":
+                        pieces.append(
+                            f"component_linear_gauss(center={float(spec['center']):.6e}, sigma_lo={float(spec['sigma_lo']):.6e}, sigma_hi={float(spec['sigma_hi']):.6e})"
+                        )
                     if ("center" in spec) and ("sigma_dex" in spec):
                         try:
                             ctr = float(spec.get("center"))

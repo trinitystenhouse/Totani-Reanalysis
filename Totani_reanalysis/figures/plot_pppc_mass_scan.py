@@ -103,6 +103,7 @@ _PPPC_CHANNELS = {
     "WW": "W",
     "bb": "b",
     "tautau": r"\[Tau]",
+    "ZZ": "Z",
 }
 
 
@@ -291,10 +292,9 @@ def _pppc_reference_pole_flux(E_GeV: np.ndarray, mass_GeV: float, channel: str) 
     phenomenological NFW iso_target_e2 shortcut. This mirrors the convention in
     spectral_reshaping.smooth_nfw_sigma_v_from_norm.
     """
+    from core.astro_units import j_msun2_kpc5_to_gev2_cm5   # the one conversion (NOTES sec. 38, 16 Nov 2026)
     j_pole_msun2_kpc5 = 8.93e14
-    msun_kpc3_to_gev_cm3 = 3.817e-8
-    kpc_to_cm = 3.0857e21
-    j_pole_gev2_cm5 = j_pole_msun2_kpc5 * msun_kpc3_to_gev_cm3**2 * kpc_to_cm
+    j_pole_gev2_cm5 = j_msun2_kpc5_to_gev2_cm5(j_pole_msun2_kpc5)
     norm_ref = 1000.0 * SIGMA_V_REF * j_pole_gev2_cm5 / (8.0 * np.pi * mass_GeV**2)
     dnde = _pppc_dnde_from_table(E_GeV, mass_GeV, channel)
     return norm_ref * E_GeV**2 * dnde
@@ -327,6 +327,12 @@ def _pppc_dnde_from_table(E_GeV: np.ndarray, mass_GeV: float, channel: str) -> n
             "Set PPPC4DMID_GAMMAS or place AtProduction_gammas.dat under "
             "Totani_reanalysis/data/."
         )
+
+    # Electroweak-doublet mixture (Nomura & Totani 2026): W+W- : ZZ = 2 : 1.
+    # Mirrors core/spectral_reshaping.pppc_dnde_from_table, added 2026-09-06.
+    if str(channel).strip().lower().replace("_", "").replace("-", "") in ("wwzz", "ewdoublet", "doublet"):
+        return (2.0 / 3.0) * _pppc_dnde_from_table(E_GeV, mass_GeV, "WW") \
+             + (1.0 / 3.0) * _pppc_dnde_from_table(E_GeV, mass_GeV, "ZZ")
 
     columns, values = _read_pppc_table(table_path)
     channel_col = _PPPC_CHANNELS.get(channel, channel)

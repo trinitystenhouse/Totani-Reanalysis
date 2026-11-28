@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""
 Paper result figures for the 20 GeV halo dark-matter interpretation, all in the
-shared "paper" plotting style with errors propagated from the pixel-level MCMC
+trinity "paper" plotting style with errors propagated from the pixel-level MCMC
 posteriors (p16/p50/p84).
 
 Figures
@@ -20,15 +20,13 @@ Figures
   f_decay_rho1              (--only 6) tautau / bb / WW decay fits on the rho^1
                               pixel-level halo, with residuals.
   f_posterior_template_covariance
-                              (--only 19) posterior-covariance robustness
-                              check: (a) 9x9 posterior
+                              (--only 19) posterior covariance check: (a) 9x9 posterior
                               correlation matrix of the fitted template
                               normalisations at the 20.76 GeV peak bin; (b)
                               halo correlation with every other template vs
                               energy, 10-40 GeV signal band shaded.
   f_hardic_injected_population_contest
-                              (--only 20) hard-IC injected-population
-                              robustness check: per hard-IC
+                              (--only 20) injected-electron (hard-IC) test: per hard-IC
                               injected-population morphology, (a) the halo
                               amplitude is unchanged and (b) the injected
                               population cannot replace the halo, with the
@@ -53,7 +51,7 @@ from pathlib import Path
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent          # Totani_reanalysis
-_REPO = _HERE.parent                             # repository root
+_REPO = _HERE.parent                             # the repository
 sys.path.insert(0, str(_REPO))                   # shared, helpers, totani_helpers
 from shared.paths import (  # noqa: E402
     PAPER_CHECK,
@@ -77,8 +75,9 @@ PPPC_TABLE = Path(os.environ.get(
     _REPO / "Totani_reanalysis" / "data" / "AtProduction_gammas.dat"))
 
 from helpers.plot_style import (  # noqa: E402
-    add_style_argument, apply_plot_style, current_savefig_kwargs, get_cmap_colors,
-    normalise_plot_style, plasma_color, scaled_figsize as _figsize, style_sizing,
+    add_style_argument, apply_plot_style, current_savefig_kwargs, current_surface,
+    get_cmap_colors,
+    normalise_plot_style, plasma_color, PAPER_FIGURE_SIZES, apply_paper_figure_sizes, scaled_figsize as _figsize, style_sizing,
     theme_accent as _accent, theme_ink as _ink, theme_legend_kw,
 )
 from core.totani_data_loader import load_halo_spectrum  # noqa: E402
@@ -86,7 +85,7 @@ from core.spectral_reshaping import pppc_energy_flux_template  # noqa: E402
 from core.dsph_limits_multi import dsph_upper_limit  # noqa: E402
 
 CH_LABEL = {"bb": r"$b\bar b$", "WW": r"$W^+W^-$", "tautau": r"$\tau^+\tau^-$"}
-YLAB_MAIN = r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at galactic poles"
+YLAB_MAIN = r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at Galactic poles"
 YLAB_UNITS = r"[MeV cm$^{-2}$ s$^{-1}$ sr$^{-1}$]"
 YLAB = YLAB_MAIN + "\n" + YLAB_UNITS
 XLAB = r"$E$ [GeV]"
@@ -126,6 +125,12 @@ R_BAND = {
     "bb": (R_BAND_LO, R_BAND_HI, R_BAND_CENTRAL),
     "WW": (1.2, 7.7, 4.1),
 }
+# Quote the annotated tensions on the anchored (global_fig6) normalisation that
+# Sec. IV B and the R_BAND entries above use, rather than on the raw pixelwise
+# best fit the curve is drawn from. Set False to restore the old behaviour, which
+# printed R_s = 4.19 on the WW panel against 4.1 in the text. See the note in
+# _dsph_tension_panel.
+ANNOTATE_ON_BAND_ANCHOR = True
 # ---------------------------------------------------------------------------
 # Fig 2 (f9) packs a two-column factored legend into the top-right corner, so
 # it runs a size below the rcParams legend default to fit.
@@ -154,6 +159,17 @@ _THEME = {"legend_rect": 0.10, "legend_y": 0.04}
 _SLIDE_STYLE = False
 
 
+def _annot_small():
+    """The smaller in-panel annotation size: TP's dense step in the paper style, one point under ANNOT_FS elsewhere."""
+    return ANNOT_FS - 1 if _SLIDE_STYLE else PAPER_FIGURE_SIZES["dense"]
+
+
+def _title_fs():
+    """Size of in-panel panel labels (profile names, channel names): the paper style's title size, the slide styles' own default."""
+    import matplotlib.pyplot as plt
+    return None if _SLIDE_STYLE else plt.rcParams["axes.titlesize"]
+
+
 def _set_theme(style_norm):
     """Set the per-figure layout knobs that depend on the active style."""
     global ANNOT_FS, F9_LEGEND_FS, _SLIDE_STYLE
@@ -176,7 +192,12 @@ def _set_theme(style_norm):
     # LEGEND_KW is splatted into every ax.legend()/fig.legend() call in this
     # file, so retheme it in place rather than at each call site.
     LEGEND_KW.clear()
-    LEGEND_KW.update(theme_legend_kw())
+    # 27 Nov 2026: the paper style draws legends without a box, as every other paper figure does
+    LEGEND_KW.update(theme_legend_kw(**({"frameon": False} if style_norm == "paper" else {})))
+    if style_norm == "paper":
+        # panel annotations (ANNOT_FS) take the legend size and the smaller ones (_annot_small) the one dense step of TP's paper sizes
+        ANNOT_FS = PAPER_FIGURE_SIZES["legend"]
+        apply_paper_figure_sizes()   # label, title, tick and legend sizes from TP (no-op unless TP's active style is paper)
 
 
 def stacked_ylabel(target, main, units, *, units_frac=0.78, dx=0.065,
@@ -305,11 +326,79 @@ def _signal_band(ax, band=HALO_BAND, *, zorder=0):
     not 0.20-0.22) in neutral grey, which survives the conversion on its own
     without spending two more line styles on furniture.
 
-    _ink grey, not a fixed tint: verified visible in BOTH styles -- the band
-    reads as a clear block on the dark slide as well as on the page.
+    The slide branch is NOT theme_ink's answer. theme_ink maps the print grey
+    to #262626, which over the #111217 slide ground composites to #18191c --
+    a ~2% lift that survives neither a projector nor a lit room. Its inversion
+    is directionally right (a subtle darkening on white becomes a subtle
+    lightening on black) but far too weak here, and alpha cannot rescue it:
+    even at full opacity #262626 is still dim. On a dark ground the wash has
+    to be a LIGHT overlay, so the slide takes the light end of the ramp and
+    lets alpha set the strength -- #d9d9d9 at 0.30 lands near #4d4e52, which
+    reads as a clear block against the slide.
+
+    Checking this needs care: the conference PNGs are TRANSPARENT, so viewing
+    one against a light background shows a band that looks fine while the same
+    file on an actual dark slide is nearly invisible. Composite against
+    current_surface() before judging it.
     """
-    ax.axvspan(band[0], band[1], color=_ink("0.85"), alpha=0.35, lw=0,
-               zorder=zorder)
+    ax.axvspan(band[0], band[1], lw=0, zorder=zorder,
+               **_wash(_ink("0.85"), 0.35, slide_contrast=2.2))
+
+
+def _rel_lum(rgb):
+    def _c(u):
+        return u / 12.92 if u <= 0.03928 else ((u + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * _c(r) + 0.7152 * _c(g) + 0.0722 * _c(b)
+
+
+def _wash(color, alpha, *, slide_contrast=1.9):
+    """Colour/alpha for a shaded region, lifted so it survives a projector.
+
+    Print gets exactly what it is given. On a dark style the axes ground is
+    ~#111217, and a wash there has to LIGHTEN to register at all -- a fill
+    darker than the ground cannot register at ANY alpha, which is why raising
+    alpha alone never fixed these. The fill is therefore blended toward white
+    first (toward white, not inverted: 1-c would send the purple halo band to
+    green), and alpha is then solved so the composite clears `slide_contrast`
+    against the ground.
+
+    Solved rather than hand-picked because all seven shaded regions in this
+    file sat at 1.13-1.57:1 on the slide, i.e. invisible, and choosing alphas
+    by eye is exactly how they got there: the conference PNGs are TRANSPARENT,
+    so viewing one against a light background shows a band that looks correct
+    while the same file on a dark slide shows nothing. Judge a wash by its
+    composite against current_surface(), never by the PNG on screen.
+
+    slide_contrast carries the hierarchy: subtle context bands ask for less
+    than the band that is the subject of the panel, so lifting them does not
+    flatten them into one another.
+    """
+    from matplotlib.colors import to_rgb
+    if not _SLIDE_STYLE:
+        return dict(color=color, alpha=alpha)
+    bg = to_rgb(current_surface())
+    fg = to_rgb(color)
+    # Lift the fill toward white until it is a genuinely light overlay.
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        t = 0.5 * (lo + hi)
+        if _rel_lum(tuple(c + (1.0 - c) * t for c in fg)) < 0.55:
+            lo = t
+        else:
+            hi = t
+    fg = tuple(c + (1.0 - c) * hi for c in fg)
+    # Solve alpha for the requested contrast (monotonic in alpha).
+    lb = _rel_lum(bg)
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        a = 0.5 * (lo + hi)
+        comp = tuple(a * f + (1.0 - a) * b for f, b in zip(fg, bg))
+        if (_rel_lum(comp) + 0.05) / (lb + 0.05) < slide_contrast:
+            lo = a
+        else:
+            hi = a
+    return dict(color=fg, alpha=min(hi, 0.85))
 
 FIG8_PANELS = [
     dict(
@@ -337,8 +426,7 @@ FIG8_PANELS = [
 
 # Via Lactea II NFW (decay D-factor; matches decay_fit.py)
 _RS, _R0, _RHOS, _GAMMA = 21.0, 8.0, 8.1e6, 1.0
-_MSUN_KPC3_TO_GEV_CM3 = 3.817e-8
-_KPC_TO_CM = 3.0857e21
+from core.astro_units import d_msun_kpc2_to_gev_cm2  # noqa: E402  (unit conversion, NOTES sec. 38, 16 Nov 2026)
 
 
 # --------------------------------------------------------------------------- #
@@ -403,7 +491,7 @@ def _D_pole_GeV_cm2():
     s = np.linspace(0.0, 50.0 * 402.0, 400000)
     r = np.sqrt(_R0 ** 2 + s ** 2)
     rho = _RHOS * (r / _RS) ** (-_GAMMA) * (1.0 + r / _RS) ** (_GAMMA - 3.0)
-    return _trapz(rho, s) * _MSUN_KPC3_TO_GEV_CM3 * _KPC_TO_CM
+    return d_msun_kpc2_to_gev_cm2(_trapz(rho, s))
 
 
 def fit_template(h, m_ann, channel):
@@ -493,7 +581,7 @@ def _pole_flux_panel(ax, panel, colors, fg, *, title_y=0.84, title_above=False):
         # none can reach it however long the label gets.
         ax.set_title(panel["title"], loc="right", y=1.0, pad=ANNOT_FS * 0.4)
     else:
-        ax.text(0.04, title_y, panel["title"], transform=ax.transAxes)
+        ax.text(0.04, title_y, panel["title"], transform=ax.transAxes, fontsize=_title_fs())
     # A narrow panel makes matplotlib's log locator drop the intermediate
     # decades, leaving only 10^0 and 10^3 on the wide layout. Pin all four.
     ax.xaxis.set_major_locator(mticker.LogLocator(base=10.0, numticks=4))
@@ -519,9 +607,10 @@ def fig1(outdir):
     fig.text(
         0.008,
         0.58,
-        r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at galactic poles [MeV cm$^{-2}$ s$^{-1}$ sr$^{-1}$]",
+        r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at Galactic poles [MeV cm$^{-2}$ s$^{-1}$ sr$^{-1}$]",
         rotation=90,
         va="center",
+        fontsize=plt.rcParams["axes.labelsize"],   # 27 Nov 2026: was the 10 pt default, not the axis-label size
     )
     handles, labels = axes[0].get_legend_handles_labels()
     # Two legend rows never needed the flat 0.10/0.17 strip the other bottom-
@@ -835,6 +924,7 @@ def _overlay_with_residual(
     legend_loc="lower center",
     legend_anchor=(0.5, 0.02),
     legend_ncol=None,
+    data_label="Pixelwise halo",
 ):
     import matplotlib.pyplot as plt
     cols = get_cmap_colors(cmap_name="plasma", n=5, start=0.18, end=0.76)
@@ -861,7 +951,12 @@ def _overlay_with_residual(
         capsize=2.0,
         linestyle="none",
         zorder=7,
-        label="Pixelwise halo",
+        # Parameterised, defaulting to the pixelwise wording fig3/fig6 use.
+        # This helper also serves the cellwise fit, where a hard-coded
+        # "Pixelwise halo" mislabelled the cellwise spectrum as the pixelwise
+        # one -- the most misleading thing the figure could have said, the two
+        # differing by ~20% in normalisation.
+        label=data_label,
     )
     fits = {}
     shifts = np.geomspace(0.94, 1.06, max(len(channels), 1))
@@ -933,7 +1028,7 @@ def _overlay_with_residual(
     main_ylabel_dx = 0.065
     stacked_ylabel(ax, YLAB_MAIN, YLAB_UNITS, x=main_ylabel_x, dx=main_ylabel_dx, y=0.5)
     legend_handles, legend_labels = ax.get_legend_handles_labels()
-    ax.text(0.04, 0.9, title, transform=ax.transAxes, va="top")
+    ax.text(0.04, 0.9, title, transform=ax.transAxes, va="top", fontsize=_title_fs())
     ax.grid(alpha=0.13, which="both")
     axr.set_xlabel(XLAB)
     axr.set_ylabel(r"$\frac{d-p}{d}$")
@@ -1091,12 +1186,29 @@ def _dsph_tension_panel(ax, ch, *, fit, sig_col, limit_styles):
     band_lo, band_hi, _band_central = R_BAND.get(
         ch, (R_BAND_LO, R_BAND_HI, R_BAND_CENTRAL))
     _ls_mb = dsph_upper_limit(float(mb), ch, "hoof")
+    # Normalisation used for the annotated tensions.
+    #
+    # The curve, the star and the band are drawn from `fit`, which is the
+    # PIXELWISE scan. The tensions quoted in Sec. IV B are anchored on
+    # global_fig6 instead. At the WW best fit the two normalisations differ by
+    # 2.8% (pixelwise 1.0287e-24 against the global_fig6 anchor 1.0010e-24 at
+    # the same 557 GeV), so annotating the raw pixelwise ratio printed
+    # R_s = 4.19 on a panel whose caption and band say 4.1. In bb the two agree
+    # to 5.117 against 5.121, which is why the mismatch showed up in one channel
+    # only.
+    #
+    # Fix: quote every velocity law on the anchored normalisation, so R_s comes
+    # out at the band central value by construction and R_p, R_d, R_S scale with
+    # it. The drawn halo curve is untouched; only the annotation is re-anchored.
+    sv_anno = svb
     if np.isfinite(_ls_mb) and _ls_mb > 0:
         Rs_base = svb / _ls_mb
         sv_lo = sv * (band_lo / Rs_base)
         sv_hi = sv * (band_hi / Rs_base)
         ax.fill_between(m[finite], sv_lo[finite], sv_hi[finite], color=sig_col[ch],
-                        alpha=0.16, lw=0.0, zorder=4, label="halo (syst. range)")
+                        alpha=0.16, lw=0.0, zorder=4, label="Halo (systematic range)")
+        if ANNOTATE_ON_BAND_ANCHOR and np.isfinite(_band_central) and Rs_base > 0:
+            sv_anno = svb * (_band_central / Rs_base)
     txt = []
     limlines = {}
     for src, (lab, ls, col) in limit_styles.items():
@@ -1117,7 +1229,7 @@ def _dsph_tension_panel(ax, ch, *, fit, sig_col, limit_styles):
                 "boddy_dwave": "d",
                 "boddy_somm": "S",
             }[src]
-            txt.append(rf"$\mathcal{{R}}_{{{tag}}}={_format_r(svb/lb)}$")
+            txt.append(rf"$\mathcal{{R}}_{{{tag}}}={_format_r(sv_anno/lb)}$")
 
     # (a) Resonant/saturated Sommerfeld. The 1/v Coulomb enhancement plateaus
     # below a critical velocity, so the cold-dwarf boost is bounded. The
@@ -1153,14 +1265,14 @@ def _dsph_tension_panel(ax, ch, *, fit, sig_col, limit_styles):
             "thermal relic:\n"
             rf"$p$-wave $\downarrow${dex_p:.0f} dex" "\n"
             rf"$d$-wave $\downarrow${dex_d:.0f} dex",
-            fontsize=ANNOT_FS - 1, color=_ink("0.3"), va="center", ha="left", zorder=9,
+            fontsize=_annot_small(), color=_ink("0.3"), va="center", ha="left", zorder=9,
             bbox=dict(boxstyle="round,pad=0.2", fc=_ink("white"), ec=_ink("0.7"), alpha=0.75))
     # call out the operative boundary on the s-wave curve
     _ys0 = dsph_upper_limit(float(mg[3]), ch, "hoof")
     if np.isfinite(_ys0) and _ys0 > 0:
         ax.annotate("operative limit\n($s$-wave)",
                     xy=(mg[3], _ys0), xytext=(mg[3] * 1.15, _ys0 * 5.0),
-                    fontsize=ANNOT_FS - 1, color=_ink("0.1"), ha="left", va="bottom",
+                    fontsize=_annot_small(), color=_ink("0.1"), ha="left", va="bottom",
                     arrowprops=dict(arrowstyle="-", color=_ink("0.1"), lw=0.7), zorder=10)
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(200, 2000)
@@ -1175,12 +1287,12 @@ def _dsph_tension_panel(ax, ch, *, fit, sig_col, limit_styles):
         tick.set_rotation_mode("anchor")
     ax.set_ylim(ylo, 6e-20)
     ax.set_xlabel(r"$m_\chi$ [GeV]")
-    ax.text(0.04, 0.95, CH_LABEL[ch], transform=ax.transAxes, va="top",
+    ax.text(0.04, 0.95, CH_LABEL[ch], transform=ax.transAxes, va="top", fontsize=_title_fs(),
             zorder=20, bbox=dict(boxstyle="round,pad=0.15", fc=_ink("white"), ec="none", alpha=0.7))
     ax.text(0.03, 0.72,
             rf"$m_\chi^{{\rm best}}={mb:.0f}$ GeV" + "\n"
             + "  ".join(txt[:2]) + "\n" + "  ".join(txt[2:]),
-            transform=ax.transAxes, ha="left", va="top", fontsize=ANNOT_FS - 1,
+            transform=ax.transAxes, ha="left", va="top", fontsize=_annot_small(),
             zorder=20,
             bbox=dict(boxstyle="round", fc=_ink("white"), ec=_ink("0.7"), alpha=0.85))
     ax.grid(True, which="both", alpha=0.14)
@@ -1282,7 +1394,23 @@ def _raw_systematics_table_halo(name):
     if t is None:
         return None
     a = np.genfromtxt(t, names=True, comments="#")
-    return np.asarray(a["E_GeV"], float), np.asarray(a["nfw"], float)
+    cols = a.dtype.names or ()
+    # The halo column is plain "nfw" in most tables but carries the full
+    # template label in some, and is ABSENT ENTIRELY in the no-halo fits.
+    # Returning None for a table without one is correct, since every caller
+    # already skips a variant whose halo cannot be read. Raising here instead
+    # took the whole figure down the first time anyone regenerated it after
+    # the disk-cut scan wrote 165 halo-free tables into this directory.
+    # Same resolution order as _halo_col() in propagate_systematics.py.
+    if "nfw" in cols:
+        col = "nfw"
+    else:
+        col = next((c for c in cols
+                    if "nfw" in c.lower()
+                    and not c.lower().endswith(("_err_lo", "_err_hi"))), None)
+    if col is None or "E_GeV" not in cols:
+        return None
+    return np.asarray(a["E_GeV"], float), np.asarray(a[col], float)
 
 
 _SYST_POLE_RESCALE = None
@@ -1349,12 +1477,31 @@ def _systematics_manifest_rows():
     return rows
 
 
+# Diagnostic runs that share the plots directory with the systematic suite but
+# are NOT members of it. The disk-cut scan alone put 526 of these there in
+# September 2026, and the closing glob below would otherwise draw every one of
+# them on Fig. 4 as an "other" variant. They are excluded from the published
+# band by their systematics_group, but that glob never sees a group, so the
+# name pattern is what has to carry the exclusion here.
+#   _bcut<N>[_<profile>]  inner latitude cut scan
+#   _cut15 / _cut20       alternative outer ROI cuts
+#   _lat<a>_<b>           latitude-slice diagnostics
+#   .bak-<stamp>          timestamped backups sitting beside the live run
+#   _REPRO / _NEGFLOOR<N> reproduction and bounded-fit diagnostics
+# Genuine suite members carry none of these, including the ones with similar
+# shapes such as iem_sl_z6_c5, iem_sl_z6_r20 and *_bubbles_reextracted.
+_DIAGNOSTIC_RUN_RE = re.compile(
+    r"_bcut\d+|_cut\d+$|_lat\d+_\d+$|\.bak-|_REPRO$|_NEGFLOOR\d+$")
+
+
 def _all_systematics_spectrum_rows(science_rows):
     """Rows with available halo spectra, ordered by science table then manifest."""
     out, seen = [], set()
 
     def add(name, group):
-        if name in seen or _variant_halo(name) is None:
+        if name in seen or _DIAGNOSTIC_RUN_RE.search(name or ""):
+            return
+        if _variant_halo(name) is None:
             return
         seen.add(name)
         out.append(dict(name=name, group=group or "other"))
@@ -1542,7 +1689,7 @@ def _systematics_variants_panel(axL, ctx, *, title=True):
         # slide background, so at alpha 0.18 the band was effectively
         # invisible there. 0.45 gives a mid grey in print and a LIGHT grey on
         # a dark slide, and the edge keeps the band readable where it pinches.
-        axL.fill_between(E0, ylo, yhi, color=_ink("0.45"), alpha=0.30,
+        axL.fill_between(E0, ylo, yhi, **_wash(_ink("0.45"), 0.30, slide_contrast=2.0),
                          lw=0.8, edgecolor=_ink("0.35"), label="science-band")
         for name, group in visible_spectra:
             _, (E, y) = spec_by_name[name]
@@ -1616,7 +1763,7 @@ def _systematics_variants_panel(axL, ctx, *, title=True):
     axL.set_xscale("log"); axL.set_xlim(1.0, 1000.0)
     axL.set_xlabel(XLAB)
     axL.set_ylabel(" ")  # reserve the gutter; real label drawn stacked below
-    stacked_ylabel(axL, r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at galactic poles",
+    stacked_ylabel(axL, r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at Galactic poles",
                    YLAB_UNITS, x=-0.17, y=0.5)
     # "(a)" only means something next to a "(b)". The standalone renders of this
     # panel (fig11/fig12) pass title=False so they carry no orphaned panel letter.
@@ -1751,10 +1898,12 @@ def _systematics_tension_panel(axR, ctx, *, title=True):
     # background, so it was invisible exactly where it matters. The two greys
     # are chosen so the INNER band reads as the stronger one in both themes
     # (theme_ink inverts, so "stronger" is darker in print, lighter on a slide).
-    axR.axvspan(outer_lo, xhi, color=_ink("0.70"), alpha=0.22, zorder=0)
+    axR.axvspan(outer_lo, xhi, zorder=0,
+                **_wash(_ink("0.70"), 0.22, slide_contrast=1.5))
     axR.axvline(outer_lo, color=_ink("0.45"), lw=1.0, ls=(0, (5, 2)), zorder=1)
     axR.axvspan(xlo, 1.0, color="#F3D35B", alpha=0.32, zorder=0)
-    axR.axvspan(tens.min(), tens.max(), color=_ink("0.45"), alpha=0.30, zorder=0)
+    axR.axvspan(tens.min(), tens.max(), zorder=0,
+                **_wash(_ink("0.45"), 0.30, slide_contrast=2.0))
     axR.axvline(1.0, color=_ink("0.25"), lw=1.1, ls=":", label=r"no-tension boundary")
     axR.axvline(base["tension"], color=_ink("k"), lw=1.25, ls="--", label=f"baseline tension")
     axR.axhline(base["m"], color=_ink("k"), lw=1.0, ls=":", alpha=0.65, label=f"baseline mass")
@@ -1962,6 +2111,10 @@ def fig12(outdir):
 # --------------------------------------------------------------------------- #
 def _save(fig, outdir, stem):
     import matplotlib.pyplot as plt
+    if str(REANALYSIS_FIGURES) not in sys.path:
+        sys.path.insert(0, str(REANALYSIS_FIGURES))
+    from figure_layout import route  # figures/<analysis>/<paper|conference>/
+    outdir = route(outdir, stem)
     outdir.mkdir(parents=True, exist_ok=True)
     _use_mathtext_scalar_offsets(fig)
 
@@ -2221,8 +2374,10 @@ def fig18(outdir):
         # The two bands replace the old single 20 GeV guide line. Same ink at
         # two strengths: the halo band is the subject, the GCE band is context
         # for where the low-energy disk-included excursion actually sits.
-        ax.axvspan(*GCE_BAND, color=GCE_BAND_COLOR, alpha=0.16, lw=0, zorder=0)
-        ax.axvspan(*HALO_BAND, color=HALO_BAND_COLOR, alpha=0.22, lw=0, zorder=0)
+        ax.axvspan(*GCE_BAND, lw=0, zorder=0,
+                   **_wash(GCE_BAND_COLOR, 0.16, slide_contrast=1.8))
+        ax.axvspan(*HALO_BAND, lw=0, zorder=0,
+                   **_wash(HALO_BAND_COLOR, 0.22, slide_contrast=2.2))
         ax.set_xscale("log")
         ax.set_xlim(1.0, 1000.0)
         ax.set_xlabel(XLAB)
@@ -2394,7 +2549,7 @@ def fig14(outdir):
     for ax, panel in zip(axes, FIG8_PANELS):
         _pole_flux_panel(ax, panel, colors, fg, title_above=True)
         ax.set_xlabel(r"$E$ [GeV]")
-    axes[0].set_ylabel(r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at galactic poles"
+    axes[0].set_ylabel(r"$E^2\,\mathrm{d}N/\mathrm{d}E$ at Galactic poles"
                        "\n" r"[MeV cm$^{-2}$ s$^{-1}$ sr$^{-1}$]")
 
     handles, labels = axes[0].get_legend_handles_labels()
@@ -2475,7 +2630,7 @@ def fig8(outdir):
 
 
 # --------------------------------------------------------------------------- #
-#  Fig 19 : posterior template covariance
+#  Fig 19 : posterior template covariance (posterior covariance check)
 # --------------------------------------------------------------------------- #
 POSTCOV_NPZ = REANALYSIS_RESULTS / "posterior-covariance" / "posterior_covariance.npz"
 
@@ -2484,6 +2639,10 @@ POSTCOV_NPZ = REANALYSIS_RESULTS / "posterior-covariance" / "posterior_covarianc
 # everything else is grouped into one "other templates" trace in panel (b) so
 # the legend and the plot both stay legible.
 _POSTCOV_BIG3 = ("ICS", r"bubbles $+$", "gas")
+# Paper-facing display names for the covariance figure (the cached data keep the short keys).
+_POSTCOV_DISPLAY = {"gas": "Gas", "iso": "Isotropic", "PS": "Point sources", "Loop I A": "Loop I (shell A)",
+                    "Loop I B": "Loop I (shell B)", r"bubbles $+$": "Bubbles (+)", r"bubbles $-$": r"Bubbles ($-$)",
+                    r"halo ($\rho^2$)": r"Halo ($\rho^2$)"}
 
 
 def _load_postcov():
@@ -2563,6 +2722,7 @@ def _postcov_heatmap_panel(ax, ctx, *, peak_k, title=True):
         "plasma_corr", [_plasma(0.0), "#ffffff", _plasma(0.5)])
     im = ax.imshow(m, cmap=cmap, norm=norm, aspect="equal")
     ax.set_xticks(range(n)); ax.set_yticks(range(n))
+    disp = [_POSTCOV_DISPLAY.get(d, d) for d in disp]
     ax.set_xticklabels(disp, rotation=45, ha="right", fontsize=ANNOT_FS)
     ax.set_yticklabels(disp, fontsize=ANNOT_FS)
     # On a slide, annotate only the halo row and column. All 81 numbers is the
@@ -2614,7 +2774,7 @@ def _postcov_heatmap_panel(ax, ctx, *, peak_k, title=True):
     ax.grid(which="major", visible=False)
     ax.tick_params(which="both", bottom=False, left=False, top=False, right=False)
     if title:
-        ax.set_title(f"(a) Posterior correlation, {ctx['energies_gev'][peak_k]:.2f} GeV peak (k{peak_k:02d})")
+        ax.set_title(f"(a) Posterior correlation at {ctx['energies_gev'][peak_k]:.1f} GeV")
     # Colourbar as an INSET of the heatmap axes, not `ax=ax`. The latter sizes
     # itself from the axes position at creation time, so once fig19 anchors the
     # heatmap north (its aspect="equal" box having been shrunk and centred) the
@@ -2672,19 +2832,19 @@ def _postcov_energy_panel(ax, ctx, *, title=True):
     ax.set_xlim(1.0, 1000.0)
     ax.set_ylim(-0.68, 0.18)
     ax.set_xlabel(XLAB)
-    ax.set_ylabel(r"corr. with halo normalisation, $r$")
+    ax.set_ylabel(r"Correlation with halo, $r$")
     if title:
-        ax.set_title("(b) Halo correlation vs energy")
+        ax.set_title("(b) Halo correlation against energy")
     ax.tick_params(direction="in", which="both", top=True, right=True)
     ax.grid(alpha=0.13, which="both")
 
     handles = [Line2D([0], [0], color=st["color"], lw=1.9, marker=st["marker"],
                       ms=4.6, mfc=st["color"], mec=st["color"])
                for st in big3_style.values()]
-    labels = list(big3_style.keys())
+    labels = [_POSTCOV_DISPLAY.get(k, k) for k in big3_style.keys()]
     if other_drawn:
         handles.append(Line2D([0], [0], color=_ink("0.72"), lw=0.9, alpha=0.60))
-        labels.append("other templates")
+        labels.append("Other templates")
     # Upper right: every trace stays below r~0.08 across the WHOLE energy
     # range (the only positive excursion is iso's +0.08 at the low-energy
     # edge), so this corner is clear of data everywhere, unlike either lower
@@ -2868,7 +3028,7 @@ def fig21(outdir, emin=10.0, emax=40.0):
     # LaTeX tilde literally here (this is matplotlib text, not LaTeX).
     fig.text(0.012, 0.015,
              r"$^{*}$deliberately unphysical (ruled out by energetics, Fig. 20)",
-             ha="left", va="bottom", fontsize=ANNOT_FS - 1, color=_ink("0.35"))
+             ha="left", va="bottom", fontsize=_annot_small(), color=_ink("0.35"))
     fig.tight_layout(rect=(0, 0.055, 1, 1))
     print("  hard-IC angular chi2/dof: " + ", ".join(
         f"{e['key']}={e['chi2n']:.2f}" for e in sorted(ctx["entries"],
@@ -2877,9 +3037,10 @@ def fig21(outdir, emin=10.0, emax=40.0):
 
 
 HARDIC_NOHALO_DIR = _HERE / "figures" / "plots_hardic_only"
+OCCUPANCY_TABLE = _HERE / "results" / "pixel_occupancy.txt"
 
 
-def _hardic_nohalo_ctx():
+def _hardic_nohalo_ctx(tags=None, labels=None):
     """Halo-removed ("C" run) hard-IC spectra plus the halo baseline.
 
     Both come from systematics/hardic_nohalo_spectra.py, which drives the same
@@ -2909,15 +3070,43 @@ def _hardic_nohalo_ctx():
 
     E, halo, halo_lo, halo_hi = _read("_baseline_halo", "nfw")
     series = []
-    for tag in _HARDIC_TAGS:
+    for tag in (tags or _HARDIC_TAGS):
         Et, y, lo, hi = _read(tag, f"hardic_{tag}")
         series.append(dict(tag=tag, E=Et, y=y, lo=lo, hi=hi,
-                           label=_HARDIC_LABELS[tag],
+                           label=(labels or _HARDIC_LABELS)[tag],
                            physical=tag != "cmbonly_burst_m"))
     return dict(E=E, halo=halo, halo_lo=halo_lo, halo_hi=halo_hi, series=series)
 
 
 def fig22(outdir):
+    """Legacy (thin-disc ISRF) set: the paper's Fig. 6."""
+    return _hardic_nohalo_figure(outdir, _HARDIC_TAGS, _HARDIC_LABELS,
+                                 ["cmbonly_burst_m", "burst_s", "burst_m", "burst_l", "cont", "adv"],
+                                 {"cmbonly_burst_m": "P", "burst_s": "o", "burst_m": "s",
+                                  "burst_l": "^", "cont": "v", "adv": "D"},
+                                 "f_hardic_nohalo_spectra")
+
+
+_HARDIC_BULGE_TAGS = ("bulge_burst_l", "bulge_burst_m", "scan_t10_g22", "cmbonly_burst_m")
+_HARDIC_BULGE_LABELS = {
+    "bulge_burst_l": r"bulge ISRF, $\lambda=6$ kpc",
+    "bulge_burst_m": r"bulge ISRF, $\lambda=3$ kpc",
+    "scan_t10_g22": r"bulge ISRF, 10 Myr, $\Gamma=2.2$",
+    "cmbonly_burst_m": r"CMB only (control)",
+}
+
+
+def fig27(outdir):
+    """Same figure for the realistic (bulge starlight + dust, 3 uG) templates,
+    2026-09: halo removed, each injected-electron template free per bin."""
+    return _hardic_nohalo_figure(outdir, _HARDIC_BULGE_TAGS, _HARDIC_BULGE_LABELS,
+                                 list(_HARDIC_BULGE_TAGS),
+                                 {"bulge_burst_l": "o", "bulge_burst_m": "s",
+                                  "scan_t10_g22": "D", "cmbonly_burst_m": "^"},
+                                 "f_hardic_nohalo_spectra_bulge")
+
+
+def _hardic_nohalo_figure(outdir, tags, labels, order, marker, stem):
     r"""What the injected hard-IC population recovers once the halo is removed.
 
     The "C" runs: the NFW halo is taken OUT of the template stack and the
@@ -2934,15 +3123,12 @@ def fig22(outdir):
     """
     import matplotlib.pyplot as plt
 
-    ctx = _hardic_nohalo_ctx()
-    cols = get_cmap_colors(cmap_name="plasma", n=6, start=0.05,
+    ctx = _hardic_nohalo_ctx(tags, labels)
+    cols = get_cmap_colors(cmap_name="plasma", n=len(order), start=0.05,
                            end=0.95 if _SLIDE_STYLE else 0.80)
     # Same assignment as fig21: darkest/most muted slot to the unphysical
     # bracket, so the one case the analysis rules out is not the loudest curve.
-    order = ["cmbonly_burst_m", "burst_s", "burst_m", "burst_l", "cont", "adv"]
     colour = {t: cols[i] for i, t in enumerate(order)}
-    marker = {"cmbonly_burst_m": "P", "burst_s": "o", "burst_m": "s",
-              "burst_l": "^", "cont": "v", "adv": "D"}
 
     # PRINT: COL_W, because this is a one-column PRD figure and the file's
     # convention (see COL_W/FULL_W) is that a figure's width IS its print
@@ -3008,7 +3194,7 @@ def fig22(outdir):
     _shifts = np.geomspace(0.88, 1.12, len(_ordered))
     for _i, s in enumerate(_ordered):
         t = s["tag"]
-        phys = s["physical"]
+        phys = s["physical"] and not s["tag"].startswith("burst_l")
         ax.errorbar(s["E"] * _shifts[_i], s["y"],
                     yerr=np.vstack([s["lo"], s["hi"]]),
                     marker=marker[t], ms=_ms,
@@ -3042,7 +3228,13 @@ def fig22(outdir):
                       "[MeV cm$^{-2}$ s$^{-1}$ sr$^{-1}$]")
     else:
         ax.set_ylabel(" ")  # reserve the gutter; real label drawn stacked below
-        stacked_ylabel(ax, YLAB_MAIN, YLAB_UNITS, x=-0.17, dx=0.055, y=0.5)
+        # dx 0.055 -> 0.068: dx is an AXES fraction and this panel's axes is
+        # narrower than fig8/fig13's (the outside legend takes the width), so
+        # the same fraction bought a smaller physical gap here and the units
+        # line clipped the descenders of the main label. x moves out by the
+        # same 0.013 so the extra separation comes off the outer side and the
+        # units line stays exactly where it was relative to the tick labels.
+        stacked_ylabel(ax, YLAB_MAIN, YLAB_UNITS, x=-0.183, dx=0.068, y=0.5)
     _mathtext_sci_axis(ax, "y")
     ax.tick_params(direction="in", which="both", top=True, right=True)
     ax.grid(alpha=0.13, which="both")
@@ -3093,11 +3285,11 @@ def fig22(outdir):
     hpk = np.nanmax(ctx["halo"][band])
     print("  halo-removed band peak / halo peak: " + ", ".join(
         f"{s['tag']}={np.nanmax(s['y'][band]) / hpk:.2f}" for s in ctx["series"]))
-    return _save(fig, outdir, "f_hardic_nohalo_spectra")
+    return _save(fig, outdir, stem)
 
 
 def fig19(outdir):
-    r"""Posterior template covariance.
+    r"""Posterior template covariance (posterior covariance check).
 
     (a) the 9x9 posterior correlation matrix of the fitted template
     normalisations at the 20.76 GeV peak bin (k05); (b) the halo's
@@ -3106,8 +3298,9 @@ def fig19(outdir):
     throughout (r ~ -0.5 to -0.6); halo <-> iso and halo <-> PS are
     essentially zero everywhere, which is quantitative support for the
     existing claim that the excess is not an isotropic/IGRB
-    mis-normalisation. See systematics/posterior_covariance.py (this figure
-    reworks that script's two draft plots into one publication panel pair).
+    mis-normalisation. See private notes and
+    systematics/posterior_covariance.py (this figure reworks that script's
+    two draft plots into one publication panel pair).
     """
     import matplotlib.pyplot as plt
     ctx = _load_postcov()
@@ -3142,7 +3335,7 @@ def fig19(outdir):
 
 
 # --------------------------------------------------------------------------- #
-#  Fig 20 : hard-IC injected-population contest
+#  Fig 20 : hard-IC injected-population contest (injected-electron (hard-IC) test)
 # --------------------------------------------------------------------------- #
 _HARDIC_TAGS = ("burst_s", "burst_m", "burst_l", "cont", "adv", "cmbonly_burst_m")
 _HARDIC_LABELS = {
@@ -3153,17 +3346,17 @@ _HARDIC_LABELS = {
     "adv": "advected",
     "cmbonly_burst_m": r"CMB-only ISRF bracket$^{*}$",
 }
-# Milky Way rest-mass energy, M ~ 1e12 Msun: the scale against which the
-# CMB-only bracket's runaway E_inj is quoted ("~230x the Milky Way's
-# rest-mass energy" at its worst bin).
+# Milky Way rest-mass energy, M ~ 1e12 Msun (private notes
+# Sec. 3): the scale against which the CMB-only bracket's runaway E_inj is
+# quoted there ("~230x the Milky Way's rest-mass energy" at its worst bin).
 _MW_MC2_ERG = 1.79e66
 
 
 def _hardic_module():
     """Import systematics/hardic_report.py so this figure reuses its own
     loaders (_load_run / _find_index / _read_einj_ref) rather than
-    duplicating them -- the numbers can then never drift from the
-    write-up that quotes them."""
+    duplicating them -- the numbers can then never drift from the text
+    report quotes."""
     sys.path.insert(0, str(_HERE / "systematics"))
     import hardic_report as hr
     return hr
@@ -3221,7 +3414,7 @@ def _hardic_metrics(tags=_HARDIC_TAGS):
             tag=tag, ratio=ratio,
             halo_survival=halo_survival,
             morph_margin=-morph_contest,   # positive: halo alone beats hard-IC alone
-            morph_contest=morph_contest,   # as tabulated in the write-up (negative)
+            morph_contest=morph_contest,   # as tabulated (negative)
             max_einj=max_einj,
         ))
     return rows
@@ -3238,7 +3431,7 @@ def _sci_tex(x, sig=1):
 
 
 def fig20(outdir):
-    r"""Hard-IC injected-population contest.
+    r"""Hard-IC injected-population contest (injected-electron (hard-IC) test).
 
     Per injected-population morphology: (a) the halo amplitude is unchanged
     (theta(B)/theta(A) ~ 1.000, band-averaged over 12-35 GeV) for every
@@ -3251,8 +3444,8 @@ def fig20(outdir):
     one that dents the halo (ratio 0.812) and it still loses to the halo,
     just by a much smaller margin, at the cost of an implied injection
     energy up to ~230x the Milky Way's rest-mass energy. See
-    systematics/hardic_report.py (this figure reuses that script's
-    loaders).
+    private notes and systematics/hardic_report.py
+    (this figure reuses that script's loaders).
     """
     import matplotlib.pyplot as plt
     from matplotlib.patches import Patch
@@ -3286,7 +3479,8 @@ def fig20(outdir):
         # i.e. the "unphysical" backdrop and its legend swatch both vanished
         # exactly where this figure is the headline slide. 0.75 gives a light
         # grey in print and a subtly lighter-than-background band on a slide.
-        ax.axhspan(y_cmb - 0.55, y_cmb + 0.55, color=_ink("0.75"), alpha=0.6, zorder=0)
+        ax.axhspan(y_cmb - 0.55, y_cmb + 0.55, zorder=0,
+                   **_wash(_ink("0.75"), 0.6, slide_contrast=2.0))
         ax.axhline(0.25, color=_ink("0.6"), lw=0.8, ls=(0, (4, 2)), zorder=1)
 
     # --- (a) halo amplitude ratio, drawn as a deviation from theta(B)/theta(A)=1.
@@ -3388,6 +3582,397 @@ def fig20(outdir):
     return _save(fig, outdir, "f_hardic_injected_population_contest")
 
 
+def _occupancy_ctx():
+    """Per-energy-bin photon occupancy of the pixel-level fit region.
+
+    Read from a cached table rather than recomputed: the underlying counts cube
+    is ~47 MB and the mask has to be rebuilt to match the production fit, which
+    is not something to repeat on every figure rebuild. See
+    results/make_pixel_occupancy.py, which also records why the mask choice is
+    pinned -- three plausible masks in that directory disagree by enough to move
+    peak-bin occupancy from 5.6% to 9.7%.
+    """
+    if not OCCUPANCY_TABLE.exists():
+        raise SystemExit(
+            f"missing {OCCUPANCY_TABLE} -- run:\n"
+            "  python Totani_reanalysis/results/make_pixel_occupancy.py")
+    a = np.genfromtxt(OCCUPANCY_TABLE, names=True, comments="#")
+    return dict(E=np.asarray(a["E_GeV"], float),
+                n_fit=np.asarray(a["n_fit"], float),
+                n_occ=np.asarray(a["n_occ"], float),
+                frac=np.asarray(a["occ_frac"], float))
+
+
+def fig23(outdir):
+    r"""Photon occupancy of the 0.125 deg fit region against energy.
+
+    Why the pixel-level fit keeps an exact Poisson likelihood rather than a
+    Gaussian one: occupancy falls by nearly four orders of magnitude across the
+    band, and the bins that constrain the halo are the sparse ones. At the
+    20.8 GeV peak only 5.6% of fitted pixels hold a photon, and in the top bin
+    80 pixels of 750,384 do. A Gaussian per-pixel error model would fail
+    exactly where the measurement is made.
+    """
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker as mticker
+
+    ctx = _occupancy_ctx()
+    E, frac, n_occ, n_fit = ctx["E"], ctx["frac"], ctx["n_occ"], ctx["n_fit"]
+    pct = 100.0 * frac
+
+    fig, ax = plt.subplots(figsize=_figsize(COL_W, 2.8))
+    _signal_band(ax)
+
+    col = plasma_color(0.45)
+    ax.plot(E, pct, "-", color=col, lw=SERIES_LW, marker="o", ms=SERIES_MS,
+            mfc=col, mec=col, mew=0.9, zorder=6)
+
+    # Log y, not linear: the series spans 81% to 0.011%, so on a linear axis
+    # every bin above ~35 GeV -- which is where the halo is measured -- would
+    # sit flat against zero and the whole point of the figure would be lost.
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(1.0, 1000.0)
+    ax.set_ylim(5e-3, 200.0)
+    ax.set_xlabel(XLAB)
+    # Short label: a rotated label's LENGTH runs along the y axis, and at slide
+    # type size "pixels containing a photon [%]" was longer than the panel is
+    # tall and lost its closing bracket off the top of the canvas.
+    ax.set_ylabel("occupied pixels [%]")
+    ax.xaxis.set_major_locator(mticker.LogLocator(base=10.0, numticks=4))
+    ax.tick_params(direction="in", which="both", top=True, right=False)
+    ax.grid(alpha=0.13, which="both")
+
+    # Right-hand axis in absolute pixels. n_fit is the same 750,384 in every
+    # bin, so this is an exact relabelling of the same data rather than a
+    # second series -- it just answers "how many pixels is that" directly.
+    npix = float(n_fit[0])
+    axr = ax.twinx()
+    axr.set_yscale("log")
+    axr.set_ylim(ax.get_ylim()[0] / 100.0 * npix, ax.get_ylim()[1] / 100.0 * npix)
+    axr.set_ylabel(f"occupied pixels of {npix:,.0f}")
+    axr.tick_params(direction="in", which="both")
+
+    # Label the two bins the text quotes, and nothing else: at slide type size
+    # a callout per bin is unreadable, and these are the two that carry the
+    # argument.
+    # Leader lines, not bare text: both callouts sit off the curve to stay clear
+    # of it, and without a leader the eye has nothing tying "5.6%" to the bin it
+    # describes -- on a log axis spanning four decades a floating label can
+    # plausibly belong to any of three points.
+    _lead = dict(textcoords="offset points", fontsize=ANNOT_FS,
+                 color=_ink("0.25"), zorder=20,
+                 arrowprops=dict(arrowstyle="-", color=_ink("0.45"), lw=0.7,
+                                 shrinkA=0.0, shrinkB=3.0))
+    k_pk = int(np.argmin(np.abs(E - 20.8)))
+    # One decimal on the energy: the peak bin is 20.76 GeV and "%.0f" rounded
+    # it to 21, which does not match the 20.8 GeV quoted everywhere else.
+    # Both callouts go ABOVE-RIGHT / LEFT-ALONG rather than up-left. The curve
+    # is monotonically falling, so up-left of any point is where the curve
+    # itself lives: the first placement ran both leaders along the curve for
+    # most of their length and they read as part of it.
+    ax.annotate(f"{pct[k_pk]:.1f}% at {E[k_pk]:.1f} GeV",
+                xy=(E[k_pk], pct[k_pk]), xytext=(14, 24),
+                ha="left", va="bottom", **_lead)
+    # Horizontal, at the last point's own height: everything to its left at
+    # this level is empty, so the leader crosses nothing.
+    ax.annotate(f"{pct[-1]:.3f}%  ({n_occ[-1]:.0f} of {npix:,.0f})",
+                xy=(E[-1], pct[-1]), xytext=(-16, 0),
+                ha="right", va="center", **_lead)
+
+    fig.tight_layout()
+    print("  occupancy: " + ", ".join(
+        f"{e:.1f}GeV={p:.3g}%" for e, p in zip(E, pct)))
+    return _save(fig, outdir, "f_pixel_occupancy")
+
+
+def _iem_grid_ctx():
+    """Baseline halo plus the 14 physically varied GALPROP models.
+
+    The grid members are the `diffuse_grid_bubbles` group, i.e. the fourteen
+    Ackermann et al. (2012) models each refit with the Fermi-bubble templates
+    RE-EXTRACTED against that model. The baseline-bubble refits are deliberately
+    not used: bubble templates are residual-derived and inherit the diffuse
+    model they were pulled from, so pairing a grid model with baseline bubbles
+    is not internally consistent and widens the envelope for a reason that has
+    nothing to do with propagation physics.
+    """
+    ctx = _systematics_context()
+    names = [r["name"] for r in ctx["rows"] if r["group"] == "diffuse_grid_bubbles"]
+    series = []
+    for n in names:
+        s = _variant_halo(n)
+        if s is not None:
+            series.append((n, s[0], s[1]))
+    if not series:
+        raise SystemExit("no IEM-grid variants found -- run propagate_systematics.py")
+    h = halo(6, with_disk=False)
+    return dict(names=[n for n, _E, _y in series],
+                E=series[0][1],
+                M=np.vstack([y for _n, _E, y in series]),
+                base_E=np.asarray(h.E_bins_GeV, float),
+                base=np.asarray(h.phi, float),
+                base_lo=np.asarray(h.phi_err_lo, float),
+                base_hi=np.asarray(h.phi_err_hi, float))
+
+
+def fig24(outdir):
+    r"""Halo spectrum across the 14 physically varied GALPROP models.
+
+    Diffuse-physics test: varying the diffuse PHYSICS -- cosmic-ray
+    source distribution, propagation halo height, radial boundary, spin
+    temperature, dust cut -- moves the halo by a few per cent, not by the
+    factor of several that the template-COMPOSITION variants produce. The
+    envelope is the figure's whole argument, so it is drawn as a band with the
+    fourteen members visible inside it rather than as fourteen legend entries.
+    """
+    import matplotlib.pyplot as plt
+
+    ctx = _iem_grid_ctx()
+    E, M = ctx["E"], ctx["M"]
+    lo, hi = np.nanmin(M, axis=0), np.nanmax(M, axis=0)
+
+    fig, ax = plt.subplots(figsize=_figsize(COL_W, 2.8))
+    _signal_band(ax)
+    ax.axhline(0.0, color=_ink("0.5"), lw=GUIDE_LW, ls=":", zorder=1)
+
+    band_col = plasma_color(0.45)
+    ax.fill_between(E, lo, hi, color=band_col, alpha=0.30, lw=0.8,
+                    edgecolor=band_col, zorder=3,
+                    label=f"{len(ctx['names'])} IEM models")
+    # The members inside the band, unlabelled: fourteen legend entries would
+    # bury the two that matter, but drawing them shows the envelope is densely
+    # populated rather than set by two outliers.
+    for row in M:
+        ax.plot(E, row, "-", color=band_col, lw=0.6, alpha=0.55, zorder=4)
+
+    ax.errorbar(ctx["base_E"], ctx["base"],
+                yerr=np.vstack([ctx["base_lo"], ctx["base_hi"]]),
+                marker="o", ms=4.0 if not _SLIDE_STYLE else SERIES_MS,
+                ls="none", color=_ink("k"), ecolor=_ink("k"),
+                mfc=_ink("k") if _SLIDE_STYLE else _ink("white"), mec=_ink("k"),
+                mew=1.0, elinewidth=0.85, capsize=2.0, zorder=8,
+                label="baseline")
+
+    ax.set_xscale("log")
+    ax.set_xlim(1.0, 1000.0)
+    ax.set_xlabel(XLAB)
+    ax.set_ylabel(" ")  # reserve the gutter; real label drawn stacked below
+    stacked_ylabel(ax, YLAB_MAIN, YLAB_UNITS, x=-0.17, dx=0.055, y=0.5)
+    _mathtext_sci_axis(ax, "y")
+    ax.tick_params(direction="in", which="both", top=True, right=True)
+    ax.grid(alpha=0.13, which="both")
+
+    # The headline number, computed rather than quoted: band-summed halo
+    # normalisation of each model relative to baseline, over the signal band.
+    m = (E >= HALO_BAND[0]) & (E <= HALO_BAND[1])
+    base_on_E = np.interp(E, ctx["base_E"], ctx["base"])
+    tot_base = np.nansum(base_on_E[m])
+    ratios = np.nansum(M[:, m], axis=1) / tot_base
+    # Bottom-right, not top-left: the legend already owns the top of the panel
+    # and the two boxes overprinted there. Every trace is well above the axis
+    # floor beyond ~50 GeV, so this corner is clear in both styles.
+    # "to", not "--": this is mathtext, not LaTeX, so an en-dash written as --
+    # renders as two literal hyphens.
+    # Legend in the bottom-right corner the statistic used to occupy, but in
+    # ONE ROW. Stacked, its two entries reached ~0.30 in axes fractions and
+    # covered the 300-800 GeV points: unlike the statistic it replaced, this
+    # curve does descend into that corner, so the space only fits something
+    # short. Side by side it clears the lowest trace.
+    _style_legend(ax.legend(loc="lower right", ncol=2, borderpad=0.32,
+                            columnspacing=1.0, handletextpad=0.45,
+                            handlelength=1.6,
+                            fontsize=max(ANNOT_FS - 0.5, 6.0), **LEGEND_KW))
+
+    # The statistic moves OUT of the axes, to a footnote strip under the panel.
+    # It is a summary of the whole figure rather than a label on any part of
+    # it, so inside the data area it was competing with the envelope for space
+    # no matter which corner it took.
+    # "to", not "--": this is mathtext, not LaTeX, so an en-dash written as --
+    # renders as two literal hyphens.
+    # Short: a footnote wider than the canvas is billed back as figure width by
+    # bbox_inches="tight", and the first wording took this figure from 4.16 to
+    # 6.50 in. The legend already says "14 IEM models", so the strip only has
+    # to carry the number.
+    foot = (f"signal band: $\\times${ratios.min():.2f} to "
+            f"{ratios.max():.2f} of baseline")
+    # Reserve the strip from the type size rather than a fixed fraction: the
+    # footnote is a fixed number of POINTS tall, so on the larger slide canvas
+    # a hard-coded rect either clips it or leaves a gap.
+    gap = 0.018
+    h_txt = ANNOT_FS * 1.7 / 72.0 / fig.get_figheight()
+    fig.tight_layout(rect=(0, h_txt + 2 * gap, 1, 1))
+    # Hang the footnote off the MEASURED bottom of the axes rather than the
+    # canvas floor. The reserved strip is sized from the type, but how far the
+    # x-axis label actually reaches into it varies with style, so anchoring at
+    # the floor left a visible gap on the slide.
+    fig.canvas.draw()
+    fig_h = fig.get_figheight() * fig.dpi
+    ax_bottom = ax.get_tightbbox(fig.canvas.get_renderer()).y0 / fig_h
+    fig.text(0.5, max(ax_bottom - h_txt - gap, gap * 0.5), foot,
+             ha="center", va="bottom", fontsize=ANNOT_FS, color=_ink("0.3"))
+    print(f"  IEM grid: {len(ctx['names'])} models, band-summed halo "
+          f"x{ratios.min():.3f}-{ratios.max():.3f} of baseline")
+    return _save(fig, outdir, "f_iem_grid_envelope")
+
+
+def fig25(outdir):
+    r"""Schematic: the cuspy NFW rho^2 sky against the 10 deg cellwise grid.
+
+    Why the pixel-level fit exists. The cellwise fit of Sec. II B compares a
+    cell-averaged template against cell-averaged counts, so any structure
+    inside a cell is discarded before the fit sees it.
+
+    Measured off this map rather than asserted: the rho^2 emissivity spans
+    x3.3 within the steepest cell the ROI actually fits (l in [0,10],
+    |b| in [10,20], the cell annotated here) and x32 across the fitted ROI as
+    a whole. An earlier draft of this docstring claimed "more than an order of
+    magnitude" within one cell; that is the ROI-wide figure, not the per-cell
+    one, and the cusp steep enough to give it lies inside the |b| < 10 disk cut
+    that this analysis never fits.
+
+    Schematic of the template geometry only -- no data, no fit -- drawn from
+    the same nfw_los the morphology fits use, so the profile shown is the
+    profile fitted.
+    """
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LogNorm
+
+    sys.path.insert(0, str(_HERE / "morphology"))
+    import plot_angular_profile_vs_models as morph
+
+    # 0.25 deg is plenty for a schematic and keeps the interpolation cheap; the
+    # point being made is about 10 deg cells, not about 0.125 deg pixels.
+    step = 0.25
+    l = np.arange(-60.0, 60.0 + step, step)
+    b = np.arange(-60.0, 60.0 + step, step)
+    L, B = np.meshgrid(l, b)
+    psi = np.rad2deg(np.arccos(np.clip(
+        np.cos(np.deg2rad(B)) * np.cos(np.deg2rad(L)), -1.0, 1.0)))
+    # nfw_los integrates along the line of sight for ONE psi at a time, so
+    # evaluate it on a 1D psi grid and interpolate onto the map rather than
+    # calling it ~230k times.
+    psi_grid = np.linspace(0.0, psi.max(), 400)
+    los_grid = np.array([morph.nfw_los(x, 2.0) for x in psi_grid])
+    img = np.interp(psi, psi_grid, los_grid)
+    img /= np.nanmax(img)
+
+    fig, ax = plt.subplots(figsize=_figsize(COL_W, 3.1))
+    # Scale the colour range to the FITTED ROI, not to the global peak. The
+    # cusp's true peak sits at psi = 0, inside the disk cut this analysis never
+    # fits, so normalising to it pushed the entire fitted region into the
+    # bottom decade of the ramp and the map read as flat navy.
+    roi = (np.abs(L) <= 60.0) & (np.abs(B) >= 10.0) & (np.abs(B) <= 60.0)
+    im = ax.imshow(img, origin="lower", extent=[l[0], l[-1], b[0], b[-1]],
+                   cmap="plasma", aspect="equal", interpolation="bilinear",
+                   norm=LogNorm(vmin=float(np.nanmin(img[roi])),
+                                vmax=float(np.nanmax(img[roi]))),
+                   zorder=1)
+
+    # EVERY overlay below is a literal colour, never _ink(). These sit on the
+    # colormap, not on the theme background, and the image is identical in both
+    # styles -- so _ink("white") resolving to the dark slide surface put black
+    # grid lines and black annotation on a dark map. Same reasoning as the
+    # covariance heatmap's cell text: contrast against the CELL, not the theme.
+    for x in np.arange(-60.0, 60.1, 10.0):
+        ax.axvline(x, color="white", lw=0.6, alpha=0.40, zorder=4)
+    for y in np.arange(-60.0, 60.1, 10.0):
+        ax.axhline(y, color="white", lw=0.6, alpha=0.40, zorder=4)
+
+    # The disk cut. The analysis never uses |b| < 10, so veiling it keeps the
+    # schematic honest about which cells are actually fitted -- without it the
+    # brightest part of the map is the part the ROI throws away.
+    ax.add_patch(plt.Rectangle((l[0], -10.0), l[-1] - l[0], 20.0,
+                               facecolor="white", alpha=0.60, lw=0, zorder=5))
+    ax.text(0.0, 0.0, "disk cut, $|b|<10\\degree$", ha="center", va="center",
+            fontsize=ANNOT_FS, color="black", zorder=6)
+
+    # Call out the steepest cell the ROI actually fits, and state the dynamic
+    # range inside it -- the number is the argument, so it is measured off the
+    # map here rather than asserted.
+    csel = (L >= 0.0) & (L < 10.0) & (B >= 10.0) & (B < 20.0)
+    ratio = float(np.nanmax(img[csel]) / np.nanmin(img[csel]))
+    ax.add_patch(plt.Rectangle((0.0, 10.0), 10.0, 10.0, fill=False,
+                               edgecolor="white", lw=1.6, zorder=7))
+    # Anchored inside the axes on the left: at the top right the label ran off
+    # the panel edge.
+    ax.annotate(f"steepest fitted\n$10\\degree$ cell: $\\times${ratio:.1f}",
+                xy=(0.0, 20.0), xytext=(-56.0, 34.0),
+                fontsize=ANNOT_FS, color="white", zorder=8,
+                ha="left", va="bottom",
+                arrowprops=dict(arrowstyle="-", color="white", lw=0.8))
+
+    ax.set_xlabel(r"$\ell$ [deg]")
+    ax.set_ylabel(r"$b$ [deg]")
+    ax.set_xticks(np.arange(-60, 61, 30))
+    ax.set_yticks(np.arange(-60, 61, 30))
+    ax.tick_params(direction="out", which="both", top=False, right=False)
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+    # Short label: a rotated colourbar label's length runs vertically, and the
+    # longer wording lost its closing bracket off the top of the canvas.
+    #
+    # No tick labels either: the map is normalised to an arbitrary scale, so
+    # "4 x 10^-4" is not a quantity anyone can use, and seven of them stacked
+    # up the bar was the busiest thing on the slide. Direction is the only
+    # information this bar carries.
+    cb.set_label(r"NFW $\rho^{2}$  (low $\rightarrow$ high)")
+    # Both tick sets. On a LogNorm colourbar the decade labels are MAJOR ticks
+    # but the 2/3/4/6 x 10^n labels are MINOR ones, so set_ticks([]) alone
+    # cleared the decades and left the rest of the ladder in place.
+    cb.ax.yaxis.set_ticks([])
+    cb.ax.yaxis.set_ticks([], minor=True)
+
+    fig.tight_layout()
+    print(f"  NFW rho^2 schematic: x{ratio:.1f} within the steepest fitted 10 deg cell")
+    return _save(fig, outdir, "f_nfw_cusp_vs_cells")
+
+
+def fig26(outdir):
+    r"""PPPC annihilation fits to the CELLWISE NFW-rho^2 halo, three channels.
+
+    The cellwise counterpart of fig3 (f_annih_bb_WW), which fits the same
+    spectra to the PIXELWISE halo. Same templates, same fitter, same errors --
+    only the halo spectrum differs -- so the two are directly comparable and
+    any shift in fitted mass is attributable to the cellwise/pixelwise
+    difference rather than to the spectral fit.
+
+    tau+tau- is included here where fig3 carries only bb and WW: it is the
+    channel Ref. [Totani2025] reports and the one our pixelwise fit does not
+    reproduce, so showing it against the cellwise spectrum -- the reproduction
+    of that analysis -- is where the comparison actually belongs.
+    """
+    panel = FIG8_PANELS[1]           # NFW-rho^2
+    h = load_halo_spectrum(cellwise_dir(int(panel["fig"])),
+                           nfw_label=panel["label"], central_stat="f_p50")
+    # 20 GeV floor, not fig3's 100: tau+tau- fits an order of magnitude below
+    # the hadronic channels (~70 GeV pixelwise), so a grid starting at 100
+    # would pin it against the lower edge and report a boundary value as a fit.
+    masses = np.geomspace(20.0, 4000.0, 200)
+    out, fits = _overlay_with_residual(
+        outdir, "f_annih_cellwise_rho2", h, ["bb", "WW", "tautau"],
+        decay=False, masses=masses,
+        # Short title: the panel label sits at the top left, and "cellwise
+        # NFW-$\rho^{2}$" ran right into the 20 GeV points.
+        title=r"cellwise $\rho^{2}$",
+        legend_loc="lower center",
+        legend_anchor=(0.5, 0.02),
+        # Two columns, not three: four entries across a single row made the
+        # legend far wider than the panel, and bbox_inches="tight" bills that
+        # back as figure width -- 6.94 in for a one-column figure.
+        legend_ncol=2,
+        # NOT the helper's "Pixelwise halo" default: these are the cellwise
+        # points, and the two spectra differ by ~20% in normalisation, so the
+        # default label would have been the most misleading thing on the plot.
+        data_label="Cellwise halo",
+    )
+    for ch, bf in fits.items():
+        m = bf["m_chi"]
+        edge = "  <-- AT GRID EDGE" if (m <= masses[1] or m >= masses[-2]) else ""
+        print(f"    cellwise annih {ch}: m_chi={m:.0f} GeV  "
+              f"chi2/ndof={bf['chi2'] / bf['ndof']:.2f}{edge}")
+    return out
+
+
 FIGS = {1: fig1, 2: fig2, 3: fig3, 4: fig4, 5: fig5, 6: fig6, 7: fig7, 8: fig8,
         # Standalone single-panel versions of the two-panel figures above.
         # The paired originals are unchanged; these draw the SAME panel
@@ -3406,14 +3991,19 @@ FIGS = {1: fig1, 2: fig2, 3: fig3, 4: fig4, 5: fig5, 6: fig6, 7: fig7, 8: fig8,
         16: fig16,  # hemisphere split    -> f_hemisphere_split
         17: fig17,  # injection nulls     -> f_injection_nulls
         18: fig18,  # disk in/out spectrum + lnL -> f_disk_spectrum_and_lnl
-        # Robustness-study figures (covariance / hard-IC injected population).
+        # Robustness figures (posterior covariance, injected electrons).
         19: fig19,  # posterior template covariance -> f_posterior_template_covariance
         20: fig20,  # hard-IC injected-population contest -> f_hardic_injected_population_contest
         # Honest-disclosure variant (b) of fig7; fig7 itself is variant (a).
         21: fig21,  # angular profile + hard-IC -> f_angular_profile_morphology_hardic
         # Same argument as fig20/fig21, in flux: what the injected
         # population recovers once the halo is taken out of the fit.
-        22: fig22}  # halo-removed hard-IC spectra -> f_hardic_nohalo_spectra
+        22: fig22,   # halo-removed hard-IC spectra -> f_hardic_nohalo_spectra
+        23: fig23,   # pixel photon occupancy vs energy -> f_pixel_occupancy
+        24: fig24,   # 14-model IEM grid halo envelope -> f_iem_grid_envelope
+        25: fig25,   # NFW cusp vs 10 deg cell grid -> f_nfw_cusp_vs_cells
+        26: fig26,   # cellwise rho^2 PPPC fits -> f_annih_cellwise_rho2
+        27: fig27}   # bulge-ISRF hard-IC halo-removed spectra -> f_hardic_nohalo_spectra_bulge
 
 
 def main(argv=None):

@@ -250,6 +250,43 @@ def fit_global_one_bin(
         options={"maxiter": max_iter, "ftol": 1e-14, "gtol": 1e-9},
     )
 
+    # ---- Retry ladder on optimiser failure (added 2026-09-04) ----------------
+    # L-BFGS-B can terminate ABNORMAL (line-search breakdown) in a sparse
+    # high-energy bin when one template's phi-space scale is tiny, and the
+    # returned point can sit deep in the negative-model region (seen: bin k11
+    # of hardic_bulge_burst_l, lnL = -1e20, 23k pixels with Cexp < 0). Only
+    # triggers when res.success is False, so converged bins are untouched.
+    # Each retry starts from theta_init (never from the bad point); the best
+    # finite lnL across all attempts wins.
+    if not res.success or not np.isfinite(res.fun):
+        attempts = [("L-BFGS-B", res)]
+        ladders = [
+            ("L-BFGS-B, maxls=100, looser ftol", dict(
+                method="L-BFGS-B", bounds=scipy_bounds,
+                options={"maxiter": max_iter, "ftol": 1e-12, "gtol": 1e-8, "maxls": 100})),
+            ("TNC", dict(
+                method="TNC", bounds=scipy_bounds,
+                options={"maxfun": max_iter * 10, "ftol": 1e-12, "xtol": 1e-12})),
+        ]
+        for name, kw in ladders:
+            try:
+                r2 = minimize(_nll_and_grad, x0=theta_init.copy(),
+                              args=(mu_pix, d_pix, cexp_floor), jac=True, **kw)
+            except Exception as exc:  # pragma: no cover
+                if verbosity >= 1:
+                    print(f"  retry [{name}] raised {exc!r}")
+                continue
+            attempts.append((name, r2))
+            if r2.success and np.isfinite(r2.fun):
+                break
+        finite = [(n, r) for n, r in attempts if np.isfinite(r.fun)]
+        if finite:
+            best_name, res = min(finite, key=lambda t: float(t[1].fun))
+            if verbosity >= 1:
+                print(f"  optimiser retry: using [{best_name}] "
+                      f"(success={res.success}, lnL={-float(res.fun):.3f}); "
+                      f"attempts: " + ", ".join(f"{n}:{-float(r.fun):.3g}" for n, r in attempts))
+
     theta_ml = res.x
     loglike_ml = -float(res.fun)
 
@@ -481,6 +518,15 @@ def main():
         help="Substrings identifying components allowed to go negative (default: nfw, fb_neg).",
     )
     ap.add_argument(
+        "--neg-floor",
+        type=float,
+        default=None,
+        help="Lower bound on the components named by --negative-keys. Default None "
+             "means -inf, the historical behaviour, and MUST be left alone when "
+             "reproducing published numbers. Set a finite value (e.g. -10) to stop "
+             "an unbounded runaway along a flat negative direction.",
+    )
+    ap.add_argument(
         "--iso-target-e2",
         type=float,
         default=1e-4,
@@ -507,6 +553,23 @@ def main():
         ),
     )
     ap.add_argument("--max-iter", type=int, default=5000, help="Max L-BFGS-B iterations.")
+    ap.add_argument(
+        "--init-values",
+        nargs="+",
+        default=None,
+        help=("Override the initial value of named components, as label=value "
+              "(e.g. --init-values hardic_bulge_burst_l=0.53). Combined with --fix-labels "
+              "this holds a component at a chosen physical normalisation. Added 2026-09-06."),
+    )
+    ap.add_argument(
+        "--init-scale-from-dir",
+        nargs=2,
+        metavar=("DIR", "SCALE"),
+        default=None,
+        help=("Start the free components at SCALE x their theta_ml in DIR/global_fit_kNN.npz (matching labels). "
+              "A different start of the same optimisation, to measure optimiser noise (injected-electron "
+              "test gate V2). Components named in --fix-labels keep their init. Added 2026-10-29."),
+    )
     ap.add_argument(
         "--fix-labels",
         nargs="+",
@@ -637,7 +700,11 @@ def main():
     # ------------------------------------------------------------------
     # Bounds (same Totani convention as run_mcmc.py)
     # ------------------------------------------------------------------
-    bnds_list = totani_bounds(labels, negative_keys=negative_keys)
+    neg_floor = -np.inf if getattr(args, "neg_floor", None) is None else float(args.neg_floor)
+    if np.isfinite(neg_floor):
+        vprint(1, f"  negative components floored at {neg_floor:g} "
+                  f"(non-default, do not use for published numbers)")
+    bnds_list = totani_bounds(labels, negative_keys=negative_keys, neg_lo=neg_floor)
     scipy_bnds = _to_scipy_bounds(bnds_list)
 
     # ------------------------------------------------------------------
@@ -689,6 +756,26 @@ def main():
             iso_target_E2=args.iso_target_e2,
             verbosity=verbosity,
         )
+
+        # ---- Optional init overrides (label=value) ----
+        if getattr(args, "init_values", None):
+            for spec in args.init_values:
+                lab_s, val_s = spec.split("=", 1)
+                for m, lab in enumerate(labels):
+                    if lab == lab_s:
+                        theta_init[m] = float(val_s)
+                        vprint(2, f"  init override: {lab} = {float(val_s):.4e}")
+
+        # ---- Optional restart from a previous fit's coefficients, scaled ----
+        if getattr(args, "init_scale_from_dir", None):
+            _d, _sc = args.init_scale_from_dir
+            _f = os.path.join(_d, f"global_fit_k{k:02d}.npz")
+            _z = np.load(_f, allow_pickle=True)
+            _prev = dict(zip([str(x) for x in _z["labels"]], np.asarray(_z["theta_ml"], float)))
+            _fixed = set(str(x).lower() for x in (args.fix_labels or []))
+            for m, lab in enumerate(labels):
+                if lab.lower() not in _fixed and lab in _prev:
+                    theta_init[m] = float(_sc) * _prev[lab]
 
         # ---- Fix selected components at their init value ----
         # Components in fix_labels are held at theta_init by tightening their

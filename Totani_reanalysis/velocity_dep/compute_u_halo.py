@@ -47,15 +47,19 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 from pathlib import Path
 
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
+if str(_HERE.parent) not in sys.path:
+    sys.path.insert(0, str(_HERE.parent))           # Totani_reanalysis, for core.astro_units
+from core.astro_units import GEV_CM3_TO_MSUN_KPC3  # noqa: E402  (16 Nov 2026, NOTES sec. 38)
 
 G = 4.30091e-6          # kpc (km/s)^2 / Msun
 C_KMS = 299_792.458
-GEVCM3_TO_MSUNKPC3 = 2.6358e7   # 1 GeV/cm^3 = 2.6358e7 Msun/kpc^3
+GEVCM3_TO_MSUNKPC3 = GEV_CM3_TO_MSUN_KPC3   # 1 GeV/cm^3 in Msun/kpc^3, from core/astro_units.py
 
 
 def gnfw_rho(r, rho_s, rs, gamma):

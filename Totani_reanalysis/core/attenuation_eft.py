@@ -37,8 +37,8 @@ r_sun       = 8.0            # kpc             — Sun–GC distance (Totani use
 r_vir       = 402.0          # kpc             — virial radius
 
 # Conversion factors
-MSUN_KPC3_TO_GEV_CM3 = 3.817e-8   # 1 M_sun/kpc^3 = 3.817e-8 GeV/cm^3
-KPC_TO_CM             = 3.0857e21  # 1 kpc in cm
+# Conversion factors: core/astro_units.py is the one definition (16 Nov 2026, NOTES sec. 38)
+from core.astro_units import MSUN_KPC3_TO_GEV_CM3, KPC_TO_CM  # noqa: E402
 
 rho_s_GeV = rho_s_tot * MSUN_KPC3_TO_GEV_CM3   # GeV/cm^3
 r_s_cm    = r_s_tot   * KPC_TO_CM               # cm

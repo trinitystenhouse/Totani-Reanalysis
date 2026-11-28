@@ -3,10 +3,11 @@ r"""
 build_hardic_template.py
 =========================
 CLI builder for the "hard inverse-Compton" (hardic) injected cosmic-ray
-population templates, a spectral-mimic alternative to the NFW-squared halo
-tested against Stenhouse, Ghag & Deppisch (arXiv:2607.08552).  See
-``hardic_physics.py`` for the physics (Syrovatskii burst/continuous/advected
-transport + full Klein-Nishina IC emission).
+population templates -- the injected cosmic-ray population test of Stenhouse, Ghag & Deppisch
+(arXiv:2607.08552).  See ``hardic_physics.py`` for the physics (Syrovatskii
+burst/continuous/advected transport + full Klein-Nishina IC emission) and
+the design note for the hard-IC templates (not distributed)
+for the design rationale this mirrors.
 
 Follows the same file-writing steps as the GIEM builder (this repo's
 established pattern for a non-GALPROP template, `build_giem_template.py`):
@@ -29,8 +30,8 @@ established pattern for a non-GALPROP template, `build_giem_template.py`):
        variant config if it is missing or stale, so step 6 is not a hard
        requirement for the fit to run, only for quick inspection.
 
-Morphology grid (lambda quoted at the 0.7 TeV reference, matching the
-paper's own convention)
+Morphology grid (scope doc sec 2.6; lambda quoted at the 0.7 TeV
+reference, matching the paper's own convention)
 --------------------------------------------------------------------------
     --variant burst_s   burst, lambda(0.7 TeV) ~= 1.5 kpc  (baseline transport)
     --variant burst_m   burst, lambda(0.7 TeV) ~= 3   kpc  (the critical case)
@@ -39,16 +40,21 @@ paper's own convention)
     --variant adv        burst_m + bipolar v_wind=300 km/s displacement (optional)
     --variant cmbonly_<tag>   any of the above, CMB-only ISRF bracket
                               (e.g. cmbonly_burst_m)
+    --variant bulge_<tag>     any of the above with the inverse-square bulge
+                              ISRF (hardic_physics.BULGE_FIELDS, added
+                              2026-09-04); U_eff evaluated at (R,z)=(0,2) kpc
+                              by default. Combine with --b-field-ug 3 for
+                              synchrotron losses (e.g. bulge_burst_m).
 
 burst_s reaches its target at the *baseline* D0 (galdef value); burst_m
 and burst_l exceed the loss-limited asymptote at baseline D0/U_eff and so
 require an automatic D0 boost -- `hardic_physics.calibrate_burst_age`
 computes and reports the required factor (also written to the FITS header
-as DBOOST).  This is an explicit, quantifiable and reportable physicality
-axis, not a bug: it is expected, and it is exactly what the naive
-Thomson-scale sizes for these morphologies anticipate -- reproducing the
-observed halo morphology with an injected leptonic population already
-requires generous transport.
+as DBOOST).  This is the "requires enhanced D... quantifiable and
+reportable" physicality axis from the design note (sec 5, point 3), not a
+bug: it is expected, and it is exactly what the naive Thomson-scale sizes
+quoted in the design note's sec 2.6 anticipate ("the injected-population scenario
+already requires generous transport").
 
 Usage
 -----
@@ -60,9 +66,9 @@ Usage
     python build_hardic_template.py --variant cmbonly_burst_m
 
     # fast/coarse grid for smoke-testing before a full-resolution build
-    # (full resolution -- the default -- is a ~200x200 (R,z) grid and
-    # matches "minutes of compute per template"; --fast trades accuracy
-    # for a <1 minute smoke test):
+    # (full resolution -- the default -- is the design note's ~200x200 (R,z)
+    # grid and matches "minutes of compute per template"; --fast trades
+    # accuracy for a <1 minute smoke test):
     python build_hardic_template.py --variant burst_s --fast
 
     # inspect the calibration (age, D0 boost, U_eff) without writing FITS:
@@ -75,10 +81,9 @@ Output (into ``fermi_data/totani/processed/templates/``):
 
 Registering a new template in the fit: add its label (``hardic_<tag>``,
 never containing "nfw"/"fb_neg"/"gas"/"ics"/"loopA"/"loopB" as a
-substring -- see ``verify_hardic_naming.py`` alongside this script, which
-tests exactly this) to a variant config's ``labels`` list and add
-``"hardic"`` to that config's ``psf_labels``.  See
-``mcmc/write_global_systematics_configs.py``'s
+substring -- see the naming-rules test in the design note, sec 3.3, and ``verify_hardic_naming.py`` alongside this script) to a
+variant config's ``labels`` list and add ``"hardic"`` to that config's
+``psf_labels``.  See ``mcmc/write_global_systematics_configs.py``'s
 ``cr_injection`` variant group and ``mcmc/configs/hardic/*.json`` for the
 configs this task added.
 """
@@ -122,16 +127,18 @@ BASE_MORPHOLOGIES = {
 def _parse_variant(variant: str):
     """Returns (tag, base_key, isrf_kind). tag is what goes into the FITS
     label hardic_<tag>; base_key indexes BASE_MORPHOLOGIES; isrf_kind is
-    'full' or 'cmb_only'."""
-    if variant.startswith("cmbonly_"):
-        base_key = variant[len("cmbonly_"):]
-        if base_key not in BASE_MORPHOLOGIES:
-            raise SystemExit(f"Unknown base morphology '{base_key}' in --variant {variant!r}")
-        return variant, base_key, "cmb_only"
+    'full', 'cmb_only' or 'bulge' (the 2026-09 inverse-square ISRF, see
+    hardic_physics.BULGE_FIELDS)."""
+    for prefix, kind in (("cmbonly_", "cmb_only"), ("bulge_", "bulge")):
+        if variant.startswith(prefix):
+            base_key = variant[len(prefix):]
+            if base_key not in BASE_MORPHOLOGIES:
+                raise SystemExit(f"Unknown base morphology '{base_key}' in --variant {variant!r}")
+            return variant, base_key, kind
     if variant not in BASE_MORPHOLOGIES:
         raise SystemExit(
             f"Unknown --variant {variant!r}. Choose one of "
-            f"{list(BASE_MORPHOLOGIES)} or 'cmbonly_<one of those>'."
+            f"{list(BASE_MORPHOLOGIES)}, 'cmbonly_<one of those>' or 'bulge_<one of those>'."
         )
     return variant, variant, "full"
 
@@ -153,7 +160,7 @@ def _make_ne_of_Ee(kind, Rg, Zg, *, Gamma_inj, Ec_gev, Q0_gev1, transport, b0_ge
     if kind == "adv":
         # Crude bipolar-outflow bracket (NOT a solved wind solution): the
         # burst Green's function is evaluated with z -> |z| - v_wind*t
-        # (see hardic_physics module docstring).
+        # (see hardic_physics module docstring / scope doc sec 2.2).
         Zeff = np.abs(Zg) - v_wind_kpc_per_s * t_s
 
         def ne_of_Ee(Ee_gev):
@@ -166,11 +173,18 @@ def _make_ne_of_Ee(kind, Rg, Zg, *, Gamma_inj, Ec_gev, Q0_gev1, transport, b0_ge
 def build(args) -> str:
     t_start = time.time()
     tag, base_key, isrf_kind = _parse_variant(args.variant)
+    if args.tag:
+        tag = args.tag  # label becomes hardic_<tag>; must obey the naming rules
     morph = BASE_MORPHOLOGIES[base_key]
-    fields = hp.CMB_ONLY_FIELDS if isrf_kind == "cmb_only" else hp.DEFAULT_FIELDS
+    fields = hp.ISRF_MODELS[isrf_kind]
+    if args.u_eff_r_kpc is None:
+        args.u_eff_r_kpc = 0.0 if isrf_kind == "bulge" else hp.R_SUN_KPC
+    if args.u_eff_z_kpc is None:
+        args.u_eff_z_kpc = 2.0 if isrf_kind == "bulge" else 0.0
 
     print(f"=== hardic template: variant={args.variant!r}  (tag=hardic_{tag}, "
-          f"kind={morph['kind']}, isrf={isrf_kind}) ===")
+          f"kind={morph['kind']}, isrf={isrf_kind}, B={args.b_field_ug} uG, "
+          f"U_eff@(R,z)=({args.u_eff_r_kpc},{args.u_eff_z_kpc}) kpc) ===")
 
     # ------------------------------------------------------------------
     # Grid + energies from the counts file (exact pipeline convention)
@@ -200,23 +214,51 @@ def build(args) -> str:
     Q0_gev1 = hp.q0_from_einj(args.einj_erg, Gamma_inj, Ec_gev)
 
     transport0 = hp.TransportParams(n_images=args.n_images)
+    U_B = hp.u_magnetic_ev_cm3(args.b_field_ug)
     if args.u_eff_ev is not None:
         U_eff = float(args.u_eff_ev)
     else:
-        U_eff = hp.effective_u_eff(E_ref_gev=700.0, fields=hp.DEFAULT_FIELDS)
-        # NOTE: U_eff (and hence transport/loss physics) always uses the
-        # FULL ISRF, even for the cmbonly_* emission bracket -- see the
-        # module docstring's discussion of why the CMB-only bracket must
-        # be ISRF-independent in *both* loss rate and emission kernel to
-        # be a meaningful sensitivity check. Pass --u-eff-ev to override.
+        # Loss rate: legacy ('full', 'cmb_only') variants evaluate U_eff at
+        # the solar neighbourhood (R_sun, 0) as in the paper's v2 templates;
+        # 'bulge' variants use the bulge ISRF at (--u-eff-r-kpc,
+        # --u-eff-z-kpc), default (0, 2) kpc, i.e. the region the ROI
+        # electrons actually traverse.  Override either with the flags.
+        loss_fields = hp.BULGE_FIELDS if isrf_kind == "bulge" else hp.DEFAULT_FIELDS
         if isrf_kind == "cmb_only" and args.cmb_only_transport:
-            U_eff = hp.effective_u_eff(E_ref_gev=700.0, fields=hp.CMB_ONLY_FIELDS)
+            # see module docstring: the CMB-only bracket must be ISRF-
+            # independent in both loss rate and emission kernel.
+            loss_fields = hp.CMB_ONLY_FIELDS
+        R_u, z_u = args.u_eff_r_kpc, args.u_eff_z_kpc
+        U_eff = hp.effective_u_eff(E_ref_gev=700.0, R_kpc=R_u, z_kpc=z_u, fields=loss_fields)
+        U_eff += U_B  # synchrotron: Thomson form, eta = 1
     b0 = hp.b0_from_ueff(U_eff)
-    print(f"  U_eff = {U_eff:.4f} eV/cm^3  ->  b0 = {b0:.4e} GeV^-1 s^-1  "
+    print(f"  U_eff = {U_eff:.4f} eV/cm^3 (incl. U_B = {U_B:.4f})  ->  b0 = {b0:.4e} GeV^-1 s^-1  "
           f"(t_cool(0.7 TeV) = {1.0/(b0*700.0)/hp.MYR_S:.4f} Myr)")
 
     lambda_target = morph["lambda_target_kpc"]
-    calib = hp.calibrate_burst_age(lambda_target, transport=transport0, b0_gev1_s1=b0)
+    if args.age_myr is not None:
+        # Fixed-age mode (2026-09-05 age/index scan): the burst age is set
+        # directly, D0 stays at the galdef value times --d0-scale (default 1,
+        # no boost), and lambda(0.7 TeV) is whatever those imply. This frees
+        # the cooling break, i.e. where the IC bump lands, which the
+        # lambda-calibrated morphologies fix implicitly. Reported lambda uses
+        # the same closed form as the calibration.
+        t_fixed = float(args.age_myr) * hp.MYR_S
+        tr_fixed = hp.TransportParams(D0_cm2_s=transport0.D0_cm2_s * args.d0_scale,
+                                      R_br_gv=transport0.R_br_gv, delta=transport0.delta,
+                                      z_h_kpc=transport0.z_h_kpc, n_images=transport0.n_images)
+        lam_fixed = float(np.sqrt(hp.lambda_squared_cm2(700.0, t_fixed, tr_fixed, b0)) / hp.KPC_CM)
+        t_cool_700 = 1.0 / (b0 * 700.0)
+        lam_max = float(np.sqrt(hp.lambda_squared_cm2(700.0, t_cool_700 * (1 - 1e-9), tr_fixed, b0)) / hp.KPC_CM)
+        calib = hp.MorphologyCalibration(t_s=t_fixed, d0_scale=float(args.d0_scale),
+                                         lambda_target_kpc=float("nan"),
+                                         lambda_achieved_kpc=lam_fixed, lambda_max_kpc=lam_max)
+        E_break_gev = 1.0 / (b0 * t_fixed)
+        print(f"  Fixed age t = {args.age_myr} Myr (D0_scale = {args.d0_scale}): "
+              f"lambda(0.7 TeV) = {lam_fixed:.3f} kpc (loss-limited max {lam_max:.3f}); "
+              f"cooling break E_e = 1/(b0 t) = {E_break_gev:.1f} GeV")
+    else:
+        calib = hp.calibrate_burst_age(lambda_target, transport=transport0, b0_gev1_s1=b0)
     print(f"  Calibration @ 0.7 TeV for lambda_target={lambda_target} kpc: "
           f"t = {calib.t_s/hp.MYR_S:.4f} Myr, D0_scale = {calib.d0_scale:.3f}, "
           f"lambda_achieved = {calib.lambda_achieved_kpc:.3f} kpc "
@@ -225,8 +267,7 @@ def build(args) -> str:
         print(f"  NOTE: target exceeds the baseline loss-limited asymptote "
               f"({calib.lambda_max_kpc/calib.d0_scale**0.5:.3f} kpc @ D0_scale=1); "
               f"D0 boosted by a factor {calib.d0_scale:.2f} to reach it "
-              f"(physicality flag -- an enhanced diffusion coefficient is "
-              f"required for this morphology).")
+              f"(physicality flag -- see scope doc sec 5).")
 
     transport = hp.TransportParams(
         D0_cm2_s=transport0.D0_cm2_s * calib.d0_scale,
@@ -301,10 +342,17 @@ def build(args) -> str:
     hdr_out = hdr.copy()
     hdr_out["HCVARIAN"] = (str(args.variant), "hardic template variant")
     hdr_out["HCKIND"] = (str(morph["kind"]), "burst | cont | adv")
-    hdr_out["HCISRF"] = (str(isrf_kind), "full | cmb_only")
+    hdr_out["HCISRF"] = (str(isrf_kind), "full | cmb_only | bulge")
+    hdr_out["HCBFLD"] = (float(args.b_field_ug), "B field for synchrotron losses [uG]")
+    hdr_out["HCUEFF"] = (float(U_eff), "U_eff used for b0 [eV cm^-3]")
+    hdr_out["HCUEFFR"] = (float(args.u_eff_r_kpc), "R at which U_eff evaluated [kpc]")
+    hdr_out["HCUEFFZ"] = (float(args.u_eff_z_kpc), "z at which U_eff evaluated [kpc]")
     hdr_out["HCLAMTGT"] = (float(lambda_target), "target lambda(0.7 TeV) [kpc]")
     hdr_out["HCLAMACH"] = (float(calib.lambda_achieved_kpc), "achieved lambda(0.7 TeV) [kpc]")
     hdr_out["HCTAGE"] = (float(calib.t_s / hp.MYR_S), "burst age [Myr]")
+    hdr_out["HCGAMMA"] = (float(Gamma_inj), "injection spectral index")
+    hdr_out["HCECTEV"] = (float(args.ec_tev), "injection cutoff [TeV]")
+    hdr_out["HCFIXAGE"] = (bool(args.age_myr is not None), "age fixed (True) or lambda-calibrated")
     hdr_out["DBOOST"] = (float(calib.d0_scale), "D0 boost factor applied (1.0 = none)")
     hdr_out["HCUEFF"] = (float(U_eff), "effective ISRF energy density used for losses [eV/cm3]")
     hdr_out["HCGAMMA"] = (float(Gamma_inj), "injection spectral index")
@@ -349,6 +397,22 @@ def main():
     ap.add_argument("--u-eff-ev", type=float, default=None,
                     help="Override the KN-weighted effective ISRF energy density [eV/cm^3] "
                          "used for the transport/loss rate (default: computed).")
+    ap.add_argument("--age-myr", type=float, default=None,
+                    help="Fixed burst age [Myr]; bypasses the lambda calibration and uses "
+                         "baseline D0 x --d0-scale. Burst morphologies only. (age/index scan)")
+    ap.add_argument("--d0-scale", type=float, default=1.0,
+                    help="D0 multiplier used with --age-myr (default 1, no boost).")
+    ap.add_argument("--tag", type=str, default=None,
+                    help="Override the output tag (files hardic_<tag>_*.fits, label hardic_<tag>).")
+    ap.add_argument("--b-field-ug", type=float, default=0.0,
+                    help="Magnetic field [uG] for synchrotron losses, added to U_eff as "
+                         "B^2/8pi (default 0 = legacy, no synchrotron; 3-5 is realistic).")
+    ap.add_argument("--u-eff-r-kpc", type=float, default=None,
+                    help="R [kpc] at which U_eff is evaluated (default: R_sun for legacy "
+                         "variants, 0 for bulge_* variants).")
+    ap.add_argument("--u-eff-z-kpc", type=float, default=None,
+                    help="z [kpc] at which U_eff is evaluated (default: 0 for legacy "
+                         "variants, 2 for bulge_* variants).")
     ap.add_argument("--cmb-only-transport", default=True, action=argparse.BooleanOptionalAction,
                     help="For --variant cmbonly_*, also use the CMB-only U_eff for the "
                          "loss rate (default: yes -- see module docstring on why this "

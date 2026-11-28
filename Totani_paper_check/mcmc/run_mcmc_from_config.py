@@ -476,6 +476,10 @@ def _build_argv_from_structured(cfg: Dict[str, Any], *, cfg_dir: str) -> List[st
     if negative_keys is not None:
         if not isinstance(negative_keys, list):
             raise SystemExit("Config key 'negative_keys' must be a list")
+        if not negative_keys:
+            # An empty list would emit a bare --negative-keys (nargs="+"), which argparse rejects inside the worker
+            # and the job then hangs until h_rt (seen 29-30 Oct on every no-halo Cholis/GIEM fit). Fail fast instead.
+            raise SystemExit("Config key 'negative_keys' is empty: use a key that matches no label, e.g. [\"fb_neg\"]")
         argv.append("--negative-keys")
         argv.extend([str(x) for x in negative_keys])
 

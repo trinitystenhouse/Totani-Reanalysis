@@ -366,6 +366,12 @@ def pppc_dnde_from_table(
         ) from exc
 
     E_bins = np.asarray(E_bins, dtype=float)
+    # Electroweak-doublet mixture (Nomura & Totani 2026, arXiv:2604.05016):
+    # scalar inert doublet annihilates W+W- : ZZ = 2 : 1. Added 2026-09-06 so
+    # the halo fit can be run with that channel mix for comparison with WW.
+    if str(channel).strip().lower().replace("_", "").replace("-", "") in ("wwzz", "ewdoublet", "doublet"):
+        return (2.0 / 3.0) * pppc_dnde_from_table(E_bins, m_ann_GeV, channel="WW", table_path=table_path) \
+             + (1.0 / 3.0) * pppc_dnde_from_table(E_bins, m_ann_GeV, channel="ZZ", table_path=table_path)
     path = Path(table_path) if table_path is not None else default_pppc_gamma_table_path()
     if not path.exists():
         raise FileNotFoundError(
@@ -481,13 +487,12 @@ def smooth_nfw_sigma_v_from_norm(
 
     Returns <sigma v> in cm^3 s^-1.
     """
-    MSUN_KPC3_TO_GEV_CM3 = 3.817e-8
-    KPC_TO_CM = 3.0857e21
-    J_pole_GeV2_cm5 = (
-        float(J_pole_Msun2_kpc5)
-        * MSUN_KPC3_TO_GEV_CM3**2
-        * KPC_TO_CM
-    )
+    # The conversion lives in core/astro_units.py (fixed 16 Nov 2026, NOTES sec. 38).
+    try:
+        from core.astro_units import j_msun2_kpc5_to_gev2_cm5
+    except ImportError:                                  # imported with core/ itself on sys.path
+        from astro_units import j_msun2_kpc5_to_gev2_cm5
+    J_pole_GeV2_cm5 = j_msun2_kpc5_to_gev2_cm5(J_pole_Msun2_kpc5)
     return float(fitted_norm) * 8.0 * np.pi * float(m_ann_GeV)**2 / (
         1000.0 * J_pole_GeV2_cm5
     )

@@ -2,7 +2,7 @@
 r"""
 Flux tables for the hard-IC "C" runs: injected population fitted with the halo REMOVED.
 
-mcmc/hardic_only/<tag>/ holds the fits in which the NFW halo is
+injected-electron (hard-IC) test. mcmc/hardic_only/<tag>/ holds the fits in which the NFW halo is
 taken out of the template stack and the hard-IC component is left free to absorb
 the 20 GeV excess on its own. Those runs deliberately carry no flux table: the
 manifest-driven tabulators (figures/plot_global_systematics.py,
@@ -47,7 +47,8 @@ _REPO = _REANALYSIS.parent
 sys.path.insert(0, str(_REPO / "shared"))
 sys.path.insert(0, str(_REPO))
 
-TAGS = ["burst_s", "burst_m", "burst_l", "cont", "adv", "cmbonly_burst_m"]
+TAGS = ["burst_s", "burst_m", "burst_l", "cont", "adv", "cmbonly_burst_m",
+        "bulge_burst_m", "bulge_burst_l", "scan_t3_g22", "scan_t10_g22"]
 DATA = _REPO / "fermi_data" / "totani" / "processed"
 OUT = _REANALYSIS / "figures" / "plots_hardic_only"
 BASELINE_DIR = _REANALYSIS / "mcmc" / "fit_results" / "quick_global" / "global_fit_results_fig6"

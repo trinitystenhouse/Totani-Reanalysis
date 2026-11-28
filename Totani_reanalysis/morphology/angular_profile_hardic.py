@@ -2,7 +2,7 @@
 """
 Angular-profile morphology test including the hard-IC injected-population templates.
 
-The existing angular-profile test
+injected-electron (hard-IC) test. The existing angular-profile test
 (`plot_angular_profile_vs_models.py`) asks a model-independent question: taking the
 NO-HALO global fit residual, which morphology describes its run with angle from the
 Galactic Centre? It compares NFW rho^2 / rho^1 / rho^2.5 against isotropic.
@@ -33,7 +33,14 @@ _REPO = _REANALYSIS.parent
 NBINS = 13
 COUNTS = _REPO / "fermi_data" / "totani" / "processed" / "counts_ccube_1000to1000000.fits"
 TEMPLATES = _REPO / "fermi_data" / "totani" / "processed" / "templates"
-FITDIR = _REANALYSIS / "mcmc" / "fit_results" / "quick_global" / "global_fit_results_fig4"
+# 2026-09-04: default residual is now the PIXELWISE MCMC one, the same residual
+# plot_angular_profile_vs_models.py uses and the one the paper's chi2/nu (7.0 /
+# 4.9 / 15.2 / 29.1, cmbonly 4.88, burst_l 5.09) are computed on. The old
+# quick_global deterministic residual gives 7.09 / 5.06 / 15.39 / 28.80 and was
+# briefly and wrongly in the text (halo-excess-paper skill Sec. 11).
+FITDIR = (_REANALYSIS / "mcmc" / "fit_results" / "pixelwise_mcmc"
+          / "pixelwise_mcmc_results_fig4_resid")
+FITDIR_DETERMINISTIC = _REANALYSIS / "mcmc" / "fit_results" / "quick_global" / "global_fit_results_fig4"
 
 RS, R0, RVIR = 21.0, 8.0, 402.0
 HARDIC_TAGS = ["burst_s", "burst_m", "burst_l", "cont", "adv", "cmbonly_burst_m"]
@@ -130,6 +137,9 @@ def main(argv=None):
     ap.add_argument("--fitdir", type=Path, default=FITDIR)
     ap.add_argument("--no-psf", action="store_true",
                     help="use the un-convolved template cube instead of the PSF-folded one")
+    ap.add_argument("--tags", nargs="+", default=list(HARDIC_TAGS),
+                    help="hard-IC template tags to test (default: the paper's six). "
+                         "Add bulge_burst_m bulge_burst_l for the 2026-09 ISRF rebuild.")
     ap.add_argument("--outfile", type=Path,
                     default=_REANALYSIS / "results" / "posterior-covariance"
                     / "angular_profile_hardic.txt")
@@ -153,7 +163,7 @@ def main(argv=None):
 
     # --- hard-IC morphologies ---
     missing = []
-    for tag in HARDIC_TAGS:
+    for tag in args.tags:
         band = hardic_band_map(tag, bins, psf=not args.no_psf)
         if band is None:
             missing.append(tag)

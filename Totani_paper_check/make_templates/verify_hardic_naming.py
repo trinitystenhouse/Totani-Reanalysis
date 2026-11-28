@@ -2,9 +2,9 @@
 r"""
 verify_hardic_naming.py
 ========================
-Stand-alone safety test for the hardic_<tag> label family (hard
-inverse-Compton injected-population templates).  Run this before wiring a
-new hardic label into any fit config.
+Stand-alone safety test for the hardic_<tag> label family (hard inverse-Compton
+templates).  Run this before wiring a new hardic
+label into any fit config.
 
 Why this exists
 ----------------
@@ -17,8 +17,8 @@ label that happens to *contain* ``"nfw"`` or ``"fb_neg"`` would silently
 become sign-unconstrained (able to absorb flux like the halo, defeating
 the whole point of the test); a label containing ``"gas"``, ``"ics"``,
 ``"loopA"`` or ``"loopB"`` would be silently swept into the *wrong*
-PSF-convolution group.  This is the single most dangerous failure mode for
-a new template label in this pipeline, so it gets its own explicit,
+PSF-convolution group.  Per the design note (sec 3.3), this is "the single
+most dangerous failure mode" for this task, so it gets its own explicit,
 re-runnable test rather than a one-off manual check.
 
 This script re-implements the exact matching logic of both call sites
@@ -43,11 +43,12 @@ import sys
 HARDIC_TAGS = ["burst_s", "burst_m", "burst_l", "cont", "adv", "cmbonly_burst_m"]
 HARDIC_LABELS = [f"hardic_{tag}" for tag in HARDIC_TAGS]
 
-# Matchers actually used by the pipeline (verified directly from the source):
+# Matchers actually used by the pipeline (verified against the cited
+# lines in the design note / read directly from the source in this task):
 NEGATIVE_KEYS = ["nfw", "fb_neg"]  # mcmc_helper.py:totani_bounds default;
                                     # gce_global_base.json; run_global_fit.py
 BASELINE_PSF_SELECTORS = ["nfw", "gas", "ics", "loopA", "loopB"]  # gce_global_base.json
-HARDIC_PSF_SELECTORS = BASELINE_PSF_SELECTORS + ["hardic"]  # what the
+HARDIC_PSF_SELECTORS = BASELINE_PSF_SELECTORS + ["hardic"]  # what this task's
                                                               # cr_injection variants use
 EXACT_INIT_KEYS = ["ps", "gas", "ics", "iso", "isotropic", "point_sources", "pointsources"]
 # _build_global_init / totani_init_from_mu_counts match these keys by
@@ -72,7 +73,7 @@ def check_label(label: str, verbose: bool) -> list:
     if neg_hits:
         failures.append(
             f"'{label}' matches negative_keys {neg_hits} -> would become "
-            f"SIGN-UNCONSTRAINED (hardic must be positive-only by construction)"
+            f"SIGN-UNCONSTRAINED (violates scope doc sec 3.4: hardic must be positive-only)"
         )
     elif verbose:
         print(f"  [OK] '{label}' does not match negative_keys {NEGATIVE_KEYS}")
@@ -82,7 +83,7 @@ def check_label(label: str, verbose: bool) -> list:
         failures.append(
             f"'{label}' matches the BASELINE psf_labels selectors {baseline_psf_hits} "
             f"even before 'hardic' is added -- would be auto-PSF-selected regardless "
-            f"of intent (confusing at minimum)"
+            f"of intent (confusing at minimum; scope doc sec 3.3)"
         )
     elif verbose:
         print(f"  [OK] '{label}' does not match baseline psf_labels {BASELINE_PSF_SELECTORS}")
@@ -100,7 +101,7 @@ def check_label(label: str, verbose: bool) -> list:
     if label.lower() in [k.lower() for k in EXACT_INIT_KEYS]:
         failures.append(
             f"'{label}' EXACTLY equals an init key in {EXACT_INIT_KEYS} -- would start "
-            f"at theta=1 instead of theta=0 (would start from the wrong initial value)"
+            f"at theta=1 instead of theta=0 (violates scope doc sec 3.3 exact-match note)"
         )
     elif verbose:
         print(f"  [OK] '{label}' does not exactly equal any exact-match init key")

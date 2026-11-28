@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-Make the global Fig. 6 PPPC comparison figures for the paper plotting style.
+Make the global Fig. 6 PPPC comparison figures for the paper style.
 
 Outputs, by default:
 

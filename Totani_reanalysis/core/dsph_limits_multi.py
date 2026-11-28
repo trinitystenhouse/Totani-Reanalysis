@@ -59,6 +59,16 @@ _MCDANIEL_FILES = {
     "tautau": _MCDANIEL_DIR / "dsph_upper_limits_tau_Jprior.csv",
 }
 
+# --- Circiello 2026 s-wave tables -------------------------------------------
+# Rebuilt from the per-dSph TS profiles of the figshare release by
+# systematics/build_circiello_limits.py; the release publishes no limit curve.
+# bb and tautau only, exactly as for McDaniel: WW falls back to Hoof, and that
+# fallback must be stated in any text that quotes a WW number on this source.
+_CIRCIELLO_FILES = {
+    "bb": _DATA_DIR / "circiello2026_bb.txt",
+    "tautau": _DATA_DIR / "circiello2026_tautau.txt",
+}
+
 # --- Boddy 2019 velocity-dependent tables (produced by extract_boddy_limits) -
 # Filename convention: boddy2019_<wave>_<channel>.txt
 _BODDY_WAVES = {
@@ -85,6 +95,11 @@ _SOURCE_LABELS = {
         "McDaniel et al. 2024 stacked dSph s-wave limits "
         "(arXiv:2311.04982; figshare 24058650; Hoof fallback where absent)"
     ),
+    "circiello": (
+        "Circiello et al. 2026 stacked dSph s-wave limits, rebuilt here from "
+        "the published per-dSph TS profiles (ApJL 1004, L33; arXiv:2605.25586; "
+        "figshare 10.6084/m9.figshare.32304966; Hoof fallback where absent)"
+    ),
     "boddy_swave": "Boddy et al. 2019 s-wave effective-J dSph limits (arXiv:1909.13197)",
     "boddy_pwave": "Boddy et al. 2019 p-wave (sigma v ~ v^2) dSph limits (arXiv:1909.13197)",
     "boddy_dwave": "Boddy et al. 2019 d-wave (sigma v ~ v^4) dSph limits (arXiv:1909.13197)",
@@ -94,6 +109,7 @@ _SOURCE_LABELS = {
 DSph_LIMIT_SOURCES = (
     "hoof",
     "mcdaniel",
+    "circiello",
     "boddy_swave",
     "boddy_pwave",
     "boddy_dwave",
@@ -108,6 +124,8 @@ def normalise_ann_channel(channel: str) -> str:
     key = str(channel).strip().lower().replace("+", "").replace("-", "").replace("_", "")
     if key in ("ww", "w"):
         return "WW"
+    if key in ("wwzz", "ewdoublet", "doublet"):
+        return "WWZZ"
     if key in ("bb", "bbar", "bbbar", "b"):
         return "bb"
     if key in ("tautau", "tau", "tauplustau", "tauplustauminus"):
@@ -123,6 +141,8 @@ def normalise_limit_source(source: str = "hoof") -> str:
         "hoof_et_al": "hoof",
         "mcdaniel2024": "mcdaniel",
         "mcdaniel_dwarfs": "mcdaniel",
+        "circiello2026": "circiello",
+        "legacy_update": "circiello",
         "boddy": "boddy_swave",
         "boddy2019": "boddy_swave",
         "boddy_s": "boddy_swave",
@@ -141,12 +161,19 @@ def normalise_limit_source(source: str = "hoof") -> str:
 
 def _limit_file_for(channel: str, source: str) -> Path | None:
     ch = normalise_ann_channel(channel)
+    if ch == "WWZZ":
+        # No published dwarf limit for a 2:1 WW:ZZ mix; the ZZ and WW photon
+        # spectra agree to a few percent, so the WW limit stands in.
+        ch = "WW"
     src = normalise_limit_source(source)
     if src == "hoof":
         return _HOOF_FILES.get(ch)
     if src == "mcdaniel":
         # McDaniel only ships bb / tautau; fall back to Hoof for the rest (e.g. WW).
         return _MCDANIEL_FILES.get(ch) or _HOOF_FILES.get(ch)
+    if src == "circiello":
+        # Circiello likewise ships bb / tautau only; Hoof carries WW.
+        return _CIRCIELLO_FILES.get(ch) or _HOOF_FILES.get(ch)
     if src in _BODDY_WAVES:
         if ch not in _BODDY_CHANNELS:
             return None
@@ -157,8 +184,12 @@ def _limit_file_for(channel: str, source: str) -> Path | None:
 def resolved_limit_source(channel: str, source: str = "hoof") -> str:
     """Concrete source after McDaniel->Hoof fallback (Boddy has no fallback)."""
     ch = normalise_ann_channel(channel)
+    if ch == "WWZZ":
+        ch = "WW"
     src = normalise_limit_source(source)
     if src == "mcdaniel" and ch not in _MCDANIEL_FILES:
+        return "hoof"
+    if src == "circiello" and ch not in _CIRCIELLO_FILES:
         return "hoof"
     return src
 
@@ -173,6 +204,8 @@ def available_dsph_channels(source: str = "hoof") -> tuple[str, ...]:
         return tuple(_HOOF_FILES.keys())
     if src == "mcdaniel":
         return tuple(_MCDANIEL_FILES.keys())
+    if src == "circiello":
+        return tuple(ch for ch, p in _CIRCIELLO_FILES.items() if p.exists())
     if src in _BODDY_WAVES:
         return tuple(ch for ch in _BODDY_CHANNELS if _boddy_file(src, ch).exists())
     return ()
@@ -193,7 +226,7 @@ def dsph_limit_source(channel: str | None = None, *, source: str = "hoof") -> st
     path = _limit_file_for(ch, src)
     if path is None:
         return f"{label}; no {ch} table configured"
-    if src == "mcdaniel" and resolved == "hoof":
+    if src in ("mcdaniel", "circiello") and resolved == "hoof":
         return f"{label}; {ch} table: {path.name} (Hoof fallback)"
     return f"{label}; {ch} table: {path.name}"
 

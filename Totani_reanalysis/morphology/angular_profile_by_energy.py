@@ -82,7 +82,7 @@ def main(argv=None):
                     metavar=("LO", "HI", "N"),
                     help="scan of NFW inner power p in rho^p: lo, hi, number of steps")
     ap.add_argument("--out-dir", type=Path,
-                    default=_REANALYSIS / "figures" / "paper_figures")
+                    default=_REANALYSIS / "figures" / "morphology" / "paper")
     ap.add_argument("--out-txt", type=Path,
                     default=_REANALYSIS / "results" / "global-systematics"
                     / "angular_profile_by_energy.txt")

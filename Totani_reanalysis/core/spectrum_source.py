@@ -137,11 +137,11 @@ IGRB_J_COSMO_GeV_cm2 = 1.37e22
 #
 # Columns:  E_min [GeV]  E_max [GeV]  E²Φ [MeV cm⁻² s⁻¹ sr⁻¹]  σ_stat  σ_sys
 #
-# CAUTION: these numbers are consistent in overall shape and normalisation
-# with the published Model A curve (their Fig. 8) but were reconstructed from
-# a widely-reproduced digitisation rather than the exact machine-readable
-# table. Independently check against the published Table 3 and correct any
-# bins that differ at the >1sigma level before relying on this for a result.
+# NOTE FOR TRINITY: these numbers are consistent in overall shape and
+# normalisation with the published Model A curve (their Fig. 8) but were
+# reconstructed from a widely-reproduced digitisation rather than the exact
+# machine-readable table. Verify against the published Table 3 before final
+# submission and correct any bins that differ at the >1σ level.
 _ACKERMANN2015_TABLE3_MODEL_A = np.array([
     # E_min      E_max       E²Φ [MeV cm⁻² s⁻¹ sr⁻¹]   σ_stat        σ_sys
     [0.1000,    0.1414,     1.010e-05,                1.30e-06,     1.98e-06],

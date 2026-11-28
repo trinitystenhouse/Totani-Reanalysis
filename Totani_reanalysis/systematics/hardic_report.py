@@ -2,8 +2,10 @@
 r"""
 hardic_report.py
 =================
-Collect and tabulate the hard inverse-Compton injected-population metrics
-from the three deterministic-fit run families:
+Collect and tabulate the injected-electron (hard-IC) test (hard inverse-Compton injected
+population) metrics from the three deterministic-fit run families, per
+private notes
+sec 4.2:
 
     A = baseline_rho2       (halo, no hardic)   -- mcmc/global_systematics/baseline_rho2/
     B = hardic_<tag>        (halo + hardic)     -- mcmc/global_systematics/hardic_<tag>/
@@ -12,14 +14,14 @@ from the three deterministic-fit run families:
                              baseline) -- mcmc/global_fit_results_fig4/ by default
 
 All three of A/B/C share the same base config (mask/ROI/pixel set), so
-per-bin ``loglike_ml`` differences are directly comparable.  Reads
-``global_fit_k{k:02d}.npz`` written by ``run_global_fit.py`` -- see that
-script's ``ext_dict`` for the exact schema this reads (``labels``,
-``theta_ml``, ``theta_cov``, ``loglike_ml``).
+per-bin ``loglike_ml`` differences are directly comparable (scope doc sec
+4.2 preamble).  Reads ``global_fit_k{k:02d}.npz`` written by
+``run_global_fit.py`` -- see that script's ``ext_dict`` for the exact
+schema this reads (``labels``, ``theta_ml``, ``theta_cov``, ``loglike_ml``).
 
-Metrics reported per tag (items 1-5; item 6, tension propagation, is
-automatic once the variant is in the systematics manifest --
-``systematics/propagate_systematics.py`` -- and is not duplicated here):
+Metrics reported per tag (scope doc sec 4.2, items 1-5; item 6, tension
+propagation, is automatic once the variant is in the systematics manifest
+-- ``systematics/propagate_systematics.py`` -- and is not duplicated here):
 
     1. Halo survival statistic:      2 * sum_k [lnL(B_k) - lnL(C_k)]
     2. Morphology contest:           2 * sum_k [lnL(C_k) - lnL(A_nohalo,k)]
@@ -36,7 +38,7 @@ automatic once the variant is in the systematics manifest --
                                       1e52 erg at theta=1)
 
 The default signal band is bins k04-k06 (10-40 GeV; verified bin-centre
-energies 12.29 / 20.76 / 35.06 GeV).
+energies 12.29 / 20.76 / 35.06 GeV -- see scope doc sec 1.1 and sec 4.2).
 
 Usage
 -----
@@ -81,7 +83,7 @@ DEFAULT_TEMPLATES_DIR = os.path.join(
 )
 
 RHO2_LABEL = "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno"
-DEFAULT_BAND_BINS = (4, 5, 6)  # 12.29 / 20.76 / 35.06 GeV -- the "10-40 GeV" signal band
+DEFAULT_BAND_BINS = (4, 5, 6)  # 12.29 / 20.76 / 35.06 GeV -- scope doc's "10-40 GeV" band
 DEFAULT_NBINS = 13
 
 

@@ -30,7 +30,7 @@ Known queries:
   0_0     L2603110706243F2F87D111   PH00 PH01 PH02 PH03 PH04 PH05 PH06
 
 Environment overrides:
-  REPO_DIR=/path/to/this/repo
+  REPO_DIR=/path/to/the repository
   DATA_ROOT=/path/to/output/totani
   BASE_URL=https://fermi.gsfc.nasa.gov/FTP/fermi/data/lat/queries
 EOF

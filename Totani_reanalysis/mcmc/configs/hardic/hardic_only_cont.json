@@ -1,5 +1,5 @@
 {
-  "_comment": "Comparator: halo REMOVED, hardic_cont IN. Deliberately kept OUT of write_global_systematics_configs.py's manifest.json (unlike mcmc/configs/systematics/hardic_cont.json, which retains the halo) -- the manifest-driven tabulators (figures/plot_global_systematics.py, systematics/propagate_systematics.py) require an 'nfw' column and raise without one. Read loglike_ml / theta directly from global_fit_k*.npz in global_dir instead. Patterned on ../gce_global_fig4.json (the existing no-halo baseline).",
+  "_comment": "Comparator with the halo REMOVED, hardic_cont IN. Deliberately kept OUT of write_global_systematics_configs.py's manifest.json (unlike mcmc/configs/systematics/hardic_cont.json, which retains the halo) -- the manifest-driven tabulators (figures/plot_global_systematics.py, systematics/propagate_systematics.py) require an 'nfw' column and raise without one. Read loglike_ml / theta directly from global_fit_k*.npz in global_dir instead (scope doc sec 3.1 item 4, sec 4.2). Patterned on ../gce_global_fig4.json (the existing no-halo baseline).",
   "base_config": "../gce_global_base.json",
   "name": "hardic_only_cont",
   "global_dir": "../../hardic_only/cont",

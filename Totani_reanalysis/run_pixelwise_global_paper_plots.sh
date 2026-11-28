@@ -131,7 +131,7 @@ run_logged pppc_mass_scan_pixelwise_fig6 \
     --channels WW bb \
     --halo-reference pixelwise_global_rho2
 
-# Regenerate the Fig. 6 WW/bb + p-wave comparison in the paper plotting style.
+# Regenerate the Fig. 6 WW/bb + p-wave comparison in paper style.
 run_logged plot_global_fig6_ww_bb_pwave_pixelwise \
   python Totani_paper_check/figures/plot_global_fig6_ww_bb_pwave.py \
     --fit pixelwise_global_fig6 \

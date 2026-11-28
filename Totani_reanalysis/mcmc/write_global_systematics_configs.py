@@ -233,9 +233,9 @@ def variants() -> list[dict]:
       + iem_grid_variants() + iem_grid_bubbles_reextracted_variants()
 
 
-# --- Hard inverse-Compton injected-CR-population templates --
-# See make_templates/hardic_physics.py, make_templates/build_hardic_template.py.
-# Halo (RHO2) is
+# --- injected-electron (hard-IC) test: hard inverse-Compton injected-CR-population templates --
+# See make_templates/hardic_physics.py, make_templates/build_hardic_template.py
+# and private notes  Halo (RHO2) is
 # RETAINED in every variant here (the point is to test whether it survives
 # alongside a centrally-injected leptonic component, not to replace it -- the
 # halo-removed comparator configs live separately, outside this manifest, in
@@ -262,18 +262,19 @@ def cr_injection_variants() -> list[dict]:
     return out
 
 
-# --- Bubbles re-extracted under the hard-IC background --
+# --- injected-electron (hard-IC) test, bubble re-extraction: bubbles re-extracted under the hard-IC background --
 # fb_pos/fb_neg are residual templates (see rebuild_bubbles_per_variant.py header),
 # so strictly the hardic_<tag> variants above should use bubbles re-extracted with
 # hardic_<tag> in the Stage-2 background, not the baseline fb_pos/fb_neg. Staged
-# deliberately: re-extraction is prioritised for burst_m (primary morphology)
-# and cont (second), not all six HARDIC_TAGS.
+# per hard_ic_template_scope.md sec 4.4: re-extraction is prioritised for burst_m
+# (primary morphology) and cont (second), not all six HARDIC_TAGS.
 #
 # These are DELIBERATELY separate variants from hardic_<tag> above (different
 # name, different global_dir), not an in-place label swap like diffuse_no_loopI
 # or ics_morphology_flat/steep use -- the hardic_<tag> Stage-1 (baseline-bubble)
-# fits already exist and are the reported result; this keeps that result
-# intact and lets the Stage-1 vs Stage-2 delta be read off directly.
+# fits already exist and are the reported injected-electron result (private
+# notes); this keeps that result intact and lets the Stage-1 vs
+# Stage-2 delta be read off directly, which is what the design note asks for.
 #
 # Requires mu_fb_pos_hardic_<tag>_counts.fits / mu_fb_neg_hardic_<tag>_counts.fits
 # in templates_dir -- i.e. rebuild_bubbles_per_variant.py must have been run for
@@ -293,8 +294,8 @@ def cr_injection_bubbles_reextracted_variants() -> list[dict]:
             f"Same as hardic_{tag}, but fb_pos/fb_neg are re-extracted with "
             f"hardic_{tag} included in the Stage-2 background (rebuild_bubbles_"
             f"per_variant.py), rather than reusing the baseline bubble residual. "
-            f"Tests the sensitivity of the hard-IC result to this bubble "
-            f"self-consistency point.",
+            f"Tests the sensitivity of the injected-electron result to the bubble "
+            f"self-consistency point noted in hard_ic_results.md sec 4 item 3.",
             labels=BASE_LABELS[:-2] + [label, f"fb_pos_{label}", f"fb_neg_{label}"],
             psf_labels=["nfw", "gas", "ics", "loopA", "loopB", "hardic"],
         ))
@@ -307,9 +308,8 @@ def cr_injection_bubbles_reextracted_variants() -> list[dict]:
 # halo radius (R), and E(B-V) reddening cut. Each model supplies its own
 # gas_<tag> (pi0 + bremsstrahlung) and ics_<tag> template, which here replace
 # the baseline "gas"/"ics" labels; every other template (iso, ps, loopA,
-# loopB, the rho^2 halo, fb_pos, fb_neg) is kept as in the baseline. See the
-# grid-implementation plan for the interstellar-emission-model systematic
-# (Stage 3).
+# loopB, the rho^2 halo, fb_pos, fb_neg) is kept as in the baseline. See
+# private notes (Stage 3).
 #
 # iem_sl_z6 (SL_Z6_R30_T150_C2) is the ANCHOR: it is identified with the
 # existing analysis baseline GALDEF (galdef_54_Lorimer_z6kpc_R30kpc_

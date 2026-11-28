@@ -2,8 +2,7 @@
 r"""
 Driver that turns downloaded Ackermann et al. (2012) GALPROP grid archives
 into gas/ICS diffuse templates, by repeatedly invoking the validated
-converter, build_iem_grid_template.py (Stage 1 of the grid-implementation
-plan for the interstellar-emission-model systematic).
+converter, build_iem_grid_template.py (Stage 1 of the GALPROP-grid implementation).
 
 Why this script exists: the converter is correct but its invocation is
 manual and fiddly. Each of the 14 grid models must be extracted into its

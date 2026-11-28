@@ -56,6 +56,17 @@ def rho_nfw(r_kpc, rs_kpc=21.0, rhos=8.1e6, gamma=1.0):
     return rhos * (x ** (-gamma)) * ((1.0 + x) ** (gamma - 3.0))
 
 
+def apply_truncation(rho, r_kpc, trunc_rout_kpc=None, trunc_beta=6.0):
+    """
+    Optional outer truncation rho -> rho * exp[-(r/R_out)^beta] (a "biased tracer",
+    e.g. Anchordoqui & Vafa arXiv:2610.15209 Sec. IV B). It acts on the density, so the
+    emissivity is (rho * trunc)^p. With trunc_rout_kpc=None rho is returned unchanged.
+    """
+    if trunc_rout_kpc is None:
+        return rho
+    return rho * np.exp(-((r_kpc / float(trunc_rout_kpc)) ** float(trunc_beta)))
+
+
 def los_r_kpc(lon_deg, lat_deg, s_kpc, R0_kpc=8.0):
     """
     Galactocentric radius for LOS distance s (kpc), for given lon/lat in degrees.
@@ -118,6 +129,8 @@ def los_integral_rhopow_map(
     s0_kpc=1e-3,          # start > 0 for log spacing
     s_spacing="log",      # "log" or "linear"
     chunk=8,              # stripe height
+    trunc_rout_kpc=None,  # optional exp[-(r/R_out)^beta] truncation; None = off
+    trunc_beta=6.0,
 ):
     """
     J_p(l,b) = ∫_0^{smax(l,b)} rho(r(l,b,s))^p ds, truncated at rvir via smax(l,b).
@@ -159,10 +172,11 @@ def los_integral_rhopow_map(
         r = np.sqrt(np.maximum(r2, 0.0))
 
         rho = rho_nfw(r, rs_kpc=rs_kpc, rhos=rhos, gamma=gamma)
+        rho = apply_truncation(rho, r, trunc_rout_kpc, trunc_beta)
         integrand = rho ** rho_power
 
         # Trapezoid integrate along s axis (axis=0)
-        _trapezoid = getattr(np, "trapezoid", np.trapz)
+        _trapezoid = getattr(np, "trapezoid", None) or np.trapz
         Jstripe = _trapezoid(integrand, s, axis=0)
 
         # If smax <= s0, Jstripe is junk; enforce mask
@@ -180,6 +194,8 @@ def pole_normalization_value(
     rvir_kpc=402.0,
     n_s=4096,
     smax_kpc=None,
+    trunc_rout_kpc=None,
+    trunc_beta=6.0,
 ):
     """
     Compute J_p at the Galactic pole (b=+90 deg). There cos b = 0, so r = sqrt(R0^2 + s^2).
@@ -188,6 +204,7 @@ def pole_normalization_value(
     s_mid, ds = make_los_grid_kpc(rvir_kpc=rvir_kpc, R0_kpc=R0_kpc, n_s=n_s, smax_kpc=smax_kpc)
     r = np.sqrt((R0_kpc * R0_kpc) + (s_mid * s_mid))
     rho = rho_nfw(r, rs_kpc=rs_kpc, rhos=rhos, gamma=gamma)
+    rho = apply_truncation(rho, r, trunc_rout_kpc, trunc_beta)
     Jpole = np.sum((rho ** rho_power) * ds)
     return float(Jpole)
 
@@ -242,7 +259,13 @@ def main():
     ap.add_argument("--rhos", type=float, default=8.1e6, help="density scale (units irrelevant in pheno mode)")
     ap.add_argument("--R0-kpc", type=float, default=8.0)
     ap.add_argument("--rvir-kpc", type=float, default=402.0)
+    ap.add_argument("--skip-paper-jpole-check", action="store_true",
+                    help="Allow parameters that differ from Totani's (e.g. R0 = 8.5 kpc for the Sun-position check, "
+                         "robustness NOTES sec. 30d). The paper J_pole check is then reported, not enforced.")
     ap.add_argument("--smax-kpc", type=float, default=None, help="LOS upper limit; default is R0+rvir")
+    ap.add_argument("--trunc-rout-kpc", type=float, default=None,
+                    help="truncate rho by exp[-(r/R_out)^beta] (off by default)")
+    ap.add_argument("--trunc-beta", type=float, default=6.0, help="beta of the truncation")
 
     ap.add_argument("--n-s", type=int, default=2048, help="LOS grid resolution")
     ap.add_argument("--chunk", type=int, default=8, help="stripe height for memory control")
@@ -281,6 +304,8 @@ def main():
         f"_rs{args.rs_kpc:g}_R0{args.R0_kpc:g}_rvir{args.rvir_kpc:g}"
         f"_ns{args.n_s:d}"
     )
+    if args.trunc_rout_kpc is not None:
+        suffix += f"_trunc{args.trunc_rout_kpc:g}b{args.trunc_beta:g}"
     suffix += f"_norm{args.norm}"
     if args.norm == "ref-point":
         suffix += f"_reflon{args.ref_lon:g}_reflat{args.ref_lat:g}"
@@ -320,6 +345,8 @@ def main():
         R0_kpc=args.R0_kpc,
         rvir_kpc=args.rvir_kpc,
         n_s=args.n_s,
+        trunc_rout_kpc=args.trunc_rout_kpc,
+        trunc_beta=args.trunc_beta,
     )
 
     # ROI mask (keep exactly as your pipeline)
@@ -332,7 +359,7 @@ def main():
     norm_fact_total = 1.0
     refpole = None
 
-    if args.rho_power == 2.0 and args.norm in ("pole", "pole+roi-sum", "ref-point"):
+    if args.rho_power == 2.0 and args.trunc_rout_kpc is None and args.norm in ("pole", "pole+roi-sum", "ref-point"):
         expected = 8.93e14
         got = pole_normalization_value(
             rho_power=2.0,
@@ -345,7 +372,10 @@ def main():
             smax_kpc=args.smax_kpc,
         )
         frac = abs(got - expected) / expected
-        if frac > 0.05:
+        if frac > 0.05 and args.skip_paper_jpole_check:
+            print(f"J_pole = {got:.4e} differs from the paper's {expected:.3e} by {frac*100:.1f}% "
+                  "(--skip-paper-jpole-check: reported, not enforced)")
+        elif frac > 0.05:
             raise RuntimeError(
                 "Pole normalization check failed for rho_power=2: "
                 f"got {got:.3e}, expected {expected:.3e} (discrepancy {frac*100:.1f}%). "
@@ -365,6 +395,8 @@ def main():
             rvir_kpc=args.rvir_kpc,
             n_s=max(4096, args.n_s),
             smax_kpc=args.smax_kpc,
+            trunc_rout_kpc=args.trunc_rout_kpc,
+            trunc_beta=args.trunc_beta,
         )
         if (not np.isfinite(Jpole)) or (Jpole <= 0.0):
             raise RuntimeError("Pole normalization factor is non-positive or non-finite.")
@@ -498,6 +530,9 @@ def main():
     hdr_out["NORMMODE"] = (str(norm_mode), "Normalization mode used for spatial template")
     hdr_out["ISOE2"] = (float(iso_target_E2), "Reference E^2 dN/dE for f=1 [MeV cm-2 s-1 sr-1]")
     hdr_out["RESCLSUM"] = (bool(args.rescale_to_data_sum), "Rescaled each bin to match data sum in ROI")
+    if args.trunc_rout_kpc is not None:
+        hdr_out["TRUNCR"] = (float(args.trunc_rout_kpc), "rho * exp[-(r/TRUNCR)^TRUNCB], kpc")
+        hdr_out["TRUNCB"] = (float(args.trunc_beta), "truncation exponent beta")
     if refpole is not None:
         hdr_out["REFPOLE"] = (float(refpole), "J_ref / J_pole (preserves conversion to pole)")
 

@@ -61,10 +61,10 @@ import numpy as np
 #
 # with Ω_ap = 2π(1 − cos α_max) ≈ π α_max² = 2.393 × 10⁻⁴ sr for α_max=0.5°.
 #
-# CAUTION: values below are consistent with Geringer-Sameth+ 2015 Table 3 to
-# the best of the authors' knowledge, but should be independently checked
-# against the published paper before being relied on. The catalog convention
-# (integrated vs per-sr, aperture size) can differ between papers.
+# NOTE FOR TRINITY: values below are consistent with Geringer-Sameth+ 2015
+# Table 3 to my best knowledge, but the exact numbers should be verified
+# against the paper before final submission. The catalog convention (integrated
+# vs per-sr, aperture size) can differ between papers.
 #
 # Format:  name → (log10_D_int_GeV_per_cm2_sr, log10_D_sigma, aperture_deg)
 D_FACTORS_GSW2015 = {
@@ -255,7 +255,7 @@ def load_dsph_source(
     dsph_root : str or Path, optional
         Path to the outer ``dSphs/`` directory of the McDaniel release. If
         ``None``, tries ``<repo>/dSphs/`` where ``<repo>`` is the
-        repository root.
+        ``the repository`` repository root.
     dsph_selection : str
         One of ``'classical'`` (default; 8 classical dwarfs),
         ``'hq'`` (classicals + high-quality ultra-faints), ``'all'``

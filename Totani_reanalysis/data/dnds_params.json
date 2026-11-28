@@ -1,0 +1,566 @@
+{
+ "zechlin2016b": {
+  "ref": "Zechlin, Cuoco, Donato, Fornengo & Regis 2016, ApJL 826, L31, arXiv:1605.04256v2",
+  "data": "6 yr Fermi-LAT P7REP CLEAN, FRONT only in the two lowest bands (Sec. 2)",
+  "model": "Hybrid approach (Sec. 3.1, Table 2 note): one free break Sb1 plus a node Snd at a fixed position. Index n1 above Sb1, n2 between Snd and Sb1, fixed index -10 below the node (Sec. 3.1: 'The power-law index below the node was fixed to -10').",
+  "normalisation": "NOT PRINTED. Table 2 lists Sb1, n1, n2 but no A_S, and the best-fit curves are only in the journal's supporting material, not in the arXiv text. ps_population.py derives A_S so that the integral of S dN/dS from 0 to Scut equals the printed Fps (Eq. 3). Scut is not given in this letter. Zechlin 2016a Sec. 4.2 uses Scut = 1e-6 by default, adopted here (all bands have n1 > 2, so the result changes by < 1e-3 for Scut -> infinity). The printed anisotropy C_P(S_th^fix) (Table 2) is then an independent check of the derived normalisation.",
+  "unresolved_intensity_printed": "NONE. Checked 2026-10-21 against the v2 text: no intensity of sources below a flux threshold is printed. Fps is the total (Eq. 3). The abstract's 83(+7,-13)% and 81(+52,-19)% of the EGB (bands z1 and z5) refer to all point sources. The only sub-threshold observables printed are the Table 2 anisotropies C_P(S_th^3FGL) and C_P(S_th^fix). No numeric N(>S) is printed (only the Fig. 2 inset). Sensitivity quoted as ~1e-11.",
+  "Fps_over_FEGB_note": "Sec. 3.3 footnote 9: assumes reference model A of Ackermann et al. (2015b)",
+  "S_th_lt1_note": "Table 2 note: a second threshold set S_th^{<1} = 2e-10, 1e-10, 4e-11, 2e-11, 8e-12 (bands in order) is used for C_P(S_th^3FGL). It differs from S_th^fix in z4 and z5.",
+  "S_th_fix_note": "Table 2 note: S_th^fix 'approximating the flux above which the catalogs used in Figure 1 have full detection efficiency' = 2e-10, 1e-10, 4e-11, 1e-10, 2e-11 (bands in order).",
+  "bands": [
+   {
+    "name": "z1",
+    "Emin_GeV": 1.04,
+    "Emax_GeV": 1.99,
+    "lat_cut_deg": 30,
+    "Gamma_assumed": 2.4,
+    "S0": 3e-08,
+    "Snd": 3e-12,
+    "Sb1": [
+     9e-09,
+     1e-08,
+     5e-09
+    ],
+    "n1": [
+     2.88,
+     0.83,
+     0.47
+    ],
+    "n2": [
+     1.95,
+     0.06,
+     0.07
+    ],
+    "Fps": [
+     2.5e-07,
+     2e-08,
+     4e-08
+    ],
+    "Fgal": [
+     6.54e-07,
+     2e-09,
+     5e-09
+    ],
+    "Fiso": [
+     1.8e-08,
+     3.9e-08,
+     8e-09
+    ],
+    "Ftot": [
+     9.17e-07,
+     1e-09,
+     1e-09
+    ],
+    "qps": [
+     0.27,
+     0.02,
+     0.04
+    ],
+    "qgal": [
+     0.714,
+     0.003,
+     0.005
+    ],
+    "qiso": [
+     0.02,
+     0.04,
+     0.01
+    ],
+    "CP_Sth_3FGL": [
+     2.3e-18,
+     7e-19,
+     1e-19
+    ],
+    "Sb2_UL95": 2.3e-10,
+    "CP_Sth_fix": [
+     4.2e-18,
+     7e-19,
+     1e-19
+    ],
+    "S_th_fix": 2e-10,
+    "Fps_over_FEGB": [
+     0.83,
+     0.07,
+     0.13
+    ]
+   },
+   {
+    "name": "z2",
+    "Emin_GeV": 1.99,
+    "Emax_GeV": 5.0,
+    "lat_cut_deg": 30,
+    "Gamma_assumed": 2.4,
+    "S0": 5e-09,
+    "Snd": 1e-12,
+    "Sb1": [
+     7e-09,
+     1.3e-08,
+     5e-09
+    ],
+    "n1": [
+     3.21,
+     1.09,
+     1.16
+    ],
+    "n2": [
+     1.95,
+     0.07,
+     0.06
+    ],
+    "Fps": [
+     1.24e-07,
+     7e-09,
+     2.5e-08
+    ],
+    "Fgal": [
+     3.24e-07,
+     2e-09,
+     3e-09
+    ],
+    "Fiso": [
+     5.6e-09,
+     2.78e-08,
+     6e-10
+    ],
+    "Ftot": [
+     4.573e-07,
+     9e-10,
+     9e-10
+    ],
+    "qps": [
+     0.27,
+     0.02,
+     0.06
+    ],
+    "qgal": [
+     0.708,
+     0.005,
+     0.006
+    ],
+    "qiso": [
+     0.012,
+     0.061,
+     0.001
+    ],
+    "CP_Sth_3FGL": [
+     6.1e-19,
+     2.2e-19,
+     4e-20
+    ],
+    "Sb2_UL95": 1.7e-10,
+    "CP_Sth_fix": [
+     1.06e-18,
+     2.2e-19,
+     4e-20
+    ],
+    "S_th_fix": 1e-10,
+    "Fps_over_FEGB": [
+     0.79,
+     0.04,
+     0.16
+    ]
+   },
+   {
+    "name": "z3",
+    "Emin_GeV": 5.0,
+    "Emax_GeV": 10.4,
+    "lat_cut_deg": 30,
+    "Gamma_assumed": 2.4,
+    "S0": 1e-09,
+    "Snd": 5e-13,
+    "Sb1": [
+     2e-09,
+     2e-09,
+     1e-09
+    ],
+    "n1": [
+     3.92,
+     1.72,
+     1.53
+    ],
+    "n2": [
+     1.95,
+     0.13,
+     0.09
+    ],
+    "Fps": [
+     2.7e-08,
+     8e-09,
+     3e-09
+    ],
+    "Fgal": [
+     6.59e-08,
+     7e-10,
+     1e-09
+    ],
+    "Fiso": [
+     1.8e-08,
+     3e-09,
+     7e-09
+    ],
+    "Ftot": [
+     1.103e-07,
+     3e-10,
+     3e-10
+    ],
+    "qps": [
+     0.24,
+     0.08,
+     0.03
+    ],
+    "qgal": [
+     0.598,
+     0.007,
+     0.01
+    ],
+    "qiso": [
+     0.16,
+     0.03,
+     0.07
+    ],
+    "CP_Sth_3FGL": [
+     5e-20,
+     1e-20,
+     1e-20
+    ],
+    "Sb2_UL95": 1.5e-10,
+    "CP_Sth_fix": [
+     1.3e-19,
+     1e-20,
+     1e-20
+    ],
+    "S_th_fix": 4e-11,
+    "Fps_over_FEGB": [
+     0.66,
+     0.2,
+     0.07
+    ]
+   },
+   {
+    "name": "z4",
+    "Emin_GeV": 10.4,
+    "Emax_GeV": 50.0,
+    "lat_cut_deg": 30,
+    "Gamma_assumed": 2.2,
+    "S0": 1e-10,
+    "Snd": 3e-13,
+    "Sb1": [
+     8e-10,
+     2.1e-09,
+     8e-10
+    ],
+    "n1": [
+     2.75,
+     0.21,
+     0.68
+    ],
+    "n2": [
+     2.0,
+     0.21,
+     0.28
+    ],
+    "Fps": [
+     1.4e-08,
+     6e-09,
+     1e-09
+    ],
+    "Fgal": [
+     2.6e-08,
+     4e-10,
+     7e-10
+    ],
+    "Fiso": [
+     1.2e-08,
+     2e-09,
+     8e-09
+    ],
+    "Ftot": [
+     5.27e-08,
+     2e-10,
+     2e-10
+    ],
+    "qps": [
+     0.27,
+     0.11,
+     0.03
+    ],
+    "qgal": [
+     0.494,
+     0.008,
+     0.013
+    ],
+    "qiso": [
+     0.23,
+     0.04,
+     0.15
+    ],
+    "CP_Sth_3FGL": [
+     2.3e-20,
+     4e-21,
+     5e-21
+    ],
+    "Sb2_UL95": 3.3e-11,
+    "CP_Sth_fix": [
+     1.8e-19,
+     1e-20,
+     1e-20
+    ],
+    "S_th_fix": 1e-10,
+    "Fps_over_FEGB": [
+     0.66,
+     0.28,
+     0.05
+    ]
+   },
+   {
+    "name": "z5",
+    "Emin_GeV": 50.0,
+    "Emax_GeV": 171.0,
+    "lat_cut_deg": 10,
+    "Gamma_assumed": 2.2,
+    "S0": 1e-10,
+    "Snd": 5e-14,
+    "Sb1": null,
+    "n1": [
+     2.21,
+     0.69,
+     0.29
+    ],
+    "n2": null,
+    "Fps": [
+     1.7e-09,
+     1.1e-09,
+     4e-10
+    ],
+    "Fgal": [
+     2.75e-09,
+     7e-11,
+     1e-10
+    ],
+    "Fiso": [
+     1.2e-09,
+     5e-10,
+     9e-10
+    ],
+    "Ftot": [
+     5.67e-09,
+     6e-11,
+     6e-11
+    ],
+    "qps": [
+     0.29,
+     0.19,
+     0.08
+    ],
+    "qgal": [
+     0.49,
+     0.01,
+     0.02
+    ],
+    "qiso": [
+     0.22,
+     0.1,
+     0.17
+    ],
+    "CP_Sth_3FGL": [
+     2e-22,
+     3e-22,
+     4e-22
+    ],
+    "Sb1_UL95": 1.3e-11,
+    "CP_Sth_fix": [
+     4.4e-21,
+     3e-22,
+     7e-22
+    ],
+    "S_th_fix": 2e-11,
+    "Fps_over_FEGB": [
+     0.81,
+     0.52,
+     0.19
+    ]
+   }
+  ]
+ },
+ "zechlin2016a": {
+  "ref": "Zechlin, Cuoco, Donato, Fornengo & Vittino 2016, ApJS 225, 18, arXiv:1512.07190v2",
+  "role": "Not one of the papers named in the 17 Oct criterion. Recorded because it is ref. [35] of Manconi 2020 and the only one of the three that prints a sub-threshold intensity.",
+  "band": {
+   "Emin_GeV": 1.0,
+   "Emax_GeV": 10.0,
+   "lat_cut_deg": 30
+  },
+  "S0": 3e-08,
+  "Scut": 1e-06,
+  "Ftot": [
+   1.58e-06,
+   2e-08,
+   1e-08
+  ],
+  "Fps": [
+   3.9e-07,
+   3e-08,
+   2e-08
+  ],
+  "F_cat_3FGL": [
+   2.494e-07,
+   7e-10,
+   7e-10
+  ],
+  "I_unres_below_3FGL": [
+   1.4e-07,
+   3e-08,
+   2e-08
+  ],
+  "I_unres_below_2FGL": [
+   1.8e-07,
+   3e-08,
+   2e-08
+  ]
+ },
+ "manconi2020": {
+  "ref": "Manconi, Korsmeier, Donato, Fornengo, Regis & Zechlin 2020, PRD 101, 103026, arXiv:1912.01622v2",
+  "data": "10 yr Fermi-LAT P8 ULTRACLEANVETO PSF3, 1-10 GeV, |b| > 30 (Sec. III A)",
+  "model": "1pPDF MBPL fit, values printed in the text of Sec. IV A (not in Table I, which holds the physical blazar-model parameters): 'we adopt a mode with three nodes (see [35])', with A_S, Sb1, Sb2, Sb3, n1..n4 as below. ASSUMPTION, not stated in the paper (which says only 'a mode with three nodes (see [35])'): no node with index -10, n4 applies down to S = 0 (integrable because n4 < 1).",
+  "band": {
+   "Emin_GeV": 1.0,
+   "Emax_GeV": 10.0,
+   "lat_cut_deg": 30
+  },
+  "A_S": [
+   "2.31e9",
+   "7.67e9",
+   "1.22e9"
+  ],
+  "Sb1": [
+   1.43e-08,
+   3.57e-08,
+   9.3e-09
+  ],
+  "Sb2": [
+   5.2e-10,
+   8.08e-10,
+   2.94e-10
+  ],
+  "Sb3": [
+   2.21e-13,
+   9.77e-12,
+   1.18e-13
+  ],
+  "n1": [
+   2.45,
+   0.78,
+   0.48
+  ],
+  "n2": [
+   2.03,
+   0.1,
+   0.1
+  ],
+  "n3": [
+   1.83,
+   0.14,
+   0.15
+  ],
+  "n4": [
+   -0.32,
+   2.18,
+   1.68
+  ],
+  "qps_mbpl": [
+   0.247,
+   0.018,
+   0.039
+  ],
+  "qgal_mbpl": [
+   0.705,
+   0.005,
+   0.005
+  ],
+  "qiso_mbpl": [
+   0.046,
+   0.051,
+   0.018
+  ],
+  "qps_blazar_model": [
+   0.195,
+   0.009,
+   0.005
+  ],
+  "sensitivity_note": "Sec. IV A: dN/dS determined down to S ~ 8e-12, below which the band widens",
+  "unresolved_intensity_printed": "NONE. Checked 2026-10-21 against the v2 text: no unresolved intensity, no Ftot (cited only as 'Ftot [35]') and no EGB or IGRB value is printed. Table I (blazar-model 1pPDF fit, 1-10 GeV, |b| > 30) gives Fiso = 1.18 (+0.11, -0.12) e-7 cm^-2 s^-1 sr^-1. Sec. IV A quotes the catalogue threshold as 'S ~ 2-3 x 10^-10 cm^-2 s^-1'.",
+  "S_thr_4FGL_max": 1.1e-10,
+  "S0": {
+   "printed": null,
+   "note": "NOT PRINTED in Manconi et al. 2020. Zechlin 2016a ([35]) uses S0 = 3e-8, which with the printed A_S gives S^2 dN/dS ~ 50 times above their Fig. 1 and qps >> 1, so it is not the S0 used. Two independent inferences agree: (a) requiring S^2 dN/dS(1e-9) to match the dashed MBPL curve of their Fig. 1 (~1.2e-11 deg^-2) gives S0 = 5e-9, (b) requiring the MBPL total intensity to equal qps x Ftot, with Ftot(1-10 GeV) from Zechlin 2016b Table 2 (sum of three bands, 1.485e-6, scaled by 1.056 for the 1-10 vs 1.04-10.4 GeV edges at index 2.4), gives S0 = 5.10e-9. ps_population.py uses the inferred value below and every output that depends on it says so.",
+   "inferred": 5e-09
+  }
+ },
+ "spectra": {
+  "Gamma_mean": 2.23,
+  "Gamma_sigma": 0.3,
+  "Gamma_clip": [
+   1.0,
+   3.5
+  ],
+  "check_4FGL_DR4": "gll_psc_v35.fit (4FGL-DR4 v35), column PL_Index, point sources (no Extended_Source_Name), checked 2026-10-21: |b| >= 10: N = 5062, mean 2.2471, s.d. 0.3033, median 2.2451. |b| >= 30: N = 2998, mean 2.2242, s.d. 0.3037. The scope values are kept as baseline."
+ },
+ "detection_threshold": {
+  "ref": "Eckner, Anau Montel, List, Calore & Weniger 2025, arXiv:2505.02906v1",
+  "quote_sec1": "'4FGL-DR4 ... is complete above flux values of about 1 x 10^-10 cm^-2 s^-1 at latitudes above 30 deg in the energy range from 1 to 10 GeV (see Fig. 5)'",
+  "quote_secVA": "'4FGL-DR4 starts being incomplete around sources with fluxes of S ~ 1 x 10^-10 cm^-2 s^-1'",
+  "quote_abstract": "their SBI pipeline recovers > 98% of 4FGL sources with S > 3e-10 (1-10 GeV), 'about a factor of three larger than the flux above which 4FGL is nearly complete'",
+  "S_det_baseline": 1e-10,
+  "S_det_band_GeV": [
+   1.0,
+   10.0
+  ],
+  "variations": [
+   0.5,
+   2.0
+  ],
+  "caveat": "Completeness is stated for |b| > 30. Applying it at 10-30 deg is an assumption."
+ },
+ "msp_calore2014": {
+  "ref": "Calore, Di Mauro & Donato 2014, arXiv:1406.2706v2 (journal reference not checked here)",
+  "bulge": "NONE in this paper. Sec. 5.2 text: 'we do not consider here the MSP population from the bulge but only the one from the disk'. The scope's 'disc plus bulge' cannot be normalised to this paper. Spatial model (ii) is therefore the Calore disc only.",
+  "spatial_eq17": "d2N/(dr dz) ~ exp(-r^2/(2 sigma_r^2) - |z|/z0), Sec. 4 Eq. 17",
+  "sigma_r_kpc": 10.0,
+  "z0_kpc": 0.67,
+  "r_sun_kpc": 8.5,
+  "logB_G": [
+   8.27,
+   0.3
+  ],
+  "logP_s": [
+   -2.54,
+   0.19
+  ],
+  "Pdot_eq1": "PRINTED as Pdot = 9.8e-26 (B/G)^2 (P/s)^-1 (Sec. 2, Eq. 1)",
+  "Pdot_eq1_note": "The printed coefficient 9.8e-26 gives Edot ~ 1e54 erg/s for the Table 1 means (B = 10^8.27 G, P = 10^-2.54 s), which is unphysical. The standard vacuum-dipole relation B = 3.2e19 (P Pdot)^0.5 G gives 9.8e-40, and with it Edot ~ 2e34 erg/s at the Table 1 means, the scale of the Edot column of their Table 3 (1e33 to 2e35 erg/s). ps_population.py uses 9.8e-40 and treats the printed exponent as a typesetting error. Only the resolved fraction depends on it, because the population is normalised to the unresolved intensity.",
+  "Pdot_coeff_used": 9.8e-40,
+  "Edot_eq2": "Edot = 4 pi^2 M Pdot / P^3, M = 1e45 g cm^2",
+  "Lgamma_eq18": "L = eta Edot^alpha, alpha = 1, eta log-uniform in [0.015, 0.65], mean 0.095 (Sec. 4.1, 5.1)",
+  "eta_range": [
+   0.015,
+   0.65
+  ],
+  "energy_flux_eq19": "S_gamma = L / (4 pi d^2), 0.1-100 GeV energy flux",
+  "spectrum_eq14": "dN/dE = K (E/E0)^-Gamma exp(-E/Ecut), E0 = 1 GeV",
+  "Gamma": [
+   1.29,
+   0.37
+  ],
+  "log10_Ecut_MeV": [
+   3.38,
+   0.18
+  ],
+  "detection": "Their detection uses the 2FPC sensitivity curve S_t(b) of Abdo et al. 2013 Fig. 17, which is not tabulated (only 3.2e-12 erg cm^-2 s^-1 at |b| = 30 and ~7e-12 at |b| = 5 are quoted). Here the same S_det (1-10 GeV photon flux) as for the other models is used.",
+  "normalisation_upper_bound": "Sec. 5.1: unresolved MSP intensity above |b| = 10, 0.1-100 GeV: mean 5.07e-9, upper edge 1.32e-8, lower edge 2.43e-9 ph cm^-2 s^-1 sr^-1 (0.05%, 0.13%, 0.02% of the IDGRB of Abdo et al. 2010b). At ~2 GeV the fraction is 0.3% (0.1%, 0.9%). 'almost zero contribution above ~20 GeV'.",
+  "I_unres_b10_upper": 1.32e-08,
+  "I_unres_b10_mean": 5.07e-09,
+  "N_det_normalisation": "Sec. 4.2: sources are simulated until 'detected' objects reach the number of Fermi-LAT MSPs above |b| = 2 deg, i.e. 39",
+  "N_sim_note": "Sec. 4.2: 'we simulate about 1000-1500 sources, out of which ~60-100 unresolved objects are found at |b| >= 10'"
+ }
+}

@@ -175,9 +175,10 @@ from dsph_limits import (  # noqa: E402
 SIGMA_V_REF     = 1e-25   # cm^3 s^-1
 J_POLE_MSUN2_KPC5 = 8.93e14
 
-MSUN_TO_GEV = 1.115e57
-KPC_TO_CM   = 3.086e21
-J_POLE_GEV2_CM5 = J_POLE_MSUN2_KPC5 * (MSUN_TO_GEV ** 2) / (KPC_TO_CM ** 5)
+# Unit conversion from core/astro_units.py (16 Nov 2026, NOTES sec. 38). Not used by the spectral scan, which takes
+# its J from figures/plot_pppc_mass_scan._pppc_reference_pole_flux, kept consistent with it.
+from core.astro_units import j_msun2_kpc5_to_gev2_cm5  # noqa: E402
+J_POLE_GEV2_CM5 = j_msun2_kpc5_to_gev2_cm5(J_POLE_MSUN2_KPC5)
 
 
 # ---------------------------------------------------------------------------
@@ -1342,10 +1343,10 @@ def parse_args() -> argparse.Namespace:
 
     # Channel / mass
     p.add_argument("--channel", default="WW",
-                   choices=["WW", "bb", "tautau", "tau"],
+                   choices=["WW", "bb", "tautau", "tau", "WWZZ"],
                    help="Annihilation channel.")
     p.add_argument("--channels", nargs="+", default=None,
-                   choices=["WW", "bb", "tautau", "tau"],
+                   choices=["WW", "bb", "tautau", "tau", "WWZZ"],
                    help="Explicit channel list. Overrides --channel/--all-channels.")
     p.add_argument("--all-channels", action="store_true", default=False,
                    help="Run WW, bb, and tautau sequentially.")

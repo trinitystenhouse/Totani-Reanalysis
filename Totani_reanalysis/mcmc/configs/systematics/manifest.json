@@ -275,7 +275,7 @@
     {
       "name": "hardic_burst_m_bubbles_reextracted",
       "group": "cr_injection_bubbles",
-      "description": "Same as hardic_burst_m, but fb_pos/fb_neg are re-extracted with hardic_burst_m included in the Stage-2 background (rebuild_bubbles_per_variant.py), rather than reusing the baseline bubble residual. Tests the sensitivity of the hard-IC result to this bubble self-consistency point.",
+      "description": "Same as hardic_burst_m, but fb_pos/fb_neg are re-extracted with hardic_burst_m included in the Stage-2 background (rebuild_bubbles_per_variant.py), rather than reusing the baseline bubble residual. Tests the sensitivity of the Major 4 result to the bubble self-consistency point noted in hard_ic_results.md sec 4 item 3.",
       "config": "mcmc/configs/systematics/hardic_burst_m_bubbles_reextracted.json",
       "plot_config": "figures/configs/systematics/hardic_burst_m_bubbles_reextracted.json",
       "global_dir": "../../global_systematics/hardic_burst_m_bubbles_reextracted"
@@ -283,7 +283,7 @@
     {
       "name": "hardic_cont_bubbles_reextracted",
       "group": "cr_injection_bubbles",
-      "description": "Same as hardic_cont, but fb_pos/fb_neg are re-extracted with hardic_cont included in the Stage-2 background (rebuild_bubbles_per_variant.py), rather than reusing the baseline bubble residual. Tests the sensitivity of the hard-IC result to this bubble self-consistency point.",
+      "description": "Same as hardic_cont, but fb_pos/fb_neg are re-extracted with hardic_cont included in the Stage-2 background (rebuild_bubbles_per_variant.py), rather than reusing the baseline bubble residual. Tests the sensitivity of the Major 4 result to the bubble self-consistency point noted in hard_ic_results.md sec 4 item 3.",
       "config": "mcmc/configs/systematics/hardic_cont_bubbles_reextracted.json",
       "plot_config": "figures/configs/systematics/hardic_cont_bubbles_reextracted.json",
       "global_dir": "../../global_systematics/hardic_cont_bubbles_reextracted"

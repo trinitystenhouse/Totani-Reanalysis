@@ -72,14 +72,12 @@ _REPO_DIR = Path(
 )
 _PAPER_CHECK = _REPO_DIR / "Totani_paper_check" / "mcmc"
 
-# Cellwise (Totani-style) results live under Totani_paper_check/mcmc/ above.
+# Post-reorganisation locations (see HANDOFF_totani_reanalysis.md):
 #   * global (single-likelihood) fits live under Totani_reanalysis/mcmc/fit_results/quick_global/
-#   * pixel-level posteriors live at the repo root under pixelwise_mcmc/
-#     (thinned summaries in this repo; point $HALO_POSTERIOR_ROOT at a
-#     directory with the full chains if you have one — see docs/DATA_FETCH.md)
-# Keep _PAPER_CHECK as a fallback so checkouts predating the reorg still resolve.
+#   * pixel-level fits live under  Totani_reanalysis/mcmc/fit_results/pixelwise_mcmc/
+# Keep _PAPER_CHECK as a fallback so checkouts predating the move still resolve.
 _REANALYSIS_QGLOBAL = _REPO_DIR / "Totani_reanalysis" / "mcmc" / "fit_results" / "quick_global"
-_REANALYSIS_PIXEL   = Path(os.environ.get("HALO_POSTERIOR_ROOT", str(_REPO_DIR / "pixelwise_mcmc")))
+_REANALYSIS_PIXEL   = _REPO_DIR / "Totani_reanalysis" / "mcmc" / "fit_results" / "pixelwise_mcmc"
 
 
 def _first_existing_dir(*paths: Path) -> Path:

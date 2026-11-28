@@ -40,10 +40,9 @@ Notes
   the Loop-I residual patches, so no separate bubble template is extracted
   (this is what diffuse_giem_only encodes). Re-extracting bubbles on top of
   GIEM would double-count.
-* GALPROP IEM grid variants (Ackermann et al. 2012 grid; see the
-  grid-implementation plan for the interstellar-emission-model systematic,
-  Stage 2) are included below under their iem_<tag> keys, one per published
-  grid model.
+* GALPROP IEM grid variants (Ackermann et al. 2012 grid; see
+  private notes, Stage 2)
+  are included below under their iem_<tag> keys, one per published grid model.
   Each model supplies its own gas_<tag>/ics_<tag> pair, substituted for the
   baseline gas/ics exactly like the ics_morphology_* and hardic_* entries
   substitute their own diffuse piece -- see the design-decision comments
@@ -77,7 +76,7 @@ from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent          # Totani_reanalysis/systematics
 _REANALYSIS = _HERE.parent                        # Totani_reanalysis
-_REPO = _HERE.parents[1]                           # repository root
+_REPO = _HERE.parents[1]                           # the repository
 
 # Locations (post-reorg defaults; override on the CLI if the layout changes).
 BUILDER = _REPO / "Totani_paper_check" / "make_templates" / "build_bubbles_templates.py"
@@ -131,7 +130,8 @@ VARIANT_COMPONENTS = {
     "ics_morphology_flat":  ["gas", "ics_flatb",  "iso", "ps", "loopA", "loopB", RHO25, "fb_flat"],
     "ics_morphology_steep": ["gas", "ics_steepb", "iso", "ps", "loopA", "loopB", RHO25, "fb_flat"],
     "diffuse_no_loopI":     ["gas", "ics",        "iso", "ps",                   RHO25, "fb_flat"],
-    # Hard-IC injected-CR-population templates: adding a
+    # injected-electron (hard-IC) test (hard-IC injected-CR-population templates, see
+    # private notes sec 4.4): adding a
     # new central diffuse component (hardic_<tag>) changes the Stage-2 background
     # exactly as the ICS-morphology variants above do, so the bubble residual is
     # re-extracted with it included. Only the two morphologies prioritised for
@@ -143,8 +143,8 @@ VARIANT_COMPONENTS = {
     "hardic_burst_m": ["gas", "ics", "iso", "ps", "loopA", "loopB", RHO25, "hardic_burst_m", "fb_flat"],
     "hardic_cont":     ["gas", "ics", "iso", "ps", "loopA", "loopB", RHO25, "hardic_cont",     "fb_flat"],
 
-    # GALPROP IEM grid (Ackermann et al. 2012, grid-implementation plan for
-    # the interstellar-emission-model systematic, Stage 2): 14 published models spanning
+    # GALPROP IEM grid (Ackermann et al. 2012, private implementation plan,
+    # Stage 2): 14 published models spanning
     # propagation halo height z_h, cosmic-ray source distribution (SL = Lorimer
     # pulsars, SS = SNR, SY = Yusifov pulsars, SO = OB stars), spin temperature
     # T_S, halo radius R_h and E(B-V) cut. The converter (Stage 1, separate
@@ -164,7 +164,7 @@ VARIANT_COMPONENTS = {
     # ~19 min/model for the canonical early-stopped ~60k-of-300k-step run across
     # 13 bins), so all 14 is a few hours end-to-end -- acceptable, and the
     # implementation plan (Stage 2) budgets ~0.5 day for exactly this. These 14
-    # tags already span every axis of interest (z_h, CR source
+    # tags already span every axis in the robustness plan (z_h, CR source
     # population, T_S, R_h, E(B-V) cut); the plan's own risk list (#4) flags
     # going further to the full 128-model grid as scope creep that adds
     # processing time without adding argument. A hand-picked subset would also

@@ -121,6 +121,20 @@ class _LogProbCallable:
                 if not isinstance(spec, dict):
                     return -np.inf
 
+                # Linear Gaussian penalty on the coefficient, optionally asymmetric
+                # (Cholis, Hu & Zhong 2026 Eq. 5: chi^2 terms tying a component's flux to a
+                # measured spectrum). run_mcmc.py resolves per-bin values from "linear_by_bin".
+                if str(spec.get("kind", "")).strip().lower() == "linear":
+                    c0 = float(spec["center"])
+                    s_lo = float(spec["sigma_lo"])
+                    s_hi = float(spec["sigma_hi"])
+                    if not (np.isfinite(c0) and s_lo > 0 and s_hi > 0):
+                        return -np.inf
+                    x = float(f[self.labels_l.index(lk)])
+                    s = s_hi if x > c0 else s_lo
+                    lp += -0.5 * ((x - c0) / s) ** 2
+                    continue
+
                 sigma = spec.get("sigma_dex", None)
                 if sigma is None:
                     continue
@@ -265,10 +279,20 @@ def totani_bounds(
     negative_keys: Sequence[str] = ("nfw", "fb_neg"),
     halo_keys: Optional[Sequence[str]] = None,
     lo_known: float = 0.0,
+    neg_lo: float = -np.inf,
 ) -> List[Tuple[float, float]]:
     """
     Totani text: known components constrained f>=0 (or >0), some components allowed negative.
     We use inclusive bounds (>=0) to allow "start at 0" for some components.
+
+    neg_lo is a FLOOR on the components allowed to go negative, default -inf,
+    which reproduces the historical behaviour exactly. It exists because the
+    fb_neg templates are wholly non-positive (max = 0), so an unbounded
+    negative coefficient injects arbitrarily large POSITIVE flux. Where that
+    direction is nearly flat, as it is for the ics_morphology variants, the
+    optimiser runs along it to |theta| ~ 1e15 and the fit is worthless. A
+    finite floor turns that runaway into a bound the fit can report against.
+    Leave it at the default for anything reproducing published numbers.
     """
     keys = list(negative_keys)
     if halo_keys is not None:
@@ -278,7 +302,7 @@ def totani_bounds(
     for lab in labels:
         key = lab.lower()
         if any(n in key for n in nk):
-            bnds.append((-np.inf, np.inf))
+            bnds.append((float(neg_lo), np.inf))
         else:
             bnds.append((lo_known, np.inf))
     return bnds

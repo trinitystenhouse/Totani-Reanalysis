@@ -2,13 +2,14 @@
 r"""
 run_hardic_bubble_reextraction.py
 ==================================
-Driver for the Fermi-bubble re-extraction self-consistency check: re-extracts
-the Fermi-bubble residual templates (fb_pos/fb_neg) under a Stage-2
-background that includes the hard inverse-Compton injected-CR-population
-template, for the two prioritised morphologies -- ``burst_m`` (primary
-morphology) and ``cont`` (second) -- then regenerates the systematics configs
-so a comparator fit picks up the re-extracted bubbles in place of the
-baseline ones.
+Driver for the injected-electron (hard-IC) test bubble-re-extraction closeout
+(``hard_ic_results.md`` sec 4 item 3; ``hard_ic_template_scope.md`` sec 4.4):
+re-extracts the Fermi-bubble residual templates (fb_pos/fb_neg) under a
+Stage-2 background that includes the hard inverse-Compton injected-CR-
+population template, for the two morphologies the design note prioritises --
+``burst_m`` (primary morphology) and ``cont`` (second) -- then regenerates the
+systematics configs so a comparator fit picks up the re-extracted bubbles in
+place of the baseline ones.
 
 WHY (see rebuild_bubbles_per_variant.py:4-17 for the underlying rationale)
 ---------------------------------------------------------------------------
@@ -37,43 +38,47 @@ WHAT THIS SCRIPT DOES (three steps)
 
 2. REGENERATE CONFIGS (cheap -- JSON only, always safe to re-run): calls
    mcmc/write_global_systematics_configs.py, which (idempotently) rewrites
-   every systematics config, including the two
-   ``hardic_<tag>_bubbles_reextracted`` variants defined in
+   every systematics config, including the two new
+   ``hardic_<tag>_bubbles_reextracted`` variants added for this task in
    write_global_systematics_configs.py::cr_injection_bubbles_reextracted_
    variants(). Those configs are identical to the existing hardic_<tag>.json
    except fb_pos/fb_neg -> fb_pos_hardic_<tag>/fb_neg_hardic_<tag>, and they
    write to a SEPARATE global_dir (.../global_systematics/hardic_<tag>_
    bubbles_reextracted) so the already-completed hardic_<tag> baseline-bubble
-   fits are never overwritten -- the Stage-1-vs-Stage-2 delta can only be
-   read off if both are kept.
+   fits (today's hard_ic_results.md numbers) are never overwritten -- the
+   Stage-1-vs-Stage-2 delta the design note asks for (sec 4.4) can only be read
+   off if both are kept.
 
 3. REFIT (NOT run by this script -- printed as the exact commands to run):
    the deterministic global fit itself is cheap (seconds per bin, verified
-   from logs/logs_global_systematics/*.log "Total wall time" lines), so it
-   is left for you to launch by hand once step 1's templates exist on disk.
+   from logs/logs_global_systematics/*.log "Total wall time" lines per the
+   scope doc sec 1.4), so it is left for you to launch by hand once step 1's
+   templates exist on disk.
 
-EXPECTED IMPACT ON THE HARD-IC RESULT -- read before running
+EXPECTED IMPACT ON THE INJECTED-ELECTRON CONCLUSION -- read before running
 -------------------------------------------------------------------
 For all five physical hard-IC morphologies (including burst_m and cont), the
 hard-IC coefficient is pinned at exactly zero in every signal-band bin
-(12.29 / 20.76 / 35.06 GeV). It is at its zero bound because the fit would
-prefer a *negative* injected population there and the template is
-sign-constrained. Re-extracting the bubbles changes the *background* the
-residual is taken against; it has no mechanism to un-pin a coefficient
-sitting on its bound because the data disfavour more of that component in
-that band, not because of a bubble-shape mismatch. The honest expectation is
-little to no change in the reported halo-survival numbers for burst_m/cont.
-This closes out a self-consistency point that follows from fb_pos/fb_neg
-being residual-derived (see rebuild_bubbles_per_variant.py's own docstring);
-it is not expected to be load-bearing for the hard-IC conclusion, and the
-run should not be mistaken for a critical-path result.
+(12.29 / 20.76 / 35.06 GeV) -- hard_ic_results.md, "Headline" table. It is at
+its zero bound because the fit would prefer a *negative* injected population
+there and the template is sign-constrained (hard_ic_results.md sec 4 item 1).
+Re-extracting the bubbles changes the *background* the residual is taken
+against; it has no mechanism to un-pin a coefficient sitting on its bound
+because the data disfavour more of that component in that band, not because
+of a bubble-shape mismatch. The honest expectation -- stated in
+hard_ic_results.md sec 4 item 3 and not contradicted by anything found while
+building this driver -- is little to no change in the reported halo-survival
+numbers for burst_m/cont. This closes out a self-consistency
+point that the design note calls "required in principle"; it is not expected to
+be load-bearing for the injected-electron conclusion, and the run should not be
+mistaken for a critical-path result.
 
 RUNTIME -- read before running --run-reextraction without --quick
 ----------------------------------------------------------------------
-rebuild_bubbles_per_variant.py's own comment (lines ~109-114) describes the
-canonical settings (300000 steps, 64 walkers, cellwise Poisson MCMC, 13
-bins) as "EXPENSIVE ... order days per variant". That figure assumes
-early-stop never fires. In practice it
+rebuild_bubbles_per_variant.py's own comment (lines ~109-114) and the scope
+doc (sec 4.4 preamble, sec 6.1 P7) describe the canonical settings (300000
+steps, 64 walkers, cellwise Poisson MCMC, 13 bins) as "EXPENSIVE ... order
+days per variant". That figure assumes early-stop never fires. In practice it
 does: the committed baseline Fermi-bubble Stage-2 result at
 Totani_paper_check/mcmc/mcmc_results_fig2_3/ was built with these EXACT
 canonical flags and an IDENTICAL 8-component background (gas, ics, iso, ps,
@@ -141,14 +146,14 @@ TAGS = ["hardic_burst_m", "hardic_cont"]
 
 EXPECTED_IMPACT_NOTE = (
     "Expected impact: LITTLE TO NONE. The hard-IC coefficient is pinned at "
-    "exactly zero in every signal-band bin for burst_m/cont because the fit "
-    "would prefer a *negative* injected population there and the template is "
-    "sign-constrained. Re-extracting the bubbles changes the background the "
-    "residual is taken against; it cannot un-pin a coefficient sitting on its "
-    "zero bound for that reason. This run closes out a self-consistency point "
-    "that follows from fb_pos/fb_neg being residual-derived, so re-extraction "
-    "is required 'in principle' when the background changes; it is not "
-    "expected to change the hard-IC conclusion."
+    "exactly zero in every signal-band bin for burst_m/cont (hard_ic_results.md, "
+    "\"Headline\" table) because the fit would prefer a *negative* injected "
+    "population there and the template is sign-constrained (sec 4 item 1). "
+    "Re-extracting the bubbles changes the background the residual is taken "
+    "against; it cannot un-pin a coefficient sitting on its zero bound for that "
+    "reason. This run closes out a self-consistency point (scope "
+    "doc sec 4.4: bubbles are residual-derived, so re-extraction is required "
+    "'in principle'); it is not expected to change the injected-electron conclusion."
 )
 
 

@@ -86,7 +86,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--binsz", type=float, default=None)
     # Without this the fig2-7 component spectra were the only figure family
     # that ignored PLOT_STYLE entirely, so a conference run silently
-    # produced paper-styled plots. NB this is the paper plot style (canvas, ink,
+    # produced paper-styled plots. NB this is the *trinity* style (canvas, ink,
     # fonts); the config's own "plot_style" key is a different axis -- it picks
     # the Totani vs diagnostic panel layout -- and is left alone.
     add_style_argument(ap)

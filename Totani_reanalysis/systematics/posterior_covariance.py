@@ -2,11 +2,11 @@
 """
 Posterior template covariance from the pixelwise MCMC chains.
 
-The diffuse, bubble, Loop I and halo templates are competing descriptions of
-the same smooth Galactocentric residual, so combining one-at-a-time
-systematic variations in quadrature assumes an independence the model does
-not have. This script extracts the *actual* posterior correlation between
-template normalisations, per energy bin, directly from the retained
+posterior covariance check: the diffuse, bubble, Loop I and halo templates are
+competing descriptions of the same smooth Galactocentric residual, so combining
+one-at-a-time systematic variations in quadrature assumes an independence the
+model does not have. This script extracts the *actual* posterior correlation
+between template normalisations, per energy bin, directly from the retained
 pixelwise chains -- no re-running required.
 
 Inputs : mcmc/fit_results/pixelwise_mcmc/pixelwise_mcmc_results_fig6/mcmc_results_k*.npz
@@ -61,8 +61,8 @@ SHORT = {
     "giem": "GIEM",
 }
 
-# Templates that are competing descriptions of the same smooth, large-scale
-# Galactocentric residual. The halo is added at runtime.
+# Templates that are competing descriptions of the same
+# smooth, large-scale Galactocentric residual. The halo is added at runtime.
 LARGE_SCALE = ["gas", "ics", "loopA", "loopB", "fb_pos", "fb_neg", "iso"]
 
 
@@ -259,7 +259,7 @@ def main():
               if base_key(l) in LARGE_SCALE and not is_halo(l)]
     with open(os.path.join(args.outdir, "halo_correlation_summary.txt"), "w") as fh:
         fh.write("# Posterior correlation of the halo normalisation with every other template\n")
-        fh.write("# These are the degeneracies that a quadrature-sum systematic budget ignores.\n\n")
+        fh.write("# posterior covariance check: these are the degeneracies that quadrature ignores.\n\n")
         hdr = "".join(f"{d:>13s}" for j, d in enumerate(disp) if j != halo_idx)
         fh.write(f"{'E [GeV]':>10s}{hdr}{'  |  halo sigma/mean':>22s}\n")
         for k, e in enumerate(energies):

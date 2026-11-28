@@ -1,0 +1,23 @@
+# decay/decay_fit.py, 16 Nov 2026, after the unit-factor fix (robustness/the working notes (not distributed) sec. 38). Statistical only, template-level.
+# Commands: python decay/decay_fit.py ; python decay/decay_fit.py --profile <Totani_reanalysis>/mcmc/fit_results/pixelwise_mcmc/pixelwise_mcmc_results_fig7
+# Pre-fix output: decay/_superseded_20261116_unitfactor/decay_fit_summary.txt
+Units cross-check: J_pole = 3.971e+21 GeV^2/cm^5 (expect ~4.0e21)
+                   D_pole = 1.753e+22 GeV/cm^2
+
+Decay fit to the global_rho1 (rho^1) halo:
+chan   m_chi[GeV]       tau[s]  chi2/ndof tau/tau_IGRB
+bb           1112    6.464e+26      22.15     2.15e-02
+WW            788    4.722e+26      22.03     1.57e-02
+tautau        127    4.859e+26      32.75     1.62e-02
+
+(IGRB decay lower limit used for context: tau > 3e+28 s, ~TeV bbar.)
+Units cross-check: J_pole = 3.971e+21 GeV^2/cm^5 (expect ~4.0e21)
+                   D_pole = 1.753e+22 GeV/cm^2
+
+Decay fit to the mcmc/fit_results/pixelwise_mcmc/pixelwise_mcmc_results_fig7 (rho^1) halo:
+chan   m_chi[GeV]       tau[s]  chi2/ndof tau/tau_IGRB
+bb           1003    6.476e+26      19.84     2.16e-02
+WW            711    4.749e+26      21.23     1.58e-02
+tautau        119    4.763e+26      23.97     1.59e-02
+
+(IGRB decay lower limit used for context: tau > 3e+28 s, ~TeV bbar.)

@@ -3,13 +3,11 @@ r"""
 hardic_physics.py
 ==================
 Physics engine for the "hard inverse-Compton" (hardic) injected cosmic-ray
-population template: a spectral-mimic alternative-source test against the
-NFW-squared halo interpretation of Stenhouse, Ghag & Deppisch
-(arXiv:2607.08552). Quantifies whether a centrally-injected leptonic
-population, radiating via inverse-Compton off the interstellar radiation
-field, can reproduce the observed 20 GeV halo morphology and spectrum well
-enough to compete with (or replace) the dark-matter-annihilation halo
-template in the pixel-level fit.
+population template -- the injected cosmic-ray population test of Stenhouse, Ghag & Deppisch
+(arXiv:2607.08552).  See
+the design note for the hard-IC templates (not distributed)
+(sections 2-3) for the full derivation and design rationale this module
+implements; only a short summary is repeated here.
 
 What this computes
 -------------------
@@ -24,8 +22,8 @@ sight onto the analysis grid.
 
 Why full Klein-Nishina: at E_gamma ~ 20 GeV the starlight channel has
 4*gamma*eps/(m_e c^2) ~ 0.9 (order unity) -- the Thomson approximation is
-wrong for that channel.  CMB stays Thomson-safe, FIR picks up ~10%
-corrections.
+wrong for that channel (see scope doc sec 2.3).  CMB stays Thomson-safe,
+FIR picks up ~10% corrections.
 
 Everything internal to this module is computed in eV / cm / s / erg-free
 units (electron and photon energies in eV) to avoid unit-conversion bugs
@@ -72,11 +70,10 @@ single reference electron energy (0.7 TeV, matching the paper's own
 lambda(0.7 TeV) grid convention).  This keeps b0 a single constant, which
 is what makes the closed-form Green's function above valid; a fully
 energy-dependent b0(E) would require solving the loss trajectory
-numerically and was judged not worth the added complexity for a
-template-level physicality check (flagged here as an explicit assumption:
-**this is the one place this module goes beyond a literal "KN-weighted"
-prescription**, since that requirement does not by itself specify how the
-weighting should be implemented).
+numerically and was judged not worth the added complexity for a template-
+level study (flagged in the design note's assumption list, and
+again here: **this is the one place this module goes beyond the literal
+scope text**, which says "KN-weighted" without prescribing how).
 
 Continuous-injection variant:
 
@@ -111,11 +108,11 @@ represented as a single diluted blackbody, with the FIR and optical
 components additionally following a double-exponential Galactic disc,
 U_i(R, z) = U_i,sun * exp(-(R-R_sun)/R_i) * exp(-|z|/z_i).  Parameter
 values (local energy densities, disc scale lengths/heights) are
-*representative*, chosen to reproduce standard literature values for the
-mean photon energies and local energy densities of each ISRF component to
-within a quoted precision -- the actual GALPROP/Porter et al. ISRF FITS
-maps are not available on this machine.  This is flagged as the
-least-defensible ingredient in the model; the CMB-only bracket variant
+*representative*, chosen to reproduce the design note's Table (mean photon
+energies, local energy densities) to within the quoted precision -- the
+actual GALPROP/Porter et al. ISRF FITS maps are not available on this
+machine (scope doc sec 6.3).  This is flagged as the least-defensible
+ingredient in the design note (sec 2.3/6.2); the CMB-only bracket variant
 (``--isrf cmb_only``) exists specifically to test sensitivity to this
 choice, since the CMB component is exact and uniform.
 
@@ -127,16 +124,16 @@ needed for the diffusion/Gaussian maths).
 Time t, T: seconds internally; helper constructors accept Myr.
 Number density n_e(E_e, r): eV^-1 cm^-3.
 Emissivity q(E_gamma, r): photons cm^-3 s^-1 eV^-1 (*total*, not per
-steradian -- `project_los` divides by 4 pi, following the standard
-I = (1/4 pi) integral q ds line-of-sight convention).
+steradian -- `project_los` divides by 4 pi, per the design note's
+I = (1/4 pi) integral q ds convention).
 Final public dN/dE output (from `emissivity_grid` + `project_los` via
 `build_hardic_template.py`): ph cm^-2 s^-1 sr^-1 MeV^-1, matching
 `totani_helpers.totani_io` / `build_giem_template.py` convention.
 
 Self-tests
 ----------
-Run ``python hardic_physics.py --selftest`` for the unit-level checks:
-(1) diffusion-loss length closed form vs. direct numerical
+Run ``python hardic_physics.py --selftest`` for the unit-level checks the
+task requires: (1) diffusion-loss length closed form vs. direct numerical
 integration of D(E(t')) along the loss trajectory; (2) small-t limit
 lambda^2 -> 4 D t; (3) free-space burst Green's function integrates to
 unity (number conservation) when losses and the z_h boundary are switched
@@ -152,7 +149,7 @@ Blumenthal, G. R., & Gould, R. J. 1970, Rev. Mod. Phys., 42, 237.
 Jones, F. C. 1968, Phys. Rev., 167, 1159.
 Porter, T. A., Moskalenko, I. V., & Strong, A. W. 2006/2008 (ISRF, class
     of model this module's parametric ISRF is a stand-in for; the actual
-    tabulated maps are not on disk).
+    tabulated maps are not on disk, scope doc sec 6.3).
 """
 
 from __future__ import annotations
@@ -228,36 +225,75 @@ def blackbody_number_density(eps_ev, T_K: float):
 # ---------------------------------------------------------------------------
 
 
+L_SUN_ERG_S = 3.828e33  # IAU 2015 nominal solar luminosity [erg/s]
+
+
 @dataclass(frozen=True)
 class ISRFComponent:
+    """One diluted-blackbody ISRF component.
+
+    Spatial model = double-exponential disc  +  optional inverse-square
+    "bulge/inner-disc" term:
+
+        U(R, z) = U0 exp(-(R-R_sun)/R_i) exp(-|z|/z_i)
+                  + L_bulge / (4 pi c (r^2 + r_c^2)),   r^2 = R^2 + z^2
+
+    The inverse-square term is what the original (pre-2026-09) model
+    lacked.  With only the thin exponential disc (z_i = 0.15-0.35 kpc) the
+    starlight and dust fields at |z| >~ 1 kpc above the Galactic Centre are
+    10^2-10^4 times too weak compared with the Porter et al. (2008, 2017)
+    maps, so inside the |b| >= 10 deg ROI the template could only radiate
+    20 GeV photons by scattering the CMB (needing ~2.6 TeV electrons).
+    A point-like bulge of luminosity L_bulge seen from height z gives
+    U = L/(4 pi z^2 c), i.e. ~1.7 eV cm^-3 at 2 kpc for 10^10 L_sun,
+    which is the correct order (Porter et al. 2008, Fig. 4 class values).
+    r_c softens the divergence at r -> 0 and sets the GC value
+    U(0) = L/(4 pi c r_c^2); with r_c = 1 kpc and 10^10 L_sun that is
+    ~6.7 eV cm^-3, again the right order for the GC.  Set
+    L_bulge_lsun = 0 (default) to recover the legacy model exactly.
+    """
     name: str
     T_K: float  # representative blackbody temperature [K]
     U0_ev_cm3: float  # local (R=R_sun, z=0) energy density [eV cm^-3]
     R_scale_kpc: Optional[float]  # radial e-folding scale; None => uniform
     z_scale_kpc: Optional[float]  # vertical e-folding scale; None => uniform
+    L_bulge_lsun: float = 0.0  # inverse-square bulge/inner-disc luminosity [L_sun]
+    r_core_kpc: float = 1.0  # softening radius of the inverse-square term [kpc]
+
+    def U_bulge_at(self, R_kpc, z_kpc):
+        """Inverse-square term only [eV cm^-3]."""
+        R_kpc = np.asarray(R_kpc, dtype=float)
+        z_kpc = np.asarray(z_kpc, dtype=float)
+        if self.L_bulge_lsun <= 0.0:
+            return np.zeros(np.broadcast(R_kpc, z_kpc).shape, dtype=float)
+        r2_cm2 = (R_kpc ** 2 + z_kpc ** 2 + self.r_core_kpc ** 2) * KPC_CM ** 2
+        L_erg_s = self.L_bulge_lsun * L_SUN_ERG_S
+        return L_erg_s / (4.0 * np.pi * C_CM_S * r2_cm2) * EV_PER_ERG
 
     def U_at(self, R_kpc, z_kpc, R_sun_kpc: float):
         R_kpc = np.asarray(R_kpc, dtype=float)
         z_kpc = np.asarray(z_kpc, dtype=float)
         if self.R_scale_kpc is None or self.z_scale_kpc is None:
-            return np.full(np.broadcast(R_kpc, z_kpc).shape, self.U0_ev_cm3, dtype=float)
-        return (
-            self.U0_ev_cm3
-            * np.exp(-(R_kpc - R_sun_kpc) / self.R_scale_kpc)
-            * np.exp(-np.abs(z_kpc) / self.z_scale_kpc)
-        )
+            disc = np.full(np.broadcast(R_kpc, z_kpc).shape, self.U0_ev_cm3, dtype=float)
+        else:
+            disc = (
+                self.U0_ev_cm3
+                * np.exp(-(R_kpc - R_sun_kpc) / self.R_scale_kpc)
+                * np.exp(-np.abs(z_kpc) / self.z_scale_kpc)
+            )
+        return disc + self.U_bulge_at(R_kpc, z_kpc)
 
 
-R_SUN_KPC = 8.2  # matches the paper's own LOS geometry convention
+R_SUN_KPC = 8.2  # matches the paper's own LOS geometry convention (scope doc sec 5)
 
 # Representative ISRF components. CMB is exact; FIR/optical are
 # parametric stand-ins for the (unavailable) GALPROP/Porter et al. maps --
-# see module docstring.  T chosen so the number-weighted mean photon energy
-# <eps> = 2.701 kT matches standard literature values to the quoted
-# precision; U0/R_scale/z_scale are round numbers within the ranges
-# commonly quoted for the solar-neighbourhood ISRF (e.g. Porter,
-# Moskalenko & Strong-class models), NOT a fit to a specific published map
-# (unavailable on this machine).
+# see module docstring and scope doc sec 2.3/6.2/6.3.  T chosen so the
+# number-weighted mean photon energy <eps> = 2.701 kT matches the scope
+# doc's Table 1 to the quoted precision; U0/R_scale/z_scale are round
+# numbers within the ranges commonly quoted for the solar-neighbourhood
+# ISRF (e.g. Porter, Moskalenko & Strong-class models), NOT a fit to a
+# specific published map (unavailable, scope doc sec 6.3).
 T_CMB_K = 2.72548  # Fixsen 2009 COBE/FIRAS
 CMB_FIELD = ISRFComponent(
     name="cmb", T_K=T_CMB_K, U0_ev_cm3=u_blackbody_ev_cm3(T_CMB_K),
@@ -271,6 +307,41 @@ OPTICAL_FIELD = ISRFComponent(
 )
 DEFAULT_FIELDS: Sequence[ISRFComponent] = (CMB_FIELD, FIR_FIELD, OPTICAL_FIELD)
 CMB_ONLY_FIELDS: Sequence[ISRFComponent] = (CMB_FIELD,)
+
+# "Bulge" ISRF (added 2026-09-04, in response to a question on the
+# transport rates in Sec. III F 3).  Same disc terms as DEFAULT_FIELDS plus
+# an inverse-square bulge/inner-disc term so the starlight and dust fields
+# at |z| ~ 1-5 kpc above the GC are of the right order.  Luminosities:
+# optical/NIR bulge + inner disc ~1e10 L_sun (bulge stellar mass ~1e10
+# M_sun at M/L ~ 1; Licquia & Newman 2015 give the whole Galaxy at
+# 5e10 L_sun), FIR re-emission from the inner few kpc ~4e9 L_sun (the
+# Galaxy's total IR is ~1e10 L_sun, roughly 40% from R < 4 kpc).  Both are
+# order-of-magnitude anchors, not a fit; compare against Porter et al.
+# 2017 (GALPROP v56 public ISRF) when those maps are on disk.
+# Resulting values (R=0): optical 6.7 / 1.3 / 0.7 eV cm^-3 at z = 0 / 2 /
+# 3 kpc; FIR 2.7 / 0.5 / 0.3.  Legacy model at the same points: optical
+# 3.1 / 1e-2 / 6e-4; FIR 2.1 / 3e-6 / 4e-9.
+FIR_BULGE_FIELD = ISRFComponent(
+    name="fir", T_K=30.0, U0_ev_cm3=0.40, R_scale_kpc=5.0, z_scale_kpc=0.15,
+    L_bulge_lsun=4.0e9, r_core_kpc=1.0,
+)
+OPTICAL_BULGE_FIELD = ISRFComponent(
+    name="optical", T_K=3900.0, U0_ev_cm3=0.30, R_scale_kpc=3.5, z_scale_kpc=0.35,
+    L_bulge_lsun=1.0e10, r_core_kpc=1.0,
+)
+BULGE_FIELDS: Sequence[ISRFComponent] = (CMB_FIELD, FIR_BULGE_FIELD, OPTICAL_BULGE_FIELD)
+
+ISRF_MODELS = {"full": DEFAULT_FIELDS, "cmb_only": CMB_ONLY_FIELDS, "bulge": BULGE_FIELDS}
+
+
+def u_magnetic_ev_cm3(B_uG: float) -> float:
+    """Magnetic energy density B^2 / 8 pi [eV cm^-3] for B in microgauss.
+    Synchrotron losses have exactly the Thomson form with U_rad -> U_B, so
+    adding this to U_eff (KN factor eta = 1) is the correct way to include
+    them in the single-constant-b0 transport.  3 uG gives 0.22 eV cm^-3,
+    i.e. comparable to the CMB (0.26)."""
+    B_G = B_uG * 1.0e-6
+    return float(B_G ** 2 / (8.0 * np.pi) * EV_PER_ERG)
 
 
 # ---------------------------------------------------------------------------
@@ -307,7 +378,7 @@ def b0_from_ueff(U_eff_ev_cm3: float) -> float:
     """Energy-loss coefficient b0 [GeV^-1 s^-1] for dE/dt = -b0 E^2 (E in
     GeV), b0 = (4/3) sigma_T c U_eff / (m_e c^2)^2.
 
-    Verified against the standard analytic estimate
+    Verified against the design note's independently-quoted
     t_cool ~= 0.31 Myr (E/TeV)^-1 (U_eff/eV cm^-3)^-1
     in `_selftest_b0_calibration`.
     """
@@ -403,9 +474,9 @@ def effective_u_eff(E_ref_gev: float = 700.0, R_kpc: float = R_SUN_KPC, z_kpc: f
     P_i,Thomson(E_ref) is computed from the exact BG kernel (independent of
     position, since Thomson-regime universality means P_Thomson depends
     only on U_i, not T_i), then U_eff = sum_i eta_i * U_i(R,z).  This is
-    the simplest defensible implementation of the requirement that losses
-    use the same U_eff, KN-weighted for the optical term -- flagged in the
-    module docstring as the one deliberate departure from a literal
+    the "simplest defensible" implementation of the design note's "Losses
+    use the same U_eff (KN-weighted for the optical term)" -- flagged in
+    the module docstring as the one deliberate departure from a literal
     (fully energy-dependent) treatment.
     """
     gamma_ref = (E_ref_gev * EV_PER_GEV) / M_E_EV
@@ -662,9 +733,9 @@ def calibrate_burst_age(lambda_target_kpc: float, *, E_ref_gev: float = 700.0,
     (D0_scale = (target*margin / lambda_max)^2, since lambda_max^2 propto
     D0) so the target is reachable at a finite age close to t_cool, and
     reports the applied scale factor (this is the "requires enhanced D"
-    branch anticipated for the wider-lambda morphologies (burst_m,
-    burst_l); it is reported, not hidden -- see build_hardic_template.py
-    CLI output and the DBOOST FITS header keyword)."""
+    branch the design note's grid table anticipates for morphologies #2/#3;
+    it is reported, not hidden -- see build_hardic_template.py CLI output
+    and the DBOOST FITS header keyword)."""
     t_cool = 1.0 / (b0_gev1_s1 * E_ref_gev)
 
     def lam_kpc(t_s, d0_scale):
@@ -846,14 +917,14 @@ def _selftest_lambda_closed_form():
 
 
 def _selftest_b0_calibration():
-    # standard estimate: t_cool ~= 0.31 Myr (E/TeV)^-1 (U_eff/eV cm^-3)^-1
+    # scope doc: t_cool ~= 0.31 Myr (E/TeV)^-1 (U_eff/eV cm^-3)^-1
     b0 = b0_from_ueff(1.0)
     t_cool_s = 1.0 / (b0 * 1000.0)  # E=1 TeV=1000 GeV, U_eff=1 eV/cm3
     t_cool_myr = t_cool_s / MYR_S
     ok = abs(t_cool_myr - 0.31) / 0.31 < 0.02
     print(f"  [b0 calibration] t_cool(1 TeV, 1 eV/cm3) = {t_cool_myr:.4f} Myr "
-          f"(standard estimate: ~0.31 Myr)  {'PASS' if ok else 'FAIL'}")
-    assert ok, "b0 normalisation does not reproduce the standard t_cool coefficient"
+          f"(scope doc: ~0.31 Myr)  {'PASS' if ok else 'FAIL'}")
+    assert ok, "b0 normalisation does not reproduce the design note's t_cool coefficient"
 
 
 def _selftest_number_conservation():
@@ -982,8 +1053,8 @@ def _selftest_thomson_limit():
 
 
 def _selftest_kn_suppression_starlight():
-    # At E_e ~ 65 GeV (Thomson estimate for 20.8 GeV photons off
-    # starlight), 4 gamma eps/mec^2 ~ 0.9 -- order-unity KN
+    # scope doc Table: at E_e ~ 65 GeV (Thomson estimate for 20.8 GeV
+    # photons off starlight), 4 gamma eps/mec^2 ~ 0.9 -- order-unity KN
     # suppression is expected for the optical field at the energies that
     # matter for this template.
     gamma = (700.0 * EV_PER_GEV) / M_E_EV  # 0.7 TeV reference

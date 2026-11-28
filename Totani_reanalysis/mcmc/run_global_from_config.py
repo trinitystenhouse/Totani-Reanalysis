@@ -156,10 +156,30 @@ def _find_point_source_catalog(
 
 
 def _selected_for_psf(label: str, selectors: Iterable[str]) -> bool:
+    """Does this label name a component that should be PSF-folded?
+
+    Matching is on the label's PREFIX, not an arbitrary substring. The
+    selectors in psf_labels name component FAMILIES ("nfw", "gas", "ics",
+    "loopA", "loopB"), and every template that should be folded carries its
+    family at the front of its name, e.g. gas_iem_sl_z6, ics_steepb,
+    nfw_NFW_g1_rho2_....
+
+    Substring matching was the original behaviour and it silently mis-selected
+    the ICS-morphology variants' BUBBLE templates,
+    fb_{pos,neg}_ics_morphology_{steep,flat}, because those names happen to
+    contain "ics". Those four were therefore PSF-folded while the baseline's
+    fb_pos/fb_neg and every other variant's bubbles were not, which is both
+    inconsistent and, combined with the sign bug then present in
+    psf_utils._convolve_plane, produced a numerically empty fb_neg and a
+    runaway fit. Across the 146 distinct labels in the config set, prefix and
+    substring matching differ on exactly those four labels and no others
+    (checked 14 September 2026), so this restores the intended behaviour
+    without altering any other component.
+    """
     lab_l = str(label).lower()
     for sel in selectors:
         sel_l = str(sel).lower()
-        if lab_l == sel_l or sel_l in lab_l:
+        if lab_l == sel_l or lab_l.startswith(sel_l):
             return True
     return False
 
@@ -288,6 +308,10 @@ def _build_argv(cfg: Dict[str, Any], *, cfg_dir: str) -> List[str]:
     if ext_mask is not None:
         _add_arg(argv, "--ext-mask", ext_mask)
 
+    # Non-default floor on the negative-allowed components. Absent from every
+    # published config, so this is a no-op unless a config sets it explicitly.
+    _add_arg(argv, "--neg-floor", cfg.get("neg_floor"))
+
     _add_arg(argv, "--roi-lon", cfg.get("roi_lon"))
     _add_arg(argv, "--roi-lat", cfg.get("roi_lat"))
     _add_arg(argv, "--disk-cut", cfg.get("disk_cut"))
@@ -318,6 +342,13 @@ def _build_argv(cfg: Dict[str, Any], *, cfg_dir: str) -> List[str]:
     _add_arg(argv, "--poisson-cexp-floor", cfg.get("poisson_cexp_floor"))
     _add_arg(argv, "--error-method", cfg.get("error_method"))
 
+    init_values = cfg.get("init_values")  # {label: value}, 2026-09-06
+    if init_values:
+        argv.append("--init-values")
+        argv.extend([f"{k}={v}" for k, v in dict(init_values).items()])
+    isd = cfg.get("init_scale_from_dir")  # [dir, scale], 2026-10-29
+    if isd:
+        argv.extend(["--init-scale-from-dir", str(_abspath_from(cfg_dir, isd[0])), str(isd[1])])
     fix_labels = cfg.get("fix_labels")
     if fix_labels is not None:
         argv.append("--fix-labels")

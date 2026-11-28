@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Launch the pixelwise MCMC hardening runs for the hard inverse-Compton
-# (injected cosmic-ray population) variants, burst_m and cont.
+# Launch the pixelwise MCMC hardening runs for the hard-IC (injected cosmic-ray
+# population) variants, burst_m and cont.
 #
 # Why: the deterministic per-bin fits (mcmc/configs/systematics/hardic_burst_m.json,
-# hardic_cont.json) already show the hard-IC coefficient pinned at exactly
-# zero in the signal band (k04/k05/k06) and the halo amplitude ratio at 1.000,
-# and agree with the MCMC to ~5% across well-populated bins. This script
-# exists to harden the *correlation* estimate (r(halo, hard-IC) etc.) with
-# real posterior chains, via systematics/posterior_covariance.py, for these
-# same two variants. It is not expected to change the qualitative conclusion.
+# hardic_cont.json; see private notes) already show the
+# hard-IC coefficient pinned at exactly zero in the signal band (k04/k05/k06)
+# and the halo amplitude ratio at 1.000, and agree with the MCMC to ~5% across
+# well-populated bins. This script exists to harden the *correlation* estimate
+# (r(halo, hard-IC) etc.) with real posterior chains, via
+# systematics/posterior_covariance.py, for exactly the same two variants
+# selected by hard_ic_results.md sec 4 caveat 2. It is not expected to change
+# the qualitative conclusion.
 #
 # Cost, read from the code (not guessed): base_pixelwise.json (used by every
 # pixelwise_* config, this one included) sets nwalkers=64, nsteps<=60000,
@@ -20,7 +22,7 @@
 # that same cost again. DO NOT launch both unattended without accounting for
 # ~4-6 days of combined wall time.
 #
-# Usage (run from the repo root, fermi conda env active):
+# Usage (run from the repository repo root, fermi conda env active):
 #   bash Totani_reanalysis/mcmc/run_pixelwise_hardic.sh                 # both variants, full run
 #   bash Totani_reanalysis/mcmc/run_pixelwise_hardic.sh burst_m         # one variant only
 #   bash Totani_reanalysis/mcmc/run_pixelwise_hardic.sh cont
@@ -63,12 +65,12 @@ for arg in "$@"; do
         --dry-run)
             DRY_RUN="--dry-run"
             ;;
-        burst_m|cont)
+        burst_m|cont|bulge_burst_l|bulge_burst_m)
             VARIANTS="$VARIANTS $arg"
             ;;
         *)
             echo "Unrecognised argument: $arg" >&2
-            echo "Usage: $0 [burst_m|cont] [--dry-run]" >&2
+            echo "Usage: $0 [burst_m|cont|bulge_burst_l|bulge_burst_m] [--dry-run]" >&2
             exit 1
             ;;
     esac

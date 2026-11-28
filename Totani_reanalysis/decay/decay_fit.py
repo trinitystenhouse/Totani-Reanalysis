@@ -41,8 +41,7 @@ from core.totani_data_loader import _MCMC_DIRS, load_halo_spectrum  # noqa: E402
 
 # Via Lactea II NFW (Totani Sec. 3.3) -- same as the templates.
 RS, RVIR, R0, RHOS, GAMMA = 21.0, 402.0, 8.0, 8.1e6, 1.0   # kpc, Msun/kpc^3
-MSUN_KPC3_TO_GEV_CM3 = 3.817e-8
-KPC_TO_CM = 3.0857e21
+from core.astro_units import d_msun_kpc2_to_gev_cm2, j_msun2_kpc5_to_gev2_cm5  # noqa: E402  (NOTES sec. 38)
 
 # Published decay lower limits on tau (s), b bbar, ~TeV (order-of-magnitude, for context):
 #   IGRB (Blanco & Hooper 2019; Cohen et al. 2017): tau > few x 10^28 s
@@ -64,12 +63,12 @@ def pole_los_integral(power, smax=50.0 * RVIR, ns=400000):
 
 def D_pole_GeV_cm2():
     D_msun_kpc2 = pole_los_integral(1.0)              # Msun/kpc^2
-    return D_msun_kpc2 * MSUN_KPC3_TO_GEV_CM3 * KPC_TO_CM
+    return d_msun_kpc2_to_gev_cm2(D_msun_kpc2)
 
 
 def J_pole_GeV2_cm5():
     J_msun2_kpc5 = pole_los_integral(2.0)             # Msun^2/kpc^5
-    return J_msun2_kpc5 * MSUN_KPC3_TO_GEV_CM3 ** 2 * KPC_TO_CM
+    return j_msun2_kpc5_to_gev2_cm5(J_msun2_kpc5)
 
 
 def fit_channel(channel, halo, masses, table_path=None):

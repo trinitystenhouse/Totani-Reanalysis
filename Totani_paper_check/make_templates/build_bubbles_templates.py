@@ -605,7 +605,7 @@ def _plot_totani_fig1_like(
     disk_cut_deg: float,
     target_mev: List[float],
     vmax_mev: List[float],
-    psc_path: str | None,
+    psc_path: Optional[str],
 ) -> None:
     if "fb_flat" not in labels:
         raise RuntimeError("Cannot build Totani Fig.1-style bubble image without 'fb_flat' in --components")
