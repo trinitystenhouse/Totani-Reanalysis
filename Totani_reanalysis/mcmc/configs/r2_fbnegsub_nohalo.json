@@ -1,0 +1,26 @@
+{
+  "_comment": "REMAINING_WORK.md R2 (27 Oct 2026): r2_fig4_edep (no halo, edep mask) with fb_neg allowed only to subtract (coefficient >= 0, template <= 0). negative_keys names no template, so every coefficient is >= 0 (an empty list would pass a bare --negative-keys flag). k03-k07. Totani-style init. 2 Delta lnL against r2_fbnegsub_data is a diagnostic, read only after the R2 gate.",
+  "base_config": "base_pixelwise.json",
+  "name": "pixelwise_r2_fbnegsub_nohalo",
+  "mcmc_dir": "../pixelwise_r2/r2_fbnegsub_nohalo",
+  "ext_mask": "../../../fermi_data/totani/processed/templates/mask_sources_combined_edep.fits",
+  "include_disk": false,
+  "disk_cut": 10.0,
+  "roi_lat": 60.0,
+  "negative_keys": [
+    "none_allowed_negative"
+  ],
+  "energy_bin_workers": 1,
+  "mcmc_workers": 1,
+  "progress": false,
+  "labels": [
+    "gas_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_psf",
+    "fb_pos",
+    "fb_neg"
+  ]
+}

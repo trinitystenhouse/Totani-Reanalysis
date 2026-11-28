@@ -1,0 +1,21 @@
+{
+  "_comment": "2026-09-04 bulge-ISRF hard-IC template (starlight/dust inverse-square term + 3 uG synchrotron; electrons still injected at the GC point, only the radiation field changed). Signal-band bins k04-k06 only: the deterministic co-fit pins theta_hc at the zero boundary there so the Fisher r(halo,hc) is undefined, and the replacement test recovers 79% of the band likelihood (systematics/hardic_bulge_report.md), so this variant needs a posterior behind it. Extend to 'all' once the band is done. Seeds from the deterministic global fit in init_from_dir.",
+  "base_config": "base_pixelwise.json",
+  "name": "pixelwise_mcmc_hardic_bulge_burst_l",
+  "mcmc_dir": "../pixelwise_mcmc_results_hardic_bulge_burst_l",
+  "init_from_dir": "../global_systematics/hardic_bulge_burst_l",
+  "energy_bins": [4, 5, 6],
+
+  "labels": [
+    "gas_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_psf",
+    "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno_psf",
+    "hardic_bulge_burst_l_psf",
+    "fb_pos",
+    "fb_neg"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": "REMAINING_WORK.md R1 (27 Oct 2026): r2_cholis_iii_data rerun for k12 only, nsteps 120000 (N/tau was 26.5 at 60000). Everything else identical to r2_cholis_iii_data.json. Pass: N/tau >= 50.",
+  "base_config": "base_pixelwise.json",
+  "name": "pixelwise_r2_cholis_iii_data_long",
+  "mcmc_dir": "../pixelwise_r2/r2_cholis_iii_data_long",
+  "init_from_dir": "../global_systematics/r2_cholis_seed_iii",
+  "ext_mask": "../../../fermi_data/totani/processed/templates/mask_sources_combined_edep.fits",
+  "include_disk": false,
+  "disk_cut": 10.0,
+  "roi_lat": 60.0,
+  "nsteps": 120000,
+  "negative_keys": [
+    "nfw",
+    "fb_neg"
+  ],
+  "energy_bin_workers": 1,
+  "mcmc_workers": 1,
+  "progress": false,
+  "labels": [
+    "gas_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_psf",
+    "nfw_rho2split_b00_20_l00_20_psf",
+    "nfw_rho2split_b00_20_l20_40_psf",
+    "nfw_rho2split_b00_20_l40_180_psf",
+    "nfw_rho2split_b20_90_l00_20_psf",
+    "nfw_rho2split_b20_90_l20_40_psf",
+    "nfw_rho2split_b20_90_l40_180_psf",
+    "cholis_flatE_psf",
+    "cholis_inner_psf",
+    "cholis_cocoons_psf"
+  ]
+}

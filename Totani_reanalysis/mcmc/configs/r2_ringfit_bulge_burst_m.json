@@ -1,0 +1,29 @@
+{
+  "_comment": "Round-2 test A6b: published pixelwise fig6 setup with the rho^2 halo REPLACED by hardic_bulge_burst_m_psf (own-fit excess for the ring-profile comparison). Bins k04-k06 only. Seed = deterministic replacement fit mcmc/hardic_only/bulge_burst_m. See robustness_r2/the scope note.",
+  "base_config": "base_pixelwise.json",
+  "name": "pixelwise_r2_ringfit_bulge_burst_m",
+  "mcmc_dir": "../pixelwise_r2/r2_ringfit_bulge_burst_m",
+  "init_from_dir": "../global_systematics/r2_ringfit_bulge_burst_m_seed",
+  "ext_mask": "../../../fermi_data/totani/processed/templates/mask_sources_combined_edep.fits",
+  "include_disk": false,
+  "disk_cut": 10.0,
+  "roi_lat": 60.0,
+  "negative_keys": [
+    "nfw",
+    "fb_neg"
+  ],
+  "energy_bin_workers": 1,
+  "mcmc_workers": 1,
+  "progress": false,
+  "labels": [
+    "gas_psf",
+    "iso",
+    "ps",
+    "loopA_psf",
+    "loopB_psf",
+    "ics_psf",
+    "hardic_bulge_burst_m_psf",
+    "fb_pos",
+    "fb_neg"
+  ]
+}

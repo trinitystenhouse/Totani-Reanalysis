@@ -1,0 +1,164 @@
+{
+  "variants": [
+    {
+      "name": "ics_morphology_steep_bcut10_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 10.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut10_rho2.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut10_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 10.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut10_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut9_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 9.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut9_rho2.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut9_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 9.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut9_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut5_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 5.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut5_rho2.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut5_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 5.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut5_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut1_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 1.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut1_rho2.json"
+    },
+    {
+      "name": "ics_morphology_steep_bcut1_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_steep",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 1.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_steep_bcut1_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut10_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 10.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut10_rho2.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut10_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 10.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut10_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut9_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 9.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut9_rho2.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut9_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 9.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut9_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut5_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 5.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut5_rho2.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut5_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 5.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut5_nohalo.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut1_rho2",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "rho2",
+      "halo_label": "nfw_NFW_g1_rho2_rs21_R08_rvir402_ns2048_normpole_pheno",
+      "disk_cut": 1.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut1_rho2.json"
+    },
+    {
+      "name": "ics_morphology_flat_bcut1_nohalo",
+      "group": "diskcut_scan",
+      "parent": "ics_morphology_flat",
+      "profile": "nohalo",
+      "halo_label": null,
+      "disk_cut": 1.0,
+      "roi_lat": 60.0,
+      "config": "mcmc/configs/systematics/ics_morphology_flat_bcut1_nohalo.json"
+    }
+  ]
+}

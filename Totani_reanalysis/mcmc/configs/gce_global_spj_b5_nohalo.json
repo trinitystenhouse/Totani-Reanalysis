@@ -1,0 +1,25 @@
+{
+  "base_config": "gce_global_base.json",
+  "name": "gce_global_spj_b5_nohalo",
+  "global_dir": "../global_systematics/r2_spj_b5_nohalo",
+  "roi_lon": 60,
+  "roi_lat": 60,
+  "include_disk": false,
+  "energy_bins": "all",
+  "verbosity": 1,
+  "labels": [
+    "gas",
+    "iso",
+    "ps",
+    "loopA",
+    "loopB",
+    "ics",
+    "fb_pos",
+    "fb_neg"
+  ],
+  "_comment": "Deterministic seed for the joint spectral fit (spectral_joint/the scope note). |b| >= 5, nohalo. The pixelwise run r2_spj_* starts from it.",
+  "disk_cut": 5.0,
+  "negative_keys": [
+    "fb_neg"
+  ]
+}
