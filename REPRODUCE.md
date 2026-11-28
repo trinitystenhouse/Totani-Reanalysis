@@ -42,6 +42,121 @@ one-paragraph summary, cross-checked against Sec. II A of the paper:
 
 ---
 
+## Round 2: the second version of the paper
+
+Everything in this section is new for the second version. The first-version
+commands below (Stages 0 to 2) are unchanged and still describe the pixel-level
+fit, the mass scan and the systematics chain. Run all commands from the
+repository root with `Totani_reanalysis/` on the Python path, which
+`pip install -e .` arranges.
+
+### Locations that the round-2 code reads
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `R2_CACHE` | Folder of finished fit directories (`r2_*/mcmc_results_k??.npz`) that the round-2 report scripts read | `r2/r2cache` at the repository root |
+| `HALO_LOCAL_DATA` | Folder holding the cluster mirror (`cluster_run_tree/`, with the run configurations and a reduced `fermi_data/`) | `local_data` beside the repository |
+| `HALO_FIGURES_DIR` | Where `make_paper_r2_figures.py` writes figures | `paper_figures/` at the repository root |
+| `HALO_FIG_INPUTS_DIR` | Optional copy of the counts, exposure, templates and mask used by the map figures | unset |
+| `HALO_POSTERIOR_ROOT` | Folder of pixel-level posterior summaries | `pixelwise_mcmc/` at the repository root |
+
+None of these folders is shipped. A script that needs one says so and stops.
+
+### What is stored, and what each figure and table needs
+
+Each analysis folder under `Totani_reanalysis/robustness/` keeps its report
+JSON beside its scripts (`ENVELOPE.json`, `DM_FITS.json`, `null_stage1_report.json`
+and so on). The figure script reads these directly. The mass-scan tables are
+under `Totani_reanalysis/results/pppc_mass_scan/` and the covariance tables under
+`Totani_reanalysis/results/posterior-covariance/`.
+
+Figures come from one script:
+
+```bash
+python Totani_reanalysis/robustness/make_paper_r2_figures.py --only <name> [<name> ...]
+# writes pdf and png into paper_figures/ (or --out-dir, or $HALO_FIGURES_DIR)
+```
+
+| Figure or table in the paper | `--only` name | Stored inputs it reads | Runs from this repository alone |
+|---|---|---|---|
+| Pole flux profiles | `f8_pole_flux_profiles` | pixel-level and cellwise posterior summaries | no, needs the posterior (Stage 2) |
+| Envelope (halo coefficient and likelihood gain) | `envelope_paper_v2` | `envelope/ENVELOPE.json`, `envelope/RANGES_2D_3D.json` | yes |
+| Morphology (ring profile, splits) | `morphology_paper` | `ring_profile/A6_ring_profile.json`, `bubble_interior/BINT_ring_profile.json`, `longitude_split/A5b_shape.json`, `ics_longitude/A5c_ics_split.json` | yes |
+| Spherical residual maps | `residual_spherical_paper` | fit directories, counts, exposure, templates, mask | no, needs run output and the Fermi-LAT products |
+| Bubble-interior maps | `bint_maps` | the same | no |
+| Bubble-interior spectra | `bint_spectra` | `bubble_interior/BINT_components.json`, `BINT_dm_curves.json`, `BINT_dm_fits.json` | yes |
+| Disk-cut scan | `diskcut_ratio_left` | `Totani_reanalysis/figures/diskcut/report/diskcut_pixelwise_report.md` | yes |
+| Foreground systematics of the dark matter reading | `envelope_dm_paper` | `envelope/ENVELOPE.json`, `DM_FITS.json`, `RANGES_2D_3D.json` | yes |
+| Posterior template covariance | `f_posterior_template_covariance` | `posterior_corr/CORR_ENV.json` | yes |
+| Annihilation fit | `f_annih_bb_WW` | posterior summary, `results/pppc_mass_scan/` | no, needs the posterior |
+| Dwarf tension, both channels | `f_dsph_tension_WW_bb_twocomp` | posterior summary, `results/pppc_mass_scan/`, `envelope/*.json` | no, needs the posterior |
+| Null-mock halo coefficient (appendix) | `null_mocks_paper` | `null_mocks/null_stage1_report.json`, `null_stage2_report.json`, `envelope/ENVELOPE.json` | yes |
+| Envelope table | n/a | `python Totani_reanalysis/robustness/envelope/make_envelope_tex.py --out envelope_table.tex` | yes |
+| Dark matter fit table (appendix) | n/a | `python Totani_reanalysis/robustness/envelope/make_dm_table_tex.py --out dm_table.tex` | yes |
+
+The fourth column was checked on a clean working tree of this repository with
+none of the variables above set. The two tables and the figures marked "yes" were
+rebuilt and compared with the copies used in the manuscript. The two tables and
+the covariance row table are identical to them, and the text of every rebuilt
+figure matches.
+
+The figure script imports the first-version figure code
+(`Totani_reanalysis/make_paper_results_figures.py`) for the baseline-only
+figures. Panels are drawn with `helpers/plot_style.py`.
+
+### Rebuilding an analysis from run output
+
+Every analysis folder has a `README.md` with its question, its inputs and its
+limitations. The reports are regenerated from finished fits with the analysis's
+own script, for example:
+
+```bash
+python Totani_reanalysis/robustness/envelope/envelope.py            # ENVELOPE.json
+python Totani_reanalysis/robustness/envelope/dm_fits.py             # DM_FITS.json
+python Totani_reanalysis/robustness/null_mocks/null_mocks.py        # null_stage*_report.json
+python Totani_reanalysis/robustness/bubble_interior/bubble_interior.py
+python Totani_reanalysis/robustness/reverse_injection/reverse_injection.py
+python Totani_reanalysis/robustness/injected_electrons/ie_chz_constnorm_read.py
+python Totani_reanalysis/robustness/posterior_corr/posterior_corr_envelope.py
+```
+
+Each of these needs the finished fit directories in `R2_CACHE` (or the cluster
+mirror), which come from the pixel-level fit in Stage 2 run with the
+configurations under `Totani_reanalysis/mcmc/configs/`. The run identifiers
+(`r2_*`) in those configurations are the names of the fit directories the report
+scripts look for. The three-dimensional GALPROP analyses (`galprop_3d/`,
+`r085_3d/`) read GALPROP output that is not shipped. The GALPROP code, its
+parameter files and its output are not part of this repository.
+
+`common/results_registry.yaml` lists, for every test, the runs it needs, the
+gate it must pass before its report is read, and the report step. Run
+`python Totani_reanalysis/robustness/common/collect_results.py status` to see which
+runs are present.
+
+### Checks that should hold before a report is read
+
+- Pixel-level fits: the integrated autocorrelation time must give at least 50
+  independent samples (N / tau >= 50), with burn-in removed by the detection in
+  `Totani_reanalysis/systematics/posterior_covariance.py` (`detect_burnin`).
+- Spectral-fit code: the stored baseline scan under
+  `Totani_reanalysis/results/pppc_mass_scan/pixelwise_global_fig6/bb/` reads
+  716 GeV with $\chi^2/\nu \simeq 7.5$ (11 degrees of freedom), and any change to
+  the spectral-fit code must reproduce it.
+- Every analysis fixes its acceptance criteria before its data result is read.
+  Several scripts refuse to read the data result until the gate has passed.
+
+### Tests
+
+```bash
+python -m pytest Totani_reanalysis/robustness Totani_reanalysis/core -q
+```
+
+The tests that need run output or the Fermi-LAT products are skipped or fail
+with a message saying which input is missing. `tests/test_smoke.py` needs the
+cellwise posterior summary for one check, which is regenerated in Stage 2.
+
+---
+
 ## Stage 0 — Install
 
 ```bash
@@ -533,7 +648,10 @@ posterior.
 
 ---
 
-## Every paper figure, and the command that makes it
+## Every first-version paper figure, and the command that makes it
+
+The second version draws its figures with `robustness/make_paper_r2_figures.py`
+(see the Round 2 section). The table below is for the first version.
 
 All nine figures are drawn by `Totani_reanalysis/make_paper_results_figures.py
 --only <N> --out-dir Totani_reanalysis/paper_plots` (run with no `--only` to
@@ -571,7 +689,13 @@ self-inconsistent set of plots out of this repository.
 | Fig. 8 (`fig:veldep`) | `f_dsph_tension_WW_bb` | 4 | The bb/WW mass scans plus **both** bands from `total_systematic_band.py` — this is the two-panel figure that needs the per-channel `R_BAND` dict |
 | Fig. 9 (`fig:decay`) | `f_decay_rho1` | 6 | The tautau/bb/WW mass scans on the rho^1 (decay-like) profile |
 
-### Headline numbers and where they come from
+### Headline numbers and where they come from (first version)
+
+The values in this table are those of the first version of the paper. The
+second version recomputes the dwarf-tension band without counting the dwarf
+J-factor uncertainty twice and over the envelope of the Round 2 section, so
+use `robustness/envelope/` and `robustness/common/dm_limits.py` for current
+values. The commands remain valid.
 
 | Number in the paper | Value | Command |
 |---|---|---|
@@ -608,6 +732,8 @@ scan, or a mass scan run on a grid other than the fixed one.
 | `Totani_reanalysis/systematics/` | Fermi-bubble re-extraction, systematic-band propagation |
 | `Totani_reanalysis/velocity_dep/` | Velocity-dependent cross section / dSph tension study |
 | `Totani_reanalysis/decay/` | Decaying-DM alternative fit |
+| `Totani_reanalysis/robustness/` | Round-2 analyses, stored reports and the round-2 figure script |
+| `Totani_reanalysis/results/` | Stored mass-scan, covariance and systematics tables |
 | `Totani_paper_check/data_download/` | Fermi-LAT query + Fermitools processing pipeline |
 | `Totani_paper_check/make_templates/` | Counts-space template construction |
 | `Totani_paper_check/mcmc/` | Cellwise fit code (writes its posteriors here) |

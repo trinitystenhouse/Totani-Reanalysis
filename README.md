@@ -11,6 +11,7 @@ further robustness tests of the excess.
 | Paper | [arXiv:2607.08552](https://arxiv.org/abs/2607.08552) |
 | Code archive | [doi:10.5281/zenodo.21280724](https://doi.org/10.5281/zenodo.21280724) |
 | Reproducing a figure or number | [REPRODUCE.md](REPRODUCE.md) |
+| Round-2 additions | [CHANGELOG.md](CHANGELOG.md), and the section "Round 2" below |
 | Data | *Fermi*-LAT Pass 8, fetched as described in [docs/DATA_FETCH.md](docs/DATA_FETCH.md) |
 | Licence | MIT |
 
@@ -58,20 +59,53 @@ Each test asks one question of the excess.
 
 Paths in this table are relative to `Totani_reanalysis/`.
 
+## Round 2
+
+The second version of the paper adds a foreground envelope, a set of tests of
+the interpretation, and a rebuilt dark matter section. This repository carries
+the code behind all of it, the run configurations, and the small stored outputs
+that the figures and tables are drawn from. Every analysis lives in its own
+folder under `Totani_reanalysis/robustness/`, with a `README.md` stating its
+question, its template set and its limitations.
+
+| Paper topic | What it does | Where (under `Totani_reanalysis/robustness/` unless stated) |
+|---|---|---|
+| Foreground envelope | Halo coefficient and likelihood gain for every admissible foreground and bubble template set, with the admissibility rules in one file | `envelope/` (`envelope.py`, `admissibility.yaml`, `ENVELOPE.json`, `RANGES_2D_3D.json`) |
+| Dark matter fits per member | Best mass, cross section and chi-squared for every envelope member and channel, and the dwarf-tension band | `envelope/dm_fits.py`, `envelope/DM_FITS.json`, `common/dm_limits.py` |
+| Foreground-mismatch null mocks | Halo coefficient induced when the true sky has no halo and the fitting foreground differs | `null_mocks/` |
+| Bubble interior and rebuilt bubbles | Whether the Fermi-bubble interior or a rebuilt bubble template absorbs the halo | `bubble_interior/`, `bubble_rebuild/` |
+| Comparison with Cholis, Hu and Zhong | Their bubble components reproduced and re-fitted with our templates | `cholis_bubbles/` |
+| Injected electron population | Inner-Galaxy electron bursts as an alternative to a halo, across foregrounds, and the reverse-injection check | `injected_electrons/`, `reverse_injection/` |
+| Morphology | Ring profiles, longitude and latitude splits, spherical residuals | `ring_profile/`, `longitude_split/`, `ics_longitude/`, `latitude_bands/`, `psi_shells/`, `residuals/`, `sphericity_3d/` |
+| Three-dimensional GALPROP | Analysis of v57 three-dimensional runs and their validation (the GALPROP runs themselves are not included) | `galprop_3d/`, `r085_3d/` |
+| Point sources and masks | Faint-source populations and source-mask stress tests | `point_sources/`, `masking/` |
+| Posterior covariance across the envelope | Halo correlation with every other template | `posterior_corr/` |
+| Cascade and W+W-/ZZ spectra | Light-mediator cascade spectra and the W+W- to ZZ ratio | `cascade_spectra/`, `ww_zz_ratio/` |
+| Disk cut and the Galactic Centre excess | Halo coefficient against the inner latitude cut | `Totani_reanalysis/systematics/diskcut_pixelwise_report.py`, `Totani_reanalysis/figures/diskcut/` |
+| Paper figures | Every round-2 figure and the two LaTeX tables | `make_paper_r2_figures.py`, `Totani_reanalysis/make_paper_results_figures.py`, `envelope/make_envelope_tex.py`, `envelope/make_dm_table_tex.py` |
+
+The stored outputs are JSON reports beside each analysis, plus the mass-scan
+and covariance tables under `Totani_reanalysis/results/`. Fit chains, per-pixel
+maps, the `Fermi`-LAT data and GALPROP itself are not included.
+
 ## Main results
 
 The pixel-level fit confirms an NFW²-like halo excess independently. Adding the
-halo improves the fit by $2\sum_k\Delta\ln\mathcal{L}_k \simeq 1.7\times10^{3}$
-across the 13 energy bins, about 930 of it in the 10-40 GeV signal band. This is
-a template-level diagnostic of fit improvement, not a significance in sigma,
-because the conditions for a chi-squared-distributed likelihood ratio are not
-met here.
+halo to the baseline fit improves the likelihood by $2\Delta\ln\mathcal{L} = 927$
+over 10-40 GeV. This is a template-level diagnostic of fit improvement, not a
+significance in sigma, because the conditions for a chi-squared-distributed
+likelihood ratio are not met here.
 
-Read as dark matter annihilation, the excess needs a cross section a few times
-above the stacked dwarf limit. The ratio of the two is R_bb = 5.1 (1.6 to 9.8)
-and R_WW = 4.1 (1.2 to 7.7) across the full systematic budget. The repository
-computes these numbers and does not resolve the tension. The result is framed
-as consistency with dark matter annihilation, not as a detection.
+Read as dark matter annihilation, the baseline b-bbar fit gives a mass of
+716 GeV and a cross section a few times above the stacked dwarf limit
+(R = 5.1), with a poor absolute fit, $\chi^2/\nu \simeq 7.5$. How these move
+across the foreground envelope, and the dwarf-tension band that carries the
+envelope and the halo J-factor term, are given in the paper and are produced by
+`Totani_reanalysis/robustness/envelope/` and `Totani_reanalysis/robustness/common/dm_limits.py`.
+The repository computes these numbers and does not resolve the tension. The
+result is framed as consistency with dark matter annihilation, not as a
+detection. Numbers quoted in the first release of this repository were for the
+first version of the paper and are superseded by the paper's current values.
 
 ## Install
 
@@ -108,6 +142,9 @@ Totani_reanalysis/        pixel-level reanalysis (arXiv:2607.08552)
   morphology/                 angular-profile diagnostics, including the
                              per-energy-bin inner-power scan
   figures/                    per-figure plotting scripts
+  robustness/                 round-2 analyses, one folder each, with stored JSON reports,
+                             and make_paper_r2_figures.py for the round-2 figures
+  results/                    stored mass-scan, covariance and systematics tables
   data/                       PPPC4DMID table, Boddy/Hoof reference limits
   *.py                        top-level analysis/audit scripts
 
@@ -135,12 +172,14 @@ data this repository does not ship.
 
 ### What's committed vs. what you regenerate
 
-This repository ships the analysis code, the digitised reference limit
-tables, and the per-dwarf SED/TS-profile data. It does **not** ship the raw
+This repository ships the analysis code, the run configurations, the digitised
+reference limit tables, the per-dwarf SED/TS-profile data, and the small stored
+outputs listed in `REPRODUCE.md` (JSON reports of the round-2 analyses, the mass
+scan tables and the posterior-covariance tables). It does **not** ship the raw
 *Fermi*-LAT event files, the intermediate counts/exposure/template FITS
-cubes, or any fit output — the MCMC posteriors, the derived posterior
-summaries and covariances, and the rendered figures are all regenerated from
-the code and the data fetch described above. `REPRODUCE.md` gives the
+cubes, the MCMC chains or the per-pixel fit maps, GALPROP code or output, or
+the rendered figures. These are regenerated from the code and the data fetch
+described above. `REPRODUCE.md` gives the
 commands and the expected runtimes.
 
 ## Citation
