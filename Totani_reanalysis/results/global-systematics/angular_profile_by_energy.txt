@@ -1,0 +1,25 @@
+# Ring-profile morphology fitted per energy bin
+# p_best is the preferred NFW inner power in rho^p.
+# p_lo, p_hi are the delta-chi2 = 1 interval on p; RAIL marks a
+# best fit or interval edge sitting on the scanned grid boundary,
+# in which case p is bounded by the grid and not by the data.
+# scanned grid: p = 0.40 to 5.00 in 231 steps
+  E [GeV]  rings  p_best   p_lo   p_hi  chi2/nu    rho2  rho2.5     iso   flag
+     1.51     12    2.80   2.46   3.18    11.82   12.36   11.90   15.52       
+     2.55     12    1.34   0.42   5.00     6.03    6.05    6.09    6.93   RAIL
+     4.31     12    5.00   4.46   5.00     3.91    7.08    6.02   10.03   RAIL
+     7.28     12    2.16   1.92   2.38     2.96    3.00    3.16   14.43       
+    12.29     12    2.80   2.56   3.08     2.93    3.92    3.06   13.73       
+    20.76     12    2.70   2.46   2.96     3.98    4.81    4.04   13.94       
+    35.06     12    3.42   3.00   3.90     0.84    2.18    1.37    7.34       
+    59.22     12    2.90   2.44   3.44     2.32    2.72    2.39    6.52       
+   100.02     12    3.70   2.74   5.00     3.12    3.48    3.28    4.91   RAIL
+   168.93     12    3.00   2.20   4.14     1.56    1.71    1.60    2.38       
+   285.33     12    2.36   1.16   3.84     1.15    1.16    1.15    1.72       
+   481.93     12    0.40   0.40   5.00     0.74    0.76    0.76    0.85   RAIL
+   814.00     12    3.54   0.96   5.00     0.35    0.39    0.37    0.48   RAIL
+
+# signal band 10-40 GeV : p_best = 2.70 to 3.42
+# all bins              : p_best = 0.40 to 5.00
+# mean p_best in band 2.97 versus outside band 2.72
+# constant-p fit across band: p = 2.84 +/- 0.17, chi2 = 2.00 for 2 dof

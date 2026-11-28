@@ -1,0 +1,27 @@
+# Positivity floor vs pixel occupancy (positivity check)
+# source: Totani_reanalysis/mcmc/fit_results/quick_global/global_fit_results_fig6
+# counts reconstructed as resid_map + model_map; integer check PASSED
+
+ bin    E[GeV]    fit px  model<=0       %   occupied   occ %  floored & occupied
+----------------------------------------------------------------------------------
+   0      1.51    750384         0   0.000     609363   81.21                   0
+   1      2.55    750384         0   0.000     471415   62.82                   0
+   2      4.31    750384         0   0.000     310738   41.41                   0
+   3      7.28    750384         0   0.000     174257   23.22                   0
+   4     12.29    750384         0   0.000      89230   11.89                   0
+   5     20.76    750384        41   0.005      42199    5.62                   0
+   6     35.06    750384         0   0.000      20418    2.72                   0
+   7     59.22    750384        24   0.003       8954    1.19                   0
+   8    100.02    750384       287   0.038       3803    0.51                   0
+   9    168.93    750384       114   0.015       1475    0.20                   0
+  10    285.33    750384        53   0.007        574    0.08                   0
+  11    481.93    750384      2640   0.352        195    0.03                   0
+  12    814.00    750384      4754   0.634         80    0.01                   0
+
+TOTAL pixels where the floor binds AND counts > 0 : 0
+
+CONCLUSION: the positivity floor never binds at a pixel carrying
+photons. Every floored pixel is empty, so the floor cannot shape
+the fit -- an empty pixel's Poisson term contributes only -mu, and
+the floor acts solely to keep log(mu) finite. The negative-bubble
+template therefore does not distort the likelihood at occupied pixels.

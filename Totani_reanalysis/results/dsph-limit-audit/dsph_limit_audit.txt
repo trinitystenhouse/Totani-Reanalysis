@@ -1,0 +1,54 @@
+Dwarf-spheroidal limit table audit
+REPO_PATH=the repository
+
+source          channel    rows      m_min      m_max       sv_min       sv_max
+--------------------------------------------------------------------------------------------
+hoof            WW           48      91.59       9106   4.0779e-26   7.4607e-24
+  label: Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); WW table: oneD_frequentist_limits_ww_channel.txt
+  citation: Hoof, Geringer-Sameth & Trotta, JCAP 02 (2020) 012, arXiv:1812.06986; limit files from Zenodo record 2612268.
+hoof            bb           48      4.915       8546   2.6557e-27   4.3379e-24
+  label: Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); bb table: oneD_frequentist_limits_bb_channel.txt
+  citation: Hoof, Geringer-Sameth & Trotta, JCAP 02 (2020) 012, arXiv:1812.06986; limit files from Zenodo record 2612268.
+hoof            tautau       48      2.376       8419   1.9928e-27   7.5943e-23
+  label: Hoof et al. 2020 Fig. 10 oneD frequentist 95% s-wave dSph limits (arXiv:1812.06986; zenodo 2612268); tautau table: oneD_frequentist_limits_tautau_channel.txt
+  citation: Hoof, Geringer-Sameth & Trotta, JCAP 02 (2020) 012, arXiv:1812.06986; limit files from Zenodo record 2612268.
+mcdaniel        bb       ERROR: dSph limit table not found: the repository/dSph_upper_limits/dsph_upper_limits_bb_Jprior.csv
+  source='mcdaniel' channel='bb'. Boddy velocity-dependent tables are produced by extract_boddy_limits.py.
+mcdaniel        tautau   ERROR: dSph limit table not found: the repository/dSph_upper_limits/dsph_upper_limits_tau_Jprior.csv
+  source='mcdaniel' channel='tautau'. Boddy velocity-dependent tables are produced by extract_boddy_limits.py.
+boddy_swave     WW           48      91.59       9106   4.0779e-26   7.4607e-24
+  label: Boddy et al. 2019 s-wave effective-J dSph limits (arXiv:1909.13197); WW table: boddy2019_swave_ww.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, n=0.
+boddy_swave     bb           48      4.915       8546   2.6557e-27   4.3379e-24
+  label: Boddy et al. 2019 s-wave effective-J dSph limits (arXiv:1909.13197); bb table: boddy2019_swave_bb.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, n=0.
+boddy_swave     tautau       48      2.376       8419   1.9928e-27   7.5943e-23
+  label: Boddy et al. 2019 s-wave effective-J dSph limits (arXiv:1909.13197); tautau table: boddy2019_swave_tautau.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, n=0.
+boddy_pwave     WW           48      91.59       9106   8.0502e-24   1.4728e-21
+  label: Boddy et al. 2019 p-wave (sigma v ~ v^2) dSph limits (arXiv:1909.13197); WW table: boddy2019_pwave_ww.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, p-wave n=2.
+boddy_pwave     bb           48      4.915       8546   5.2426e-25   8.5636e-22
+  label: Boddy et al. 2019 p-wave (sigma v ~ v^2) dSph limits (arXiv:1909.13197); bb table: boddy2019_pwave_bb.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, p-wave n=2.
+boddy_pwave     tautau       48      2.376       8419   3.9341e-25   1.4992e-20
+  label: Boddy et al. 2019 p-wave (sigma v ~ v^2) dSph limits (arXiv:1909.13197); tautau table: boddy2019_pwave_tautau.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, p-wave n=2.
+boddy_dwave     WW           48      91.59       9106   1.3440e-21   2.4589e-19
+  label: Boddy et al. 2019 d-wave (sigma v ~ v^4) dSph limits (arXiv:1909.13197); WW table: boddy2019_dwave_ww.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, d-wave n=4.
+boddy_dwave     bb           48      4.915       8546   8.7526e-23   1.4297e-19
+  label: Boddy et al. 2019 d-wave (sigma v ~ v^4) dSph limits (arXiv:1909.13197); bb table: boddy2019_dwave_bb.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, d-wave n=4.
+boddy_dwave     tautau       48      2.376       8419   6.5680e-23   2.5029e-18
+  label: Boddy et al. 2019 d-wave (sigma v ~ v^4) dSph limits (arXiv:1909.13197); tautau table: boddy2019_dwave_tautau.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, d-wave n=4.
+boddy_somm      WW           48      91.59       9106   2.0852e-27   3.8150e-25
+  label: Boddy et al. 2019 Sommerfeld (Coulomb, sigma v ~ 1/v) dSph limits (arXiv:1909.13197); WW table: boddy2019_sommerfeld_ww.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, Coulomb/Sommerfeld n=-1.
+boddy_somm      bb           48      4.915       8546   1.3579e-28   2.2182e-25
+  label: Boddy et al. 2019 Sommerfeld (Coulomb, sigma v ~ 1/v) dSph limits (arXiv:1909.13197); bb table: boddy2019_sommerfeld_bb.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, Coulomb/Sommerfeld n=-1.
+boddy_somm      tautau       48      2.376       8419   1.0190e-28   3.8832e-24
+  label: Boddy et al. 2019 Sommerfeld (Coulomb, sigma v ~ 1/v) dSph limits (arXiv:1909.13197); tautau table: boddy2019_sommerfeld_tautau.txt
+  citation: Boddy et al., Phys. Rev. D 102 (2020) 023029, arXiv:1909.13197; effective-J dSph limits, Coulomb/Sommerfeld n=-1.

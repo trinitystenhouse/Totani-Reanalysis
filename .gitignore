@@ -30,7 +30,20 @@ pixelwise_mcmc/
 Totani_reanalysis/mcmc/fit_results/
 Totani_reanalysis/mcmc/global_systematics/
 Totani_reanalysis/mcmc/hardic_only/
-Totani_reanalysis/results/
+Totani_reanalysis/results/*
+# ... except the small stored tables that the round-2 figures, tables and numbers read
+!Totani_reanalysis/results/make_pixel_occupancy.py
+!Totani_reanalysis/results/pixel_occupancy.txt
+!Totani_reanalysis/results/dsph-limit-audit/
+!Totani_reanalysis/results/global-systematics/
+Totani_reanalysis/results/global-systematics/*.npz
+Totani_reanalysis/results/global-systematics/*.fits
+!Totani_reanalysis/results/posterior-covariance/
+!Totani_reanalysis/results/posterior-covariance-highband/
+!Totani_reanalysis/results/pppc_mass_scan/
+!Totani_reanalysis/results/posterior-covariance/*.npz
+!Totani_reanalysis/results/posterior-covariance-highband/*.npz
+!Totani_reanalysis/results/pppc_mass_scan/**/*.npz
 
 # Generated figures and scratch outputs
 paper_plots/
@@ -41,5 +54,8 @@ conference_figs/
 # Fermitools scratch state (auto-generated locally, machine-specific)
 *.par
 
-# Author-facing local record — not part of the public release
-CHANGELOG.md
+
+# Round-2 working folders (set by R2_CACHE, HALO_LOCAL_DATA, HALO_FIGURES_DIR)
+/r2/
+/local_data/
+/paper_figures/

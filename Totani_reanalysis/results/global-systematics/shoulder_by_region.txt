@@ -1,0 +1,28 @@
+# Low-energy shoulder by region
+
+=== baseline_rho2 ===
+region            shoulder  low-E sig   band flux
+full ROI 10-60        0.05        2.3   5.428e-04
+band 10-20            0.06        1.8   9.287e-04
+band 20-40            0.11        2.9   7.726e-04
+band 40-60            0.76        9.6   6.024e-04
+cut 15-60             0.01        0.6   6.100e-04
+cut 20-60             0.14        4.3   6.192e-04
+
+=== iem_sl_z6_bubbles_reextracted ===
+region            shoulder  low-E sig   band flux
+full ROI 10-60        0.05        2.4   5.443e-04
+band 10-20            0.06        2.1   9.326e-04
+band 20-40            0.10        2.8   7.716e-04
+band 40-60            0.75        9.5   6.008e-04
+cut 15-60             0.02        0.6   6.112e-04
+cut 20-60             0.13        4.2   6.185e-04
+
+=== iem_so_z6_bubbles_reextracted ===
+region            shoulder  low-E sig   band flux
+full ROI 10-60        0.57       32.1   5.624e-04
+band 10-20            0.44       16.3   9.170e-04
+band 20-40            0.37       10.9   7.514e-04
+band 40-60            0.82       11.8   6.235e-04
+cut 15-60             0.39       17.3   5.971e-04
+cut 20-60             0.46       16.4   6.184e-04

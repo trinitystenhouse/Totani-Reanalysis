@@ -1,0 +1,67 @@
+# Systematics science band, channel=WW, dsph=hoof
+variant                  group              m_chi        <sv>  tension chi2/ndof
+baseline_rho2            baseline             560   5.355e-24    21.74      7.52
+diffuse_no_loopI         diffuse              499   4.841e-24    20.75      5.39
+diffuse_flat_bubbles     diffuse              487   3.219e-24    13.95      1.87
+diffuse_giem_only        diffuse              161   4.914e-25     7.41      5.11
+mask_extended_only       point_source_mask     560   5.518e-24    22.40      7.65
+mask_loose_bright        point_source_mask     560   5.461e-24    22.17      7.10
+mask_aggressive_bright   point_source_mask     614   5.613e-24    20.59      7.13
+mask_energy_dependent    point_source_mask     560   5.531e-24    22.45      7.30
+psf_none                 psf                  547   5.280e-24    21.68      6.85
+psf_halo_only            psf                  547   5.267e-24    21.62      6.94
+psf_wide_kernel          psf                  560   5.355e-24    21.74      7.52
+ics_morphology_flat      diffuse_ics          587   5.505e-24    21.85      7.75
+ics_morphology_steep     diffuse_ics          560   4.971e-24    20.18      7.88
+roi_north                hemisphere           547   5.196e-24    21.33      2.47
+roi_south                hemisphere           424   3.236e-24    18.00      1.81
+quad_NE_excl             quadrant             587   5.191e-24    20.60      0.74
+quad_NE_incl             quadrant             387   1.219e-24     7.39      2.27
+quad_NW_excl             quadrant             614   6.866e-24    25.18      2.62
+quad_NW_incl             quadrant             146   1.148e-24    19.98     13.81
+quad_SE_excl             quadrant             307   2.382e-24    19.53      3.38
+quad_SE_incl             quadrant              96   3.316e-25     8.13      2.65
+quad_SW_excl             quadrant             396   3.220e-24    18.73      2.03
+quad_SW_incl             quadrant             137   1.046e-24    19.21     13.07
+hardic_burst_s           cr_injection         547   5.319e-24    21.84     10.11
+hardic_burst_m           cr_injection         499   4.903e-24    21.02      6.56
+hardic_burst_l           cr_injection         499   4.898e-24    21.00      6.47
+hardic_cont              cr_injection         547   5.301e-24    21.76     10.45
+hardic_adv               cr_injection         499   4.904e-24    21.02      6.56
+hardic_cmbonly_burst_m   cr_injection         444   4.226e-24    22.36      3.48
+iem_sl_z6                diffuse_grid         560   5.339e-24    21.67      7.59
+iem_sl_z4                diffuse_grid         487   4.865e-24    21.08      5.18
+iem_sl_z8                diffuse_grid         614   5.682e-24    20.84      9.62
+iem_sl_z10               diffuse_grid         659   6.007e-24    19.89     10.82
+iem_ss_z6                diffuse_grid         321   3.863e-24    29.21      4.26
+iem_sy_z6                diffuse_grid         455   4.711e-24    23.62      4.31
+iem_so_z6                diffuse_grid         243   3.161e-24    31.96      8.25
+iem_ss_z4                diffuse_grid         273   3.413e-24    31.97      5.78
+iem_ss_z10               diffuse_grid         387   4.451e-24    27.00      4.46
+iem_sy_z4                diffuse_grid         444   4.774e-24    25.26      6.99
+iem_sy_z10               diffuse_grid         523   5.168e-24    21.69      6.19
+iem_sl_z6_tinf           diffuse_grid         511   5.172e-24    21.94      5.68
+iem_sl_z6_c5             diffuse_grid         560   5.409e-24    21.96      7.26
+iem_sl_z6_r20            diffuse_grid         560   5.334e-24    21.65      7.66
+iem_sl_z6_bubbles_reextracted diffuse_grid_bubbles     560   5.376e-24    21.82      7.46
+iem_sl_z4_bubbles_reextracted diffuse_grid_bubbles     523   4.903e-24    20.58      6.17
+iem_sl_z8_bubbles_reextracted diffuse_grid_bubbles     573   5.493e-24    22.05      8.72
+iem_sl_z10_bubbles_reextracted diffuse_grid_bubbles     587   5.638e-24    22.37      9.47
+iem_ss_z6_bubbles_reextracted diffuse_grid_bubbles     387   4.130e-24    25.05      5.86
+iem_sy_z6_bubbles_reextracted diffuse_grid_bubbles     476   4.733e-24    21.31      4.93
+iem_so_z6_bubbles_reextracted diffuse_grid_bubbles     293   3.244e-24    28.57      4.62
+iem_ss_z4_bubbles_reextracted diffuse_grid_bubbles     345   3.692e-24    26.20      4.85
+iem_ss_z10_bubbles_reextracted diffuse_grid_bubbles     434   4.545e-24    24.96      7.92
+iem_sy_z4_bubbles_reextracted diffuse_grid_bubbles     444   4.373e-24    23.14      3.97
+iem_sy_z10_bubbles_reextracted diffuse_grid_bubbles     523   5.189e-24    21.78      6.43
+iem_sl_z6_tinf_bubbles_reextracted diffuse_grid_bubbles     535   5.111e-24    21.22      6.71
+iem_sl_z6_c5_bubbles_reextracted diffuse_grid_bubbles     573   5.270e-24    21.15      8.17
+iem_sl_z6_r20_bubbles_reextracted diffuse_grid_bubbles     560   5.368e-24    21.79      7.56
+
+# Foreground leg groups: baseline, diffuse, diffuse_grid_bubbles, diffuse_ics
+# Reported separately (NOT in the foreground envelope): cr_injection, diffuse_grid, hemisphere, point_source_mask, psf, quadrant
+
+# Validated baseline anchors (from run_pppc_mass_scan): m=557.0 GeV, <sv>=1.01e-24, tension=4.12
+# m_chi [GeV]: 557  (+29.6 / -396)  [frac 0.287-1.047; dominant variant: diffuse_giem_only]
+# <sigma v>: 1.012e-24  (+5.35e-26 / -9.19e-25)  [frac 0.092-1.053; dominant variant: diffuse_giem_only]
+# dSph tension: 4.118  (+1.29 / -2.71)  [frac 0.341-1.314; dominant variant: diffuse_giem_only]

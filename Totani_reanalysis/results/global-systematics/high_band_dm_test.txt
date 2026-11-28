@@ -1,0 +1,93 @@
+halo reference: pixelwise_global_rho2
+  dir Totani_reanalysis/mcmc/fit_results/pixelwise_mcmc/pixelwise_mcmc_results_fig6
+  12 usable bins, 2.55-814.0 GeV
+
+========================================================================
+channel bb
+========================================================================
+  band   (10-40)        m =   444.4 GeV   sigma_v = 6.062e-25   chi2/nu = 0.60  (1.2/2)
+  high   (40-200)       m =  1259.0 GeV   sigma_v = 1.190e-24   chi2/nu = 1.38  (2.8/2)
+  band+high (10-200)    m =   614.4 GeV   sigma_v = 8.560e-25   chi2/nu = 4.07  (20.3/5)
+  above 10 GeV          m =   614.4 GeV   sigma_v = 8.567e-25   chi2/nu = 3.48  (27.8/8)
+  low    (< 40)         m =   705.9 GeV   sigma_v = 9.661e-25   chi2/nu = 13.22  (66.1/5)
+  full   (all bins)     m =   722.5 GeV   sigma_v = 9.859e-25   chi2/nu = 7.51  (82.6/11)
+
+  --- band   (10-40): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   1.952e-05   +2.67
+     100.02   1.691e-05   8.123e-06   +3.21
+     168.93   1.531e-05   2.225e-06   +4.33
+  summed flux  observed 5.821e-05  model 2.987e-05  ratio  1.95   chi2(3 bins) = 36.2
+
+  --- band+high (10-200): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.730e-05   -0.53
+     100.02   1.691e-05   1.449e-05   +0.89
+     168.93   1.531e-05   5.149e-06   +3.36
+  summed flux  observed 5.821e-05  model 4.693e-05  ratio  1.24   chi2(3 bins) = 12.4
+
+  --- above 10 GeV: 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.732e-05   -0.54
+     100.02   1.691e-05   1.450e-05   +0.88
+     168.93   1.531e-05   5.154e-06   +3.36
+  summed flux  observed 5.821e-05  model 4.698e-05  ratio  1.24   chi2(3 bins) = 12.4
+
+  --- low    (< 40): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.955e-05   -1.46
+     100.02   1.691e-05   1.712e-05   -0.08
+     168.93   1.531e-05   6.843e-06   +2.80
+  summed flux  observed 5.821e-05  model 5.351e-05  ratio  1.09   chi2(3 bins) = 10.0
+
+  --- full   (all bins): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.985e-05   -1.58
+     100.02   1.691e-05   1.764e-05   -0.27
+     168.93   1.531e-05   7.150e-06   +2.70
+  summed flux  observed 5.821e-05  model 5.464e-05  ratio  1.07   chi2(3 bins) = 9.9
+
+========================================================================
+channel WW
+========================================================================
+  band   (10-40)        m =   314.1 GeV   sigma_v = 6.086e-25   chi2/nu = 1.11  (2.2/2)
+  high   (40-200)       m =   792.5 GeV   sigma_v = 1.051e-24   chi2/nu = 1.09  (2.2/2)
+  band+high (10-200)    m =   405.1 GeV   sigma_v = 7.832e-25   chi2/nu = 2.32  (11.6/5)
+  above 10 GeV          m =   405.1 GeV   sigma_v = 7.847e-25   chi2/nu = 1.86  (14.9/8)
+  low    (< 40)         m =   643.5 GeV   sigma_v = 1.282e-24   chi2/nu = 13.70  (68.5/5)
+  full   (all bins)     m =   547.3 GeV   sigma_v = 1.007e-24   chi2/nu = 7.44  (81.9/11)
+
+  --- band   (10-40): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.164e-05   +1.79
+     100.02   1.691e-05   1.098e-05   +2.17
+     168.93   1.531e-05   5.086e-06   +3.38
+  summed flux  observed 5.821e-05  model 3.770e-05  ratio  1.54   chi2(3 bins) = 19.4
+
+  --- band+high (10-200): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.691e-05   -0.37
+     100.02   1.691e-05   1.603e-05   +0.32
+     168.93   1.531e-05   7.534e-06   +2.57
+  summed flux  observed 5.821e-05  model 5.047e-05  ratio  1.15   chi2(3 bins) = 6.9
+
+  --- above 10 GeV: 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   2.697e-05   -0.40
+     100.02   1.691e-05   1.606e-05   +0.31
+     168.93   1.531e-05   7.549e-06   +2.57
+  summed flux  observed 5.821e-05  model 5.057e-05  ratio  1.15   chi2(3 bins) = 6.9
+
+  --- low    (< 40): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   3.513e-05   -3.76
+     100.02   1.691e-05   2.642e-05   -3.48
+     168.93   1.531e-05   1.550e-05   -0.06
+  summed flux  observed 5.821e-05  model 7.705e-05  ratio  0.76   chi2(3 bins) = 26.2
+
+  --- full   (all bins): 40-200 GeV residual ---
+    E [GeV]    observed       model    pull
+      59.22   2.600e-05   3.046e-05   -1.83
+     100.02   1.691e-05   2.136e-05   -1.63
+     168.93   1.531e-05   1.145e-05   +1.28
+  summed flux  observed 5.821e-05  model 6.327e-05  ratio  0.92   chi2(3 bins) = 7.6

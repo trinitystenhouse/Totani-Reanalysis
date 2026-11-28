@@ -1,0 +1,12 @@
+# R_bb under alternative dSph limit sets, bb channel, global_fig6 anchor R0=5.121
+# sigma_v and m_chi are unchanged by the limit source: only the UL moves.
+source                 ndwarf     R0  fg_lo  fg_hi  band_lo  band_hi
+hoof (published)           --   5.12  0.375  1.320     1.64     9.76
+circiello/measured         30   5.29  0.363  1.206     1.64     9.74
+circiello/benchmark        42   6.47  0.353  1.199     1.96    11.90
+circiello/inclusive        50   6.45  0.372  1.260     2.05    12.06
+
+# W+W-: the Circiello release ships bb and tautau only, so the WW leg falls back
+# to Hoof and R_WW is unchanged at 4.07 [1.20, 7.75]. Any WW statement on this
+# source must say so.
+# Rebuilt tables: data/circiello2026_bb.txt (currently the 'benchmark' sample).

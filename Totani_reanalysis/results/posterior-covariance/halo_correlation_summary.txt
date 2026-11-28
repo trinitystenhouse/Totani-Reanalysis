@@ -1,0 +1,35 @@
+# Posterior correlation of the halo normalisation with every other template
+# These are the degeneracies that quadrature ignores.
+
+   E [GeV]          gas          iso           PS     Loop I A     Loop I B          ICS  bubbles $+$  bubbles $-$    |  halo sigma/mean
+      1.51       -0.049        0.082       -0.024       -0.015       -0.053       -0.610       -0.362       -0.049               -0.0946
+      2.55       -0.054        0.065       -0.012       -0.004       -0.071       -0.602       -0.372       -0.021                0.2129
+      4.31       -0.073        0.044       -0.017        0.004       -0.070       -0.583       -0.352        0.007                0.1283
+      7.28       -0.097        0.014       -0.021        0.024       -0.057       -0.545       -0.366       -0.001                0.0526
+     12.29       -0.129        0.018       -0.000        0.009       -0.059       -0.529       -0.374       -0.012                0.0527
+     20.76       -0.169       -0.007       -0.005        0.020       -0.040       -0.481       -0.368       -0.002                0.0529
+     35.06       -0.182       -0.028       -0.007        0.040       -0.042       -0.469       -0.373       -0.008                0.0771
+     59.22       -0.398       -0.123       -0.020        0.073       -0.018       -0.309       -0.360        0.007                0.0930
+    100.02       -0.354       -0.052       -0.015        0.006       -0.044       -0.366       -0.396       -0.022                0.1611
+    168.93       -0.336       -0.043       -0.005       -0.010       -0.031       -0.365       -0.421       -0.013                0.1980
+    285.33       -0.530       -0.083       -0.013       -0.023       -0.029       -0.268       -0.379       -0.071                0.3497
+    481.93       -0.361       -0.091       -0.021       -0.055       -0.013       -0.375       -0.353       -0.023                1.0496
+    814.00       -0.317       -0.057       -0.012       -0.028       -0.119       -0.601       -0.235       -0.007                1.7628
+
+# Signal-band mean (10-40 GeV)
+      band       -0.160       -0.006       -0.004        0.023       -0.047       -0.493       -0.371       -0.007
+
+# Strongest halo degeneracies at the peak bin (E = 20.76 GeV)
+    halo <-> ICS            r = -0.481
+    halo <-> bubbles $+$    r = -0.368
+    halo <-> gas            r = -0.169
+    halo <-> Loop I B       r = -0.040
+    halo <-> Loop I A       r = +0.020
+    halo <-> iso            r = -0.007
+    halo <-> PS             r = -0.005
+    halo <-> bubbles $-$    r = -0.002
+
+# Large-scale degeneracy summary at the peak bin
+    sum of squared halo correlations with large-scale templates: 0.397
+    (a value approaching 1 means the halo normalisation is almost
+     entirely determined by the other large-scale components)

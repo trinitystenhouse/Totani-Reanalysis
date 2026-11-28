@@ -1,0 +1,21 @@
+# Halo dependence on the IC template, against the inner latitude cut
+# bin k05 (20.8 GeV), profile rho2
+#
+# steep/flat are the halo coefficient under the steep- and flat-latitude IC
+# templates, each as a ratio to the SAME cut's baseline IC fit. 'spread' is
+# max/min of the two. The question is whether spread grows as the cut falls.
+#
+  cut    baseline  steep/base   flat/base   spread
+   10  3.8869e-01       0.936       1.026     1.10
+    9  3.5845e-01       0.942       1.016     1.08
+    5  2.6785e-01       1.002       0.977     1.03
+    1  1.6667e-01       1.013       0.992     1.02
+
+# spread at cut 10: 1.10
+# spread at cut 1: 1.02
+# growth factor: 0.93x
+#
+# Reading: a growth factor near 1 means the IC template choice matters no
+# more at low latitude than at high, and the halo reduction is robust to it.
+# A growth factor well above 1 means the low-cut result is IC-model driven,
+# which is the case for keeping the published |b| >= 10 selection.

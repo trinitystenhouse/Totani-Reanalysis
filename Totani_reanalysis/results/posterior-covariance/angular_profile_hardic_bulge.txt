@@ -1,0 +1,16 @@
+# Angular-profile morphology contest, 10-40 GeV
+# no-halo residual from Totani_reanalysis/mcmc/fit_results/pixelwise_mcmc/pixelwise_mcmc_results_fig4_resid
+# band bins used: [4, 5, 6];  rings with data: 12/12
+# hard-IC templates: PSF-folded
+# amplitude and offset free for every model; lower chi2/dof = preferred
+
+morphology               chi2/dof
+----------------------------------
+hard-IC bulge_burst_l        3.42
+hard-IC cmbonly_burst_m       4.88
+NFW rho^2.5                  4.93
+hard-IC burst_l              5.09
+NFW rho^2                    6.96
+hard-IC bulge_burst_m        8.41
+NFW rho^1                   15.22
+isotropic                   29.10

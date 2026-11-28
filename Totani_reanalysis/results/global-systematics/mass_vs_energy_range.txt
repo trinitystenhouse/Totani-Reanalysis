@@ -1,0 +1,82 @@
+# Mass refit versus lower energy cut, channel=bb, dsph=hoof
+
+=== E >= 0 GeV (full range) ===
+variant                                  nbins   m_chi        <sv>  tension chi2/ndof shoulder
+diffuse_giem                                12      30   3.783e-26     7.23      4.38     0.87
+diffuse_giem_only                           12     217   4.761e-25    10.27      5.85     0.75
+diffuse_no_bubbles                          13     329   4.921e-24    70.12     32.29     0.71
+iem_so_z6_bubbles_reextracted               13     369   2.942e-24    36.10      7.25     0.57
+iem_ss_z4_bubbles_reextracted               13     444   3.464e-24    34.13      6.48     0.48
+iem_ss_z6_bubbles_reextracted               13     499   3.888e-24    35.16      7.15     0.42
+iem_ss_z10_bubbles_reextracted              13     560   4.291e-24    32.46      8.78     0.34
+iem_sy_z4_bubbles_reextracted               12     587   4.249e-24    29.65      4.57     0.23
+iem_sy_z6_bubbles_reextracted               12     629   4.610e-24    28.00      5.30     0.17
+diffuse_no_loopI                            12     659   4.726e-24    26.15      5.64     0.14
+diffuse_flat_bubbles                        11     659   3.208e-24    17.75      2.21    -0.10
+iem_sl_z4_bubbles_reextracted               12     690   4.789e-24    25.22      6.27     0.10
+iem_sy_z10_bubbles_reextracted              12     690   5.070e-24    26.70      6.61     0.10
+iem_sl_z6_tinf_bubbles_reextracted          12     706   4.998e-24    26.25      6.81     0.09
+ics_morphology_steep                        12     722   4.731e-24    24.78      7.82     0.03
+baseline_rho2                               12     739   5.239e-24    27.35      7.63     0.05
+iem_sl_z6_bubbles_reextracted               12     739   5.259e-24    27.46      7.60     0.05
+iem_sl_z6_r20_bubbles_reextracted           12     739   5.251e-24    27.41      7.70     0.05
+iem_sl_z6_c5_bubbles_reextracted            12     757   5.161e-24    26.87      8.20     0.02
+iem_sl_z8_bubbles_reextracted               12     774   5.530e-24    28.70      8.81     0.01
+ics_morphology_flat                         12     793   5.558e-24    28.66      7.80     0.04
+iem_sl_z10_bubbles_reextracted              12     793   5.681e-24    29.30      9.52    -0.01
+  mass range 30 to 793 GeV, spread x26.13, baseline 739 GeV
+  tension envelope x[0.264, 2.564] relative to baseline
+
+=== E >= 7 GeV (shoulder excluded) ===
+variant                                  nbins   m_chi        <sv>  tension chi2/ndof shoulder
+iem_so_z6_bubbles_reextracted               10     434   3.438e-24    34.34      5.23     0.57
+iem_ss_z4_bubbles_reextracted               10     444   3.463e-24    34.11      4.92     0.48
+iem_ss_z6_bubbles_reextracted               10     465   3.656e-24    35.02      5.17     0.42
+diffuse_no_bubbles                          10     487   6.904e-24    64.31     20.43     0.71
+iem_ss_z10_bubbles_reextracted              10     487   3.834e-24    35.71      4.84     0.34
+iem_sy_z4_bubbles_reextracted               10     511   3.800e-24    33.16      3.92     0.23
+diffuse_no_loopI                            10     547   4.098e-24    32.13      3.69     0.14
+ics_morphology_steep                        10     547   3.797e-24    29.77      3.16     0.03
+iem_sl_z4_bubbles_reextracted               10     547   3.968e-24    31.11      3.43     0.10
+iem_sy_z6_bubbles_reextracted               10     547   4.158e-24    32.60      4.04     0.17
+iem_sy_z10_bubbles_reextracted              10     560   4.303e-24    32.55      3.89     0.10
+iem_sl_z6_tinf_bubbles_reextracted          10     560   4.169e-24    31.54      3.48     0.09
+baseline_rho2                               10     573   4.265e-24    31.13      3.46     0.05
+iem_sl_z6_bubbles_reextracted               10     573   4.276e-24    31.21      3.54     0.05
+iem_sl_z6_c5_bubbles_reextracted            10     573   4.129e-24    30.14      3.27     0.02
+iem_sl_z6_r20_bubbles_reextracted           10     573   4.273e-24    31.19      3.54     0.05
+iem_sl_z8_bubbles_reextracted               10     587   4.429e-24    30.91      3.51     0.01
+diffuse_flat_bubbles                        10     600   2.978e-24    19.84      2.08    -0.10
+iem_sl_z10_bubbles_reextracted              10     600   4.567e-24    30.43      3.47    -0.01
+ics_morphology_flat                         10     614   4.575e-24    29.10      3.12     0.04
+diffuse_giem_only                            9     674   1.517e-24     8.01      3.04     0.75
+diffuse_giem                                 9    2000   3.798e-24     6.78      2.41     0.87
+  mass range 434 to 2000 GeV, spread x4.61, baseline 573 GeV
+  tension envelope x[0.218, 2.066] relative to baseline
+
+=== E >= 10 GeV (shoulder excluded) ===
+variant                                  nbins   m_chi        <sv>  tension chi2/ndof shoulder
+iem_so_z6_bubbles_reextracted                9     523   3.894e-24    32.79      3.76     0.57
+iem_ss_z6_bubbles_reextracted                9     547   4.080e-24    31.99      4.04     0.42
+iem_ss_z4_bubbles_reextracted                9     547   4.031e-24    31.60      3.64     0.48
+iem_ss_z10_bubbles_reextracted               9     560   4.206e-24    31.82      4.01     0.34
+iem_sy_z4_bubbles_reextracted                9     573   4.103e-24    29.95      3.39     0.23
+diffuse_no_bubbles                           9     587   7.756e-24    54.13     13.29     0.71
+iem_sy_z6_bubbles_reextracted                9     587   4.295e-24    29.98      3.64     0.17
+ics_morphology_steep                         9     600   4.046e-24    26.96      3.07     0.03
+diffuse_no_loopI                             9     614   4.443e-24    28.26      3.40     0.14
+iem_sl_z4_bubbles_reextracted                9     614   4.319e-24    27.47      3.23     0.10
+iem_sy_z10_bubbles_reextracted               9     614   4.573e-24    29.09      3.68     0.10
+iem_sl_z6_tinf_bubbles_reextracted           9     614   4.437e-24    28.22      3.34     0.09
+baseline_rho2                                9     629   4.552e-24    27.64      3.35     0.05
+diffuse_flat_bubbles                         9     629   3.072e-24    18.66      2.28    -0.10
+iem_sl_z6_bubbles_reextracted                9     629   4.565e-24    27.72      3.44     0.05
+iem_sl_z8_bubbles_reextracted                9     629   4.632e-24    28.13      3.50     0.01
+iem_sl_z6_c5_bubbles_reextracted             9     629   4.417e-24    26.82      3.23     0.02
+iem_sl_z6_r20_bubbles_reextracted            9     629   4.563e-24    27.71      3.44     0.05
+ics_morphology_flat                          9     644   4.721e-24    27.37      3.39     0.04
+iem_sl_z10_bubbles_reextracted               9     644   4.778e-24    27.70      3.51    -0.01
+diffuse_giem_only                            8     690   1.550e-24     8.17      3.48     0.75
+diffuse_giem                                 8    2000   3.815e-24     6.81      2.75     0.87
+  mass range 523 to 2000 GeV, spread x3.83, baseline 629 GeV
+  tension envelope x[0.246, 1.958] relative to baseline
